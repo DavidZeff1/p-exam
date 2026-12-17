@@ -87,7 +87,7 @@ export function Regions({ counts = [30, 30, 15, 25], conditional = false }) {
           {event} · {n} / {den} = {round(n / den)}
         </strong>{' '}
         {given
-          ? 'Remove the ' + counts[3] + ' outside both circles from the denominator.'
+          ? 'Exclude the ' + counts[3] + ' outside both circles. Count only those inside at least one circle.'
           : 'All ' + total + ' outcomes are eligible.'}
       </p>
     </div>
@@ -133,7 +133,7 @@ function Joint() {
     total = w[row].reduce((a, b) => a + b);
   return (
     <>
-      <p>100 observations. Select a row to change the population.</p>
+      <p>This table shows 100 observations. Select a row to focus on that group.</p>
       <table>
         <thead>
           <tr>
@@ -238,13 +238,13 @@ function Distribution({ id }) {
         {poisson
           ? 'Count arrivals during one period.'
           : negative
-            ? 'Stop on success number three. The last trial must succeed.'
+            ? 'Stop at the third success. The last trial counts as a success.'
             : geo
               ? 'Stop on the first success. Each extra trial requires another failure.'
               : hyper
                 ? 'Draw without replacement from five red and seven blue balls. Count red balls.'
                 : uni
-                  ? 'Each integer from 1 to n has the same mass.'
+                  ? 'Each integer from 1 to n has the same probability.'
                   : 'Count successes in independent trials with equal probability. The mean is the balance point.'}
       </p>
       <div class="lab-controls">
@@ -354,7 +354,7 @@ function Tree() {
         <Range label="P(A)" value={p} min={0.1} max={0.9} step={0.1} set={set} />
         <Range label="P(B | A)" value={q} min={0.1} max={0.9} step={0.1} set={change} />
       </div>
-      <p>Follow each path by multiplying. Add the two B branches.</p>
+      <p>Multiply the probabilities along each path that ends in B. Add those products to find the probability of B.</p>
       <div class="paths">
         <span>A · {p}</span>
         <b>
@@ -380,7 +380,7 @@ function Tree() {
       <p>
         P(B) = {round(p * q + (1 - p) * 0.3)}.{' '}
         {q === 0.3
-          ? 'The same B rate on both paths gives independence.'
+          ? 'B is equally likely on either path, so the two events are independent.'
           : 'Changing the first branch changes the chance of B. Try 0.3 for independence.'}
       </p>
     </>

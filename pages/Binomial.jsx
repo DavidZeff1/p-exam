@@ -23,7 +23,7 @@ export function Binomial() {
         <div class="notation-table">
           <div class="notation-row">
             <span class="notation-symbol">X ~ Bin(n, p)</span>
-            <span class="notation-meaning">X is binomial with n trials, success prob p</span>
+            <span class="notation-meaning">X is binomial with n trials, success probability p</span>
           </div>
           <div class="notation-row">
             <span class="notation-symbol">n</span>
@@ -41,7 +41,7 @@ export function Binomial() {
       </section>
 
       <section class="definition-block">
-        <h2>PMF</h2>
+        <h2>Probability mass function (PMF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Mass Function:</strong>
@@ -51,7 +51,7 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Three parts multiplied together:
+            Three parts multiplied together:
           </p>
           <div class="visual">
             <div class="binom-breakdown">
@@ -74,14 +74,14 @@ export function Binomial() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip a fair coin 5 times. P(exactly 3 heads)?
+            <strong>Example</strong> · Flip a fair coin 5 times. P(exactly 3 heads)?
           </p>
           <div class="formula" data-latex="P(X = 3) = \binom{5}{3} (0.5)^3 (0.5)^2 = 10 \times 0.125 \times 0.25 = 0.3125"></div>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -90,8 +90,7 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Sum PMF from 0 up to x. No closed form — 
-            use tables, calculator, or software for exact values.
+            “At most x successes” includes every possible count from 0 through x. Add the probabilities for those counts.
           </p>
         </div>
       </section>
@@ -106,13 +105,13 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> On average, if you do n trials with success
+            On average, if you do n trials with success
             probability p, you expect np successes. 100 trials × 30% success = 30 expected.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 60 times. Expected number of 6s?
+            <strong>Example</strong> · Roll a die 60 times. Expected number of 6s?
           </p>
           <div class="formula" data-latex="E[X] = 60 \times \frac{1}{6} = 10"></div>
         </div>
@@ -129,13 +128,13 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Variance is maximized when p = 0.5 (most
+            Variance is maximized when p = 0.5 (most
             uncertainty). It shrinks as p approaches 0 or 1 (more certainty).
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 60 die rolls, counting 6s:
+            <strong>Example</strong> · 60 die rolls, counting 6s:
           </p>
           <div class="formula" data-latex="Var(X) = 60 \times \frac{1}{6} \times \frac{5}{6} = \frac{50}{6} \approx 8.33"></div>
           <div class="formula" data-latex="\sigma = \sqrt{8.33} \approx 2.89"></div>
@@ -175,7 +174,7 @@ export function Binomial() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -243,7 +242,7 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Combining two sets of independent trials
+            Combining two sets of independent trials
             (same success probability) gives more trials with the same probability.
           </p>
         </div>
@@ -254,13 +253,13 @@ export function Binomial() {
         <div class="definition">
           <p>
             <strong>Connection:</strong> A Bernoulli(p) random variable is Bin(1, p).
-            If X₁, X₂, ..., Xₙ are i.i.d. Bernoulli(p), then:
+            If X₁, X₂, ..., Xₙ are independent and identically distributed (i.i.d.) Bernoulli(p), then:
           </p>
           <div class="formula" data-latex="\sum_{i=1}^{n} X_i \sim \text{Bin}(n, p)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> A binomial is the sum of n independent
+            A binomial is the sum of n independent
             Bernoulli trials. Each Xᵢ is 1 (success) or 0 (failure).
           </p>
         </div>
@@ -280,7 +279,7 @@ export function Binomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> For large n, the binomial looks like a bell
+            For large n, the binomial looks like a bell
             curve. The +0.5 correction accounts for discrete → continuous.
           </p>
         </div>
@@ -296,7 +295,7 @@ export function Binomial() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 1000 trials, p = 0.003. P(exactly 2 successes)?
+            <strong>Example</strong> · 1000 trials, p = 0.003. P(exactly 2 successes)?
           </p>
           <p>λ = np = 1000 × 0.003 = 3</p>
           <div class="formula" data-latex="P(X = 2) \approx \frac{e^{-3} \cdot 3^2}{2!} = \frac{0.0498 \times 9}{2} \approx 0.224"></div>

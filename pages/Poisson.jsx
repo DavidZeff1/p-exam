@@ -47,7 +47,7 @@ export function Poisson() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Think of random arrivals — customers at a
+            Think of random arrivals — customers at a
             store, emails received, accidents on a highway. Each event is
             independent and happens at a steady average rate.
           </p>
@@ -55,7 +55,7 @@ export function Poisson() {
       </section>
 
       <section class="definition-block">
-        <h2>PMF</h2>
+        <h2>Probability mass function (PMF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Mass Function:</strong>
@@ -88,7 +88,7 @@ export function Poisson() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A call center receives 4 calls per hour on
+            <strong>Example</strong> · A call center receives 4 calls per hour on
             average. P(exactly 6 calls in an hour)?
           </p>
           <div class="formula" data-latex="P(X = 6) = \frac{e^{-4} \cdot 4^6}{6!} = \frac{0.0183 \times 4096}{720} \approx 0.104"></div>
@@ -96,7 +96,7 @@ export function Poisson() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -121,7 +121,7 @@ export function Poisson() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The parameter λ IS the expected value.
+            The parameter λ IS the expected value.
             If events happen at rate 4 per hour, you expect 4 events per hour.
             Beautifully simple!
           </p>
@@ -185,7 +185,7 @@ export function Poisson() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -254,13 +254,13 @@ export function Poisson() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Double the time, double the expected events.
+            Double the time, double the expected events.
             The rate λ scales linearly with the interval length.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If 4 calls/hour, then in 30 minutes (t = 0.5):
+            <strong>Example</strong> · If 4 calls/hour, then in 30 minutes (t = 0.5):
           </p>
           <div class="formula" data-latex="X_{0.5} \sim \text{Poisson}(4 \times 0.5) = \text{Poisson}(2)"></div>
         </div>
@@ -277,7 +277,7 @@ export function Poisson() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Combining two independent Poisson processes
+            Combining two independent Poisson processes
             gives another Poisson process with the rates added.
           </p>
         </div>
@@ -318,7 +318,7 @@ export function Poisson() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 1000 items, each has 0.2% defect rate. P(3 defects)?
+            <strong>Example</strong> · 1000 items, each has 0.2% defect rate. P(3 defects)?
           </p>
           <p>Exact: Binomial(1000, 0.002), but easier with Poisson(λ = 2):</p>
           <div class="formula" data-latex="P(X = 3) \approx \frac{e^{-2} \cdot 2^3}{3!} = \frac{0.135 \times 8}{6} \approx 0.180"></div>
@@ -403,13 +403,13 @@ export function Poisson() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Start with P(X = 0) = e^(−λ), then
+            Start with P(X = 0) = e^(−λ), then
             multiply by λ/1, λ/2, λ/3, ... to get successive probabilities.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> λ = 3
+            <strong>Example</strong> · λ = 3
           </p>
           <p>P(X = 0) = e^(−3) ≈ 0.0498</p>
           <p>P(X = 1) = (3/1) × 0.0498 ≈ 0.1494</p>

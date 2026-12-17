@@ -11,13 +11,13 @@ export function ConditionalProbability() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The conditional probability of A given B is:
+            The conditional probability of A given B is:
           </p>
           <div class="formula" data-latex="P(A|B) = \frac{P(A \cap B)}{P(B)} \quad \text{where } P(B) > 0"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Once B has occurred, B becomes our new
+            Once B has occurred, B becomes our new
             "universe." We're asking: of all the ways B can happen, what fraction
             also has A happening?
           </p>
@@ -47,7 +47,7 @@ export function ConditionalProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die. Given the roll is even, P(greater than 3)?
+            <strong>Example</strong> · Roll a die. Given the roll is even, P(greater than 3)?
           </p>
           <p>B = {'{2, 4, 6}'} (even), A = {'{4, 5, 6}'} (greater than 3)</p>
           <p>A ∩ B = {'{4, 6}'}</p>
@@ -65,7 +65,7 @@ export function ConditionalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "A and B" = "B happens" × "A happens given B already did."
+            "A and B" = "B happens" × "A happens given B already did."
             This is the multiplication rule from conditional probability's perspective.
           </p>
         </div>
@@ -93,7 +93,7 @@ export function ConditionalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Independence means conditioning doesn't change
+            Independence means conditioning doesn't change
             anything. Knowing B happened doesn't affect your belief about A.
           </p>
         </div>
@@ -126,13 +126,13 @@ export function ConditionalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Build up the probability step by step,
+            Build up the probability step by step,
             conditioning each new event on everything that came before.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 3 cards without replacement. P(all spades)?
+            <strong>Example</strong> · Draw 3 cards without replacement. P(all spades)?
           </p>
           <div class="formula" data-latex="P(S_1 \cap S_2 \cap S_3) = \frac{13}{52} \times \frac{12}{51} \times \frac{11}{50} = \frac{1716}{132600} \approx 0.013"></div>
         </div>
@@ -177,7 +177,7 @@ export function ConditionalProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Survey data shows:
+            <strong>Example</strong> · Survey data shows:
           </p>
           <div class="prob-table small">
             <div class="pt-row header">
@@ -244,7 +244,7 @@ export function ConditionalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Example:</strong> "The probability of this DNA match if innocent is
+            <strong>Example</strong> · "The probability of this DNA match if innocent is
             1 in a million" does NOT mean "The probability of innocence is 1 in a million."
             In a city of 10 million, about 10 innocent people would match!
           </p>
@@ -278,7 +278,7 @@ export function ConditionalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Conditioning on B creates a new probability
+            Conditioning on B creates a new probability
             space where B is certain. All the axioms still hold within this new space.
           </p>
         </div>
@@ -294,7 +294,7 @@ export function ConditionalProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Given a card is red AND a face card, P(it's a king)?
+            <strong>Example</strong> · Given a card is red AND a face card, P(it's a king)?
           </p>
           <p>Red face cards: {'{K♥, Q♥, J♥, K♦, Q♦, J♦}'} — 6 cards</p>
           <p>Red kings: {'{K♥, K♦}'} — 2 cards</p>

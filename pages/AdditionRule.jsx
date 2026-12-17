@@ -17,7 +17,7 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Adding P(A) and P(B) counts the overlap
+            Adding P(A) and P(B) counts the overlap
             twice. Subtract P(A ∩ B) once to correct. Think of it as removing
             the duplicate.
           </p>
@@ -62,7 +62,7 @@ export function AdditionRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw a card. P(red OR face card)?
+            <strong>Example</strong> · Draw a card. P(red OR face card)?
           </p>
           <p>P(red) = 26/52, P(face) = 12/52, P(red AND face) = 6/52</p>
           <div class="formula" data-latex="P(R \cup F) = \frac{26}{52} + \frac{12}{52} - \frac{6}{52} = \frac{32}{52} = \frac{8}{13}"></div>
@@ -79,7 +79,7 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> No overlap means no double-counting.
+            No overlap means no double-counting.
             Just add the probabilities directly.
           </p>
         </div>
@@ -95,7 +95,7 @@ export function AdditionRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die. P(rolling 1 OR rolling 6)?
+            <strong>Example</strong> · Roll a die. P(rolling 1 OR rolling 6)?
           </p>
           <div class="formula" data-latex="P(1 \cup 6) = P(1) + P(6) = \frac{1}{6} + \frac{1}{6} = \frac{2}{6} = \frac{1}{3}"></div>
         </div>
@@ -113,7 +113,7 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Add individuals, subtract pairs (overcounted),
+            Add individuals, subtract pairs (overcounted),
             add back triple (subtracted too many times). Inclusion-exclusion alternates
             signs.
           </p>
@@ -134,7 +134,7 @@ export function AdditionRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(A) = 0.4, P(B) = 0.3, P(C) = 0.2,
+            <strong>Example</strong> · P(A) = 0.4, P(B) = 0.3, P(C) = 0.2,
             P(A∩B) = 0.1, P(A∩C) = 0.05, P(B∩C) = 0.05, P(A∩B∩C) = 0.02
           </p>
           <div class="formula" data-latex="P(A \cup B \cup C) = 0.4 + 0.3 + 0.2 - 0.1 - 0.05 - 0.05 + 0.02 = 0.72"></div>
@@ -151,7 +151,7 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Alternate adding and subtracting:
+            Alternate adding and subtracting:
             singles, pairs, triples, quadruples, etc. Each term corrects the
             overcounting from the previous.
           </p>
@@ -192,7 +192,7 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "At least one of A or B" is the opposite
+            "At least one of A or B" is the opposite
             of "neither A nor B." When computing "neither" is simpler, use the
             complement.
           </p>
@@ -216,7 +216,7 @@ export function AdditionRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(at least one head in 3 flips)?
+            <strong>Example</strong> · P(at least one head in 3 flips)?
           </p>
           <div class="formula" data-latex="P(\text{at least one H}) = 1 - P(\text{no heads}) = 1 - \left(\frac{1}{2}\right)^3 = 1 - \frac{1}{8} = \frac{7}{8}"></div>
         </div>
@@ -232,14 +232,14 @@ export function AdditionRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Adding probabilities overcounts overlaps,
+            Adding probabilities overcounts overlaps,
             so the sum is an upper bound. Useful when exact calculation is hard
             but you need a bound.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(A) = 0.3, P(B) = 0.4, P(C) = 0.2
+            <strong>Example</strong> · P(A) = 0.3, P(B) = 0.4, P(C) = 0.2
           </p>
           <div class="formula" data-latex="P(A \cup B \cup C) \leq 0.3 + 0.4 + 0.2 = 0.9"></div>
           <p>The actual probability could be anywhere from max(0.4) to 0.9.</p>

@@ -7,6 +7,7 @@ import { getTopicSection } from '../sections.js';
 import { markSupport } from '../support.js';
 import { prerequisites } from '../study.js';
 import { getTopic } from '../topics.js';
+import { methodHint } from '../language.js';
 import { Regions } from './Explore.jsx';
 import { Problem } from './PracticeProblems.jsx';
 import { DifficultyBadge } from './DifficultyBadge.jsx';
@@ -34,10 +35,10 @@ export function GuidedExamples({ topicId }) {
   }, [topicId]);
   return (
     <section class="guided-examples">
-      <h2>From a worked example to your own solution</h2>
+      <h2>Practice step by step</h2>
       <div class="worked-example">
         <h3>
-          Read one complete example
+          Worked example
           <DifficultyBadge problem={worked} />
         </h3>
         <p>
@@ -54,24 +55,31 @@ export function GuidedExamples({ topicId }) {
           <strong>Why this method?</strong> {teaching[topicId].method}
         </p>
       </div>
-      <h3>Build the next solution</h3>
-      <p>Write down the setup before choosing a number. Open a hint if you get stuck.</p>
+      <h3>Now try one</h3>
+      <p>
+        Write down what you need to find. Choose a rule, then do the calculation. If you get stuck, open the
+        first hint.
+      </p>
       <Problem key={guided.id} problem={guided} guided />
       <button type="button" class="problem-action" onClick={() => setVersion(version + 1)}>
-        Another guided example
+        Try another example
       </button>
       {topicId === 'a1-set-functions' && (
         <div class="worked-example">
-          <h3>From files to probabilities</h3>
-          <p>Of 100 customers, 60 buy A, 45 buy B and 30 buy both. How many buy exactly one?</p>
+          <h3>Why the denominator changes</h3>
           <p>
-            Take the shared 30 out of each circle. That leaves 30 on the left and 15 on the right. Exactly one
-            means keeping those two groups, so the probability is 45/100.
+            Of 100 customers, 60 have auto coverage (A), 45 have home coverage (B) and 30 have both. What
+            fraction have exactly one?
+          </p>
+          <p>
+            Subtract the 30 with both from each total. That leaves 30 with only auto coverage and 15 with
+            only home coverage. Together they account for 45 out of 100 customers, or 45%.
           </p>
           <Regions />
           <p>
-            Try selecting “Exactly one” and then “Given at least one”. The numerator stays 45. Only the 75
-            people inside the circles are now eligible, so the result changes to 45/75.
+            Select “Exactly one”, then “Given at least one”. The same 45 customers qualify, but now you are
+            looking only at the 75 customers with coverage. Among them, 45 out of 75 have exactly one type,
+            or 60%.
           </p>
         </div>
       )}
@@ -81,10 +89,10 @@ export function GuidedExamples({ topicId }) {
             if (e.currentTarget.open) markSupport(bridge.id);
           }}
         >
-          <summary>Worked challenge · combine several skills</summary>
+          <summary>See a harder example with a full solution</summary>
           {prerequisites(bridge).length > 0 && (
             <p>
-              Useful background ·{' '}
+              Related lessons ·{' '}
               {prerequisites(bridge).map((id) => (
                 <a href={'#/' + id}>{getTopic(id).label} </a>
               ))}
@@ -94,15 +102,14 @@ export function GuidedExamples({ topicId }) {
             <RichText text={bridge.question} />
           </p>
           <p>
-            <strong>Plan </strong>
-            {bridge.skills.join(' → ')}
+            <strong>How to start</strong> ·{methodHint(bridge.skills)}
           </p>
           {bridge.solution.map((step, i) => (
             <details>
               <summary>
                 Step {i + 1} ·{' '}
                 {i === 0
-                  ? 'Set up the model'
+                  ? 'Set up the problem'
                   : i === bridge.solution.length - 1
                     ? 'Check the answer'
                     : 'Calculate'}

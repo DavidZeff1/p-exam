@@ -9,13 +9,13 @@ export function StudyLesson({ topic }) {
     <p class="page-subtitle">{topic.sectionTitle}</p>
     <LessonOpening topicId={topic.id} />
     <section class="lesson-objectives" aria-label="Learning goals">
-      <h2>By the end of this lesson</h2>
+      <h2>What you’ll learn</h2>
       <ul>{lesson.objectives.map(goal => <li key={goal}>{goal}</li>)}</ul>
     </section>
     {lesson.sections.map(section => <section class="definition-block" key={section.title}>
       <h2>{section.title}</h2>
       {section.paragraphs.map((text, index) => <p class="lesson-paragraph" key={index}><RichText text={text} /></p>)}
     </section>)}
-    <aside class="exam-tip"><h2>Exam checkpoint</h2><p><RichText text={lesson.tip} /></p></aside>
+    <aside class="exam-tip"><h2>Check your approach</h2><p><RichText text={lesson.tip} /></p></aside>
   </>;
 }

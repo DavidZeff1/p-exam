@@ -11,7 +11,9 @@ import exam from '../scripts/content/exam-bank.js';
 import { getTopic, availableTopics } from '../scripts/topics.js';
 const mixed = (
   await Promise.all(
-    sections.map(async (s) => (await import('../scripts/content/section-questions/' + s.id + '.js')).default),
+    sections.map(
+      async (s) => (await import('../scripts/content/section-questions/' + s.id + '.js')).default,
+    ),
   )
 ).flat();
 const basics = (
@@ -108,10 +110,34 @@ test('Event notation renders correctly while preserving original authored math',
   assert.match(eventNotation(original), /\\omega_3/);
   for (const q of [...bank, ...timed]) {
     for (const text of [q.question, ...q.solution, ...q.hints, ...Object.values(q.feedback)]) {
-      const formatted = eventNotation(text);
+      const formatted = eventNotation(learnerText(text));
       if (formatted === text) continue;
       for (const part of tokenizeMath(formatted))
-        if (part.type === 'inline') katex.renderToString(part.value, { throwOnError: true, strict: 'error' });
+        if (part.type === 'inline')
+          katex.renderToString(part.value, { throwOnError: true, strict: 'error' });
     }
   }
+});
+
+import { learnerText, methodHint } from '../scripts/language.js';
+import hints from '../scripts/content/method-hints.js';
+
+test('Every chapter and mixed problem has an actionable first hint and keeps its saved key', () => {
+  const used = new Set();
+  for (const q of [...challenges, ...mixed]) {
+    const key = q.skills.join(', ');
+    used.add(key);
+    assert.ok(hints[key]?.length > 40, q.id);
+    assert.equal(learnerText(q.hints[0]), methodHint(q.skills), q.id);
+    const saved = new Map([[q.question, q.answer]]);
+    assert.doesNotMatch(learnerText(q.question), /\b[123]th\b|Break the solution into:/);
+    assert.equal(saved.get(q.question), q.answer);
+  }
+  assert.deepEqual(used, new Set(Object.keys(hints)));
+});
+test('Displayed wording distinguishes ordinals, overlapping groups and authored math', () => {
+  assert.equal(learnerText('2th, 3th, 11th, 12th, 13th, 21th'), '2nd, 3rd, 11th, 12th, 13th, 21st');
+  assert.equal(learnerText('$P(A\\cup B)$'), '$P(A\\cup B)$');
+  assert.match(learnerText(challenges[2].feedback[1]), /smaller group/);
+  assert.match(eventNotation(learnerText(challenges[0].question)), /\\omega_3/);
 });

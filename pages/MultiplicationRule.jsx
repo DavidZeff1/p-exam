@@ -17,7 +17,7 @@ export function MultiplicationRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "A and B" means A happens, then given A
+            "A and B" means A happens, then given A
             happened, B also happens. Multiply the probability of the first by
             the conditional probability of the second.
           </p>
@@ -42,7 +42,7 @@ export function MultiplicationRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 2 cards without replacement. P(both aces)?
+            <strong>Example</strong> · Draw 2 cards without replacement. P(both aces)?
           </p>
           <div class="formula" data-latex="P(A_1 \cap A_2) = P(A_1) \times P(A_2 | A_1) = \frac{4}{52} \times \frac{3}{51} = \frac{12}{2652} = \frac{1}{221}"></div>
         </div>
@@ -58,7 +58,7 @@ export function MultiplicationRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Independence means knowing A doesn't change
+            Independence means knowing A doesn't change
             B's probability. Just multiply the individual probabilities directly.
           </p>
         </div>
@@ -80,7 +80,7 @@ export function MultiplicationRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip a coin and roll a die. P(heads AND 6)?
+            <strong>Example</strong> · Flip a coin and roll a die. P(heads AND 6)?
           </p>
           <div class="formula" data-latex="P(H \cap 6) = P(H) \times P(6) = \frac{1}{2} \times \frac{1}{6} = \frac{1}{12}"></div>
         </div>
@@ -96,7 +96,7 @@ export function MultiplicationRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Build up event by event. Each new event's
+            Build up event by event. Each new event's
             probability is conditioned on all previous events having occurred.
           </p>
         </div>
@@ -122,7 +122,7 @@ export function MultiplicationRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 3 cards without replacement. P(all hearts)?
+            <strong>Example</strong> · Draw 3 cards without replacement. P(all hearts)?
           </p>
           <div class="formula" data-latex="P(H_1 \cap H_2 \cap H_3) = \frac{13}{52} \times \frac{12}{51} \times \frac{11}{50} = \frac{1716}{132600} = \frac{11}{850}"></div>
         </div>
@@ -138,13 +138,13 @@ export function MultiplicationRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each event stands alone. Multiply all
+            Each event stands alone. Multiply all
             individual probabilities without conditioning.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 4 times. P(all 6s)?
+            <strong>Example</strong> · Roll a die 4 times. P(all 6s)?
           </p>
           <div class="formula" data-latex="P(\text{four 6s}) = \left(\frac{1}{6}\right)^4 = \frac{1}{1296}"></div>
         </div>
@@ -252,13 +252,13 @@ export function MultiplicationRule() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Multiply failure probabilities for "none succeed,"
+            Multiply failure probabilities for "none succeed,"
             then subtract from 1. Much easier than adding all the success cases.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 5 independent tries, each with 30% success rate.
+            <strong>Example</strong> · 5 independent tries, each with 30% success rate.
             P(at least one success)?
           </p>
           <div class="formula" data-latex="P(\geq 1) = 1 - (0.7)^5 = 1 - 0.168 = 0.832"></div>
@@ -303,7 +303,7 @@ export function MultiplicationRule() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Three components, each 90% reliable.
+            <strong>Example</strong> · Three components, each 90% reliable.
           </p>
           <p>Series: P(works) = 0.9³ = 0.729</p>
           <p>Parallel: P(works) = 1 − 0.1³ = 1 − 0.001 = 0.999</p>

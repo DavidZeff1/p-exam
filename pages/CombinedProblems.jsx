@@ -86,7 +86,7 @@ export function CombinedProblems() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Bag has 3 red, 2 blue balls. Draw 2 without
+            <strong>Example</strong> · Bag has 3 red, 2 blue balls. Draw 2 without
             replacement. P(one of each color)?
           </p>
           <p>Path 1: Red first, then Blue</p>
@@ -122,7 +122,7 @@ export function CombinedProblems() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 5 times. P(at least one 6)?
+            <strong>Example</strong> · Roll a die 5 times. P(at least one 6)?
           </p>
           <div class="formula" data-latex="P(\geq 1 \text{ six}) = 1 - P(\text{no sixes}) = 1 - \left(\frac{5}{6}\right)^5 = 1 - 0.402 = 0.598"></div>
         </div>
@@ -138,7 +138,7 @@ export function CombinedProblems() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip coin 4 times. P(exactly 2 heads)?
+            <strong>Example</strong> · Flip coin 4 times. P(exactly 2 heads)?
           </p>
           <div class="formula" data-latex="P(X=2) = \binom{4}{2} \left(\frac{1}{2}\right)^2 \left(\frac{1}{2}\right)^2 = 6 \times \frac{1}{16} = \frac{6}{16} = \frac{3}{8}"></div>
         </div>
@@ -155,7 +155,7 @@ export function CombinedProblems() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Box 1 has 4 red, 6 blue. Box 2 has 7 red, 3 blue.
+            <strong>Example</strong> · Box 1 has 4 red, 6 blue. Box 2 has 7 red, 3 blue.
             Pick a random box (50-50), then draw a ball. P(red)?
           </p>
           <div class="formula" data-latex="P(R) = P(R|B_1)P(B_1) + P(R|B_2)P(B_2)"></div>
@@ -214,7 +214,7 @@ export function CombinedProblems() {
         <h2>Worked Example: Genetics</h2>
         <div class="example">
           <p>
-            <strong>Problem:</strong> Both parents carry a recessive gene (Aa). 
+            <strong>Problem:</strong> Both parents carry a recessive gene (Aa).
             P(at least one of their 3 children shows the trait)?
           </p>
           <p>P(child shows trait) = P(aa) = 1/4</p>

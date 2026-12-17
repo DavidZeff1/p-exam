@@ -18,7 +18,7 @@ import { getStudyRoute, questionsPath } from "./study-routes.js";
 import { getOutcomes } from "./syllabus.js";
 import { useTheme } from "./theme.js";
 import { ThemeToggle } from "./components/ThemeToggle.jsx";
-const utilityTitles = { methods: "Method drills", syllabus: "Syllabus checklist", reference: "Formulas & prerequisites", exam: "Practice exam", review: "Review & understanding" };
+const utilityTitles = { methods: "Choose a method", syllabus: "Syllabus checklist", reference: "Formulas & prerequisites", exam: "Practice exam", review: "Review and retry" };
 
 // Topic pages are split into their own chunks and loaded on first visit.
 const pageModules = import.meta.glob([

@@ -208,12 +208,12 @@ export function Problem({
       </div>
       {!checked && !examStyle && (
         <label class="confidence-label">
-          Before checking, how confident are you?
+          How sure are you?
           <select value={confidence} onChange={(e) => setConfidence(e.currentTarget.value)}>
             <option value="">Choose (optional)</option>
-            <option value="low">Low: I guessed or feel unsure</option>
-            <option value="medium">Medium: I have a method</option>
-            <option value="high">High: I can explain my answer</option>
+            <option value="low">I guessed or feel unsure</option>
+            <option value="medium">I know how to start</option>
+            <option value="high">I’m sure and can explain why</option>
           </select>
         </label>
       )}
@@ -227,7 +227,7 @@ export function Problem({
           <p>
             {correct
               ? 'Correct.'
-              : `Your choice was ${CHOICE_LETTERS[selected]}; the correct answer is ${CHOICE_LETTERS[problem.answer]}.`}
+              : `You chose ${CHOICE_LETTERS[selected]}. The correct answer is ${CHOICE_LETTERS[problem.answer]}.`}
           </p>
           {!correct && (
             <p>
@@ -237,10 +237,10 @@ export function Problem({
           {correct && (
             <p>
               {restored.current
-                ? 'Saved checked answer. Your learning record tracks first attempts separately.'
+                ? 'This is your saved answer. Your first attempt is recorded separately.'
                 : assisted
-                  ? 'Solved with support. Try a fresh question later without hints.'
-                  : 'Solved without revealing a hint or solution.'}
+                  ? 'You solved this with help. Try it again tomorrow without hints.'
+                  : 'You solved this without help.'}
             </p>
           )}
           {!correct && checkpoint && (
@@ -250,7 +250,7 @@ export function Problem({
               aria-expanded={showFollowup}
               onClick={() => setShowFollowup(!showFollowup)}
             >
-              Check the underlying idea
+              Check the concept
             </button>
           )}
         </div>
@@ -264,7 +264,7 @@ export function Problem({
           <Explore id={problem.topicId} />
         </details>
       )}
-      {showFollowup && <ReasoningCheck check={checkpoint} title="Repair the reasoning" />}
+      {showFollowup && <ReasoningCheck check={checkpoint} title="Why this answer works" />}
       <div class="problem-actions">
         {!checked && (
           <button
@@ -285,7 +285,7 @@ export function Problem({
               revealSupport();
             }}
           >
-            {hintCount === 0 ? 'Hint: choose a method' : 'Hint: set up the calculation'}
+            {hintCount === 0 ? 'Hint 1 · How to start' : 'Hint 2 · First step'}
           </button>
         )}
         {(!examStyle || checked) && steps < problem.solution.length && (
@@ -297,7 +297,7 @@ export function Problem({
               revealSupport();
             }}
           >
-            {steps === 0 ? 'Show first solution step' : 'Show next solution step'}
+            {steps === 0 ? 'Show the first step' : 'Show the next step'}
           </button>
         )}
         {(!examStyle || checked) && steps < problem.solution.length && (
@@ -327,7 +327,7 @@ export function Problem({
         <aside class="problem-hints" aria-live="polite">
           {problem.hints.slice(0, hintCount).map((hint, index) => (
             <p key={index}>
-              <strong>{index === 0 ? 'Method' : 'Setup'}:</strong> <RichText text={hint} />
+              <strong>{index === 0 ? 'How to start' : 'First step'} ·</strong> <RichText text={hint} />
             </p>
           ))}
         </aside>
@@ -366,23 +366,23 @@ export function UnderstandingSummary({ topicId, showEmpty = true }) {
   if (!stats.questions)
     return showEmpty ? (
       <p class="understanding-note">
-        Your first-attempt accuracy and hint use will appear after you check a question. Lesson completion is
-        tracked separately.
+        Check your first answer to see your accuracy and how often you use hints.
       </p>
     ) : null;
   return (
     <div class="understanding-summary" aria-live="polite">
       <p>
         <strong>
-          {stats.independentCorrect}/{stats.independent}
+          {stats.independent
+            ? stats.independentCorrect + '/' + stats.independent + ' correct on first attempts without help'
+            : 'No first attempts without help yet'}
         </strong>{' '}
-        first attempts correct without help · <strong>{stats.assisted}</strong> first attempts with support ·{' '}
-        <strong>{stats.highConfidenceMisses}</strong> high-confidence mistakes
+        · <strong>{stats.assisted}</strong> first attempts with help ·{' '}
+        <strong>{stats.highConfidenceMisses}</strong> mistakes you felt sure about
       </p>
       <p>
-        First attempts stay in your record when you retry. Time runs from the question first appearing on
-        screen to its first check on that visit, including pauses.{' '}
-        <a href="#/review">Review your learning record</a>.
+        Retrying keeps your first result. Timing starts when the question appears and includes pauses until
+        you check your answer. <a href="#/review">Review your learning record</a>.
       </p>
     </div>
   );
@@ -450,7 +450,7 @@ export function PracticeProblems({ topicId, mode = 'all' }) {
         <>
           {examStyle && challenges.length > 0 && challenges.every((q) => blockers(q, known).length > 0) && (
             <div class="route-note">
-              These challenges use later lessons. <a href={'#/' + topicId}>Practice the basics</a>
+              These questions use ideas from later lessons. <a href={'#/' + topicId}>Practice the basics</a>
               {nextLesson && (
                 <>
                   {' '}

@@ -11,7 +11,7 @@ export function DiscreteUniform() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> X has a discrete uniform distribution on
+            X has a discrete uniform distribution on
             {'{a, a+1, ..., b}'} if each value has equal probability:
           </p>
           <div class="formula" data-latex="P(X = k) = \frac{1}{n} \quad \text{for } k = a, a+1, \ldots, b"></div>
@@ -19,7 +19,7 @@ export function DiscreteUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like a fair die or picking a random number —
+            Like a fair die or picking a random number —
             no outcome is favored over any other.
           </p>
         </div>
@@ -36,7 +36,7 @@ export function DiscreteUniform() {
       </section>
 
       <section class="definition-block">
-        <h2>PMF</h2>
+        <h2>Probability mass function (PMF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Mass Function:</strong>
@@ -68,7 +68,7 @@ export function DiscreteUniform() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -83,7 +83,7 @@ export function DiscreteUniform() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> For a fair die (a=1, b=6, n=6):
+            <strong>Example</strong> · For a fair die (a=1, b=6, n=6):
           </p>
           <div class="formula" data-latex="F(3.5) = \frac{3 - 1 + 1}{6} = \frac{3}{6} = 0.5"></div>
         </div>
@@ -99,13 +99,13 @@ export function DiscreteUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The expected value is simply the midpoint
+            The expected value is the midpoint
             of the range. By symmetry, the average is in the middle.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Fair die: E[X] = (1 + 6)/2 = 3.5
+            <strong>Example</strong> · Fair die: E[X] = (1 + 6)/2 = 3.5
           </p>
         </div>
       </section>
@@ -120,13 +120,13 @@ export function DiscreteUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Wider range means more spread, hence larger
+            Wider range means more spread, hence larger
             variance. The formula comes from the variance of equally-spaced values.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Fair die: Var(X) = (6² − 1)/12 = 35/12 ≈ 2.917
+            <strong>Example</strong> · Fair die: Var(X) = (6² − 1)/12 = 35/12 ≈ 2.917
           </p>
           <div class="formula" data-latex="\sigma = \sqrt{35/12} \approx 1.708"></div>
         </div>
@@ -234,13 +234,13 @@ export function DiscreteUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Count how many integers are in [c, d],
+            Count how many integers are in [c, d],
             divide by total number of values.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Die roll, P(2 ≤ X ≤ 5):
+            <strong>Example</strong> · Die roll, P(2 ≤ X ≤ 5):
           </p>
           <div class="formula" data-latex="P(2 \leq X \leq 5) = \frac{5 - 2 + 1}{6} = \frac{4}{6} = \frac{2}{3}"></div>
         </div>

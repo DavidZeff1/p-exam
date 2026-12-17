@@ -106,25 +106,25 @@ export function Review({ completedTopics }) {
   const completed = session?.answers.every((a) => a !== null);
   return (
     <>
-      <h1 class="page-title">Review what you understand</h1>
-      <p class="page-subtitle">Mixed practice, spaced review, and a record of your mistakes</p>
+      <h1 class="page-title">Review and retry</h1>
+      <p class="page-subtitle">Practice across topics and revisit earlier mistakes</p>
       <p class="intro">
-        Choose a method without a chapter label giving it away. Start with material you have practiced. Due
-        items and recent mistakes come first.
+        Questions from different chapters appear together so you can practice choosing the right method.
+        Start with the questions due for review and the ones you missed recently.
       </p>
       <dl class="learning-stats">
         <div>
           <dt>First attempts without help</dt>
           <dd>
-            {stats.independentCorrect}/{stats.independent} correct
+            {stats.independent ? stats.independentCorrect + '/' + stats.independent + ' correct' : 'No attempts yet'}
           </dd>
         </div>
         <div>
-          <dt>First attempts with support</dt>
+          <dt>First attempts with help</dt>
           <dd>{stats.assisted}</dd>
         </div>
         <div>
-          <dt>High-confidence mistakes</dt>
+          <dt>Mistakes you felt sure about</dt>
           <dd>{stats.highConfidenceMisses}</dd>
         </div>
         <div>
@@ -133,14 +133,13 @@ export function Review({ completedTopics }) {
         </div>
       </dl>
       <p>
-        Hints and revealed solutions count as support. First attempts remain in your record after retries.
-        Average time to first check: {stats.questions ? Math.round(stats.seconds / stats.questions) : '—'}{' '}
-        seconds after first seeing the question on that visit, including pauses. Older saved answers from
-        before this feature are not treated as new learning evidence.
+        Opening a hint or solution counts as help. Your first result stays on record when you try again.
+        {stats.questions > 0 && <> You took an average of {Math.round(stats.seconds / stats.questions)} seconds to check your first answer, including pauses.</>}
+        These figures exclude answers saved before tracking began.
       </p>
       {weak.length > 0 && (
         <section class="next-review">
-          <h2>Useful next lessons</h2>
+          <h2>Lessons to revisit</h2>
           <ul>
             {weak.map((t) => (
               <li key={t.id}>
@@ -169,9 +168,9 @@ export function Review({ completedTopics }) {
           Up to eight questions per set. <a href="#/methods">Practice choosing a method →</a>
         </p>
         <p>
-          Success without help schedules review after 1, 3, 7, 14, then 30 days. A miss or supported answer
-          brings the next review back to one day. Only a successful attempt after the scheduled review is due
-          advances to the next interval. You can practice earlier at any time.
+          Your first review is due in one day. A correct answer without help on or after the due date moves
+          the next review to 3, 7, 14 and then 30 days later. If you miss a question or use help, it returns
+          tomorrow. You can practice early, but that won’t extend the interval.
         </p>
         {error && (
           <p role="alert">
@@ -229,9 +228,8 @@ export function Review({ completedTopics }) {
             />
             {completed && (
               <p role="status">
-                Session complete: {session.questions.filter((q, i) => q.answer === session.answers[i]).length}
-                /{session.questions.length} correct in your checked answers. Your learning record separately
-                tracks first attempts and support.
+                Review complete · {session.questions.filter((q, i) => q.answer === session.answers[i]).length}
+                /{session.questions.length} correct in this set. Your first attempts and hint use are recorded separately.
               </p>
             )}
             <details class="new-session">
@@ -252,26 +250,25 @@ export function Review({ completedTopics }) {
           </>
         )}
         <p class="understanding-note">
-          Sessions and learning records are saved in this browser when storage is available. Foundation
-          exercises can return with different numbers. Immediate retries count as assisted. Return after 24
-          hours without looking at the answer to test recall.
+          This browser saves your progress when storage is available. Some questions return with new numbers.
+          An immediate retry counts as practice with help. Wait 24 hours and try again from memory.
         </p>
       </section>
       <Skills rows={skillRows(learning)} />
       <section class="mistake-notebook">
-        <h2>Your mistake notebook</h2>
+        <h2>Your mistakes</h2>
         <label>
           Show
           <select value={filter} onChange={(e) => setFilter(e.currentTarget.value)}>
-            <option value="needs-review">Still needs review</option>
+            <option value="needs-review">Questions to retry</option>
             <option value="all">All recorded mistakes</option>
           </select>
         </label>
         {!mistakes.length && (
           <p>
             {filter === 'all'
-              ? 'No mistakes recorded yet. Checked answers will build this notebook.'
-              : 'No unresolved mistakes in this view. Use mixed review to test what you retain.'}
+              ? 'When you miss a question, it will appear here with an explanation.'
+              : 'You’ve reviewed the mistakes in this list. Try a mixed set to see what you remember.'}
           </p>
         )}
         {mistakes.map(([id, q]) => {
@@ -300,7 +297,7 @@ export function Review({ completedTopics }) {
               )}
               <p>
                 Missed · {q.attempts.filter((a) => !a.correct).length} ·{' '}
-                {recovered ? 'Solved independently on review' : 'Needs an independent answer'} · review{' '}
+                {recovered ? 'Solved without help on review' : 'Try again without help'} · review{' '}
                 {new Date(q.due).toLocaleDateString()}
               </p>
               <p>
@@ -316,7 +313,7 @@ export function Review({ completedTopics }) {
               </p>
               {lastMiss?.confidence === 'high' && (
                 <p>
-                  You were highly confident on a missed attempt. Explain the method before calculating again.
+                  You felt sure about this answer. Before you try again, explain why your method fits the question.
                 </p>
               )}
               <details
@@ -324,7 +321,7 @@ export function Review({ completedTopics }) {
                   if (e.currentTarget.open && source?.id) markSupport(source.id);
                 }}
               >
-                <summary>Recall the key idea and solution</summary>
+                <summary>Show the key idea and worked solution</summary>
 
                 {source?.solution && (
                   <ol>

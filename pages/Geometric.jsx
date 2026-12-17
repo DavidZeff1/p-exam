@@ -49,7 +49,7 @@ export function Geometric() {
         <div class="notation-table">
           <div class="notation-row">
             <span class="notation-symbol">X ~ Geom(p)</span>
-            <span class="notation-meaning">X is geometric with success prob p</span>
+            <span class="notation-meaning">X is geometric with success probability p</span>
           </div>
           <div class="notation-row">
             <span class="notation-symbol">p</span>
@@ -74,7 +74,7 @@ export function Geometric() {
       </section>
 
       <section class="definition-block">
-        <h2>PMF</h2>
+        <h2>Probability mass function (PMF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Mass Function (Version 1):</strong>
@@ -84,20 +84,20 @@ export function Geometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Fail k−1 times (each with probability q),
+            Fail k−1 times (each with probability q),
             then succeed once (probability p). Multiply them together.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die until you get a 6. P(first 6 on 4th roll)?
+            <strong>Example</strong> · Roll a die until you get a 6. P(first 6 on 4th roll)?
           </p>
           <div class="formula" data-latex="P(X = 4) = \left(\frac{5}{6}\right)^3 \times \frac{1}{6} = \frac{125}{1296} \approx 0.0965"></div>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -107,13 +107,13 @@ export function Geometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> P(success within k trials) = 1 − P(all k fail).
+            P(success within k trials) = 1 − P(all k fail).
             The complement approach is simpler here.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(get a 6 within first 3 rolls)?
+            <strong>Example</strong> · P(get a 6 within first 3 rolls)?
           </p>
           <div class="formula" data-latex="P(X \leq 3) = 1 - \left(\frac{5}{6}\right)^3 = 1 - \frac{125}{216} = \frac{91}{216} \approx 0.421"></div>
         </div>
@@ -129,7 +129,7 @@ export function Geometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> To need more than k trials means failing
+            To need more than k trials means failing
             all of the first k trials.
           </p>
         </div>
@@ -145,13 +145,13 @@ export function Geometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If p = 1/6, you expect to wait 6 trials on
+            If p = 1/6, you expect to wait 6 trials on
             average. Lower success probability means longer expected wait.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Expected rolls until first 6?
+            <strong>Example</strong> · Expected rolls until first 6?
           </p>
           <div class="formula" data-latex="E[X] = \frac{1}{1/6} = 6 \text{ rolls}"></div>
         </div>
@@ -168,7 +168,7 @@ export function Geometric() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Rolling until first 6:
+            <strong>Example</strong> · Rolling until first 6:
           </p>
           <div class="formula" data-latex="Var(X) = \frac{5/6}{(1/6)^2} = \frac{5/6}{1/36} = 30"></div>
           <div class="formula" data-latex="\sigma = \sqrt{30} \approx 5.48"></div>
@@ -217,7 +217,7 @@ export function Geometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If you've already failed m times, the
+            If you've already failed m times, the
             probability of needing n more trials is the same as starting fresh.
             Past failures don't affect future chances — "the coin has no memory."
           </p>
@@ -245,7 +245,7 @@ export function Geometric() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>

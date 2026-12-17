@@ -5,7 +5,7 @@ export function Syllabus({ completed }) {
   return <>
     <h1 class="page-title">Your syllabus checklist</h1>
     <p class="page-subtitle">May 2026 Exam P · All 22 learning outcomes</p>
-    <p class="intro">Every outcome below links to lessons and practice. Checkmarks show lessons you marked complete, rather than a prediction of exam readiness. <a href={syllabusUrl} target="_blank" rel="noreferrer">Read the official syllabus</a>.</p>
+    <p class="intro">Select a topic to open its lessons and questions. Checkmarks show which lessons you marked complete. <a href={syllabusUrl} target="_blank" rel="noreferrer">Read the official syllabus</a>.</p>
     {navStructure.map(category => <section class="syllabus-category" key={category.id}>
       <h2>{category.title} <span class="weight-label">{category.weight}</span></h2>
       {outcomes.filter(outcome => outcome.category === category.id).map(outcome => <details class="outcome" key={outcome.code}>
@@ -14,13 +14,13 @@ export function Syllabus({ completed }) {
       </details>)}
     </section>)}
     <section class="definition-block"><h2>Prerequisites and scope</h2>
-      <p>Calculus, including series, differentiation, and integration, is assumed. Review <a href="#/reference">the prerequisite refresher</a> and the SOA’s Risk and Insurance reading.</p>
+      <p>You’ll need series, differentiation and integration. Review <a href="#/reference">the prerequisite refresher</a> and the SOA’s Risk and Insurance reading.</p>
       <p>The named distributions are discrete uniform, binomial, geometric, negative binomial, hypergeometric, Poisson, continuous uniform, exponential, gamma, beta, and normal. Lognormal and moment generating functions are optional enrichment. General continuous joint and conditional distributions are outside the listed discrete multivariate outcomes; continuous order statistics and independent normal combinations remain in scope.</p>
     </section>
     <section class="definition-block"><h2>Exam format</h2>
-      <p>The exam has 30 questions in three hours, with five choices and one correct answer per question. Some answers are rounded. Unanswered questions are incorrect, so answer every question. A few unscored pilot questions are mixed into the exam; you are not told which they are.</p>
-      <p>The normal table is provided through the CBT Exhibit button. Personal copies are not permitted in the exam room. Topic weights are approximate ranges; an individual exam may vary, and questions may combine outcomes.</p>
-      <p>CBT forms draw from a question pool and use statistical scaling to make content and passing criteria comparable. The May syllabus states that unofficial pass/fail results are emailed within an hour. Check the official updates and rules for your sitting.</p>
+      <p>The exam has 30 questions in three hours, with five choices and one correct answer per question. Some answers are rounded. Unanswered questions are incorrect, so answer every question. Some questions are unscored pilot questions. They look the same as the scored questions.</p>
+      <p>On the computer-based exam, select Exhibit to open the normal table. Personal copies are not permitted in the exam room. Topic weights are approximate. Each exam can vary, and one question can cover several topics.</p>
+      <p>The exam draws questions from a pool. Statistical scaling helps keep passing standards comparable across different versions. The May syllabus states that unofficial pass/fail results are emailed within an hour. Check the official updates and rules for your sitting.</p>
     </section>
     <section class="definition-block"><h2>Official study resources</h2><ul class="resource-list">{resources.map(([label,url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a></li>)}</ul></section>
     <section class="definition-block"><h2>Suggested textbooks</h2>

@@ -11,20 +11,20 @@ export function CDF() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The CDF of a random variable X is:
+            The CDF of a random variable X is:
           </p>
           <div class="formula" data-latex="F(x) = P(X \leq x)"></div>
           <p>This is defined for all real numbers x, regardless of whether X is discrete or continuous.</p>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> F(x) answers "what's the probability of
+            F(x) answers "what's the probability of
             getting x or less?" It accumulates probability from −∞ up to x.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> For a die roll, F(3.5) = P(X ≤ 3.5) = P(X ∈ {'{1,2,3}'}) = 3/6 = 0.5
+            <strong>Example</strong> · For a die roll, F(3.5) = P(X ≤ 3.5) = P(X ∈ {'{1,2,3}'}) = 3/6 = 0.5
           </p>
         </div>
       </section>
@@ -43,7 +43,7 @@ export function CDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The CDF starts at 0 (nothing accumulated yet),
+            The CDF starts at 0 (nothing accumulated yet),
             increases as we move right (accumulating more probability), and ends at 1
             (all probability accumulated).
           </p>
@@ -77,7 +77,7 @@ export function CDF() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Die roll CDF:
+            <strong>Example</strong> · Die roll CDF:
           </p>
           <div class="cdf-table">
             <div class="cdf-table-row header">
@@ -134,7 +134,7 @@ export function CDF() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If f(x) = 2x for 0 ≤ x ≤ 1, find F(x):
+            <strong>Example</strong> · If f(x) = 2x for 0 ≤ x ≤ 1, find F(x):
           </p>
           <div class="formula" data-latex="F(x) = \int_0^x 2t \, dt = t^2 \Big|_0^x = x^2 \text{ for } 0 \leq x \leq 1"></div>
           <p>Complete CDF:</p>
@@ -152,7 +152,7 @@ export function CDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Integration and differentiation are inverses.
+            Integration and differentiation are inverses.
             The CDF accumulates the PDF; the PDF is the rate of accumulation.
           </p>
         </div>
@@ -190,7 +190,7 @@ export function CDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Subtract CDFs to find probability in an interval.
+            Subtract CDFs to find probability in an interval.
             It's like finding distance on a number line by subtracting positions.
           </p>
         </div>
@@ -217,7 +217,7 @@ export function CDF() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If F(x) = x² for 0 ≤ x ≤ 1, find P(0.3 &lt; X ≤ 0.7):
+            <strong>Example</strong> · If F(x) = x² for 0 ≤ x ≤ 1, find P(0.3 &lt; X ≤ 0.7):
           </p>
           <div class="formula" data-latex="P(0.3 < X \leq 0.7) = F(0.7) - F(0.3) = 0.49 - 0.09 = 0.40"></div>
         </div>
@@ -233,13 +233,13 @@ export function CDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each possible value creates a "step" in the CDF.
+            Each possible value creates a "step" in the CDF.
             The step height is the probability mass at that point.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> For a die, the jump at x = 3 is:
+            <strong>Example</strong> · For a die, the jump at x = 3 is:
           </p>
           <div class="formula" data-latex="F(3) - F(3^-) = \frac{3}{6} - \frac{2}{6} = \frac{1}{6} = P(X = 3)"></div>
         </div>
@@ -249,13 +249,13 @@ export function CDF() {
         <h2>Survival Function</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The survival function (or reliability function) is:
+            The survival function (or reliability function) is:
           </p>
           <div class="formula" data-latex="S(x) = P(X > x) = 1 - F(x)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> S(x) is the probability of "surviving" past x.
+            S(x) is the probability of "surviving" past x.
             Common in reliability engineering and actuarial science.
           </p>
         </div>
@@ -279,20 +279,20 @@ export function CDF() {
         <h2>Quantile Function (Inverse CDF)</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The quantile function F⁻¹(p) gives the value x
+            The quantile function F⁻¹(p) gives the value x
             such that F(x) = p:
           </p>
           <div class="formula" data-latex="F^{-1}(p) = \inf\{x : F(x) \geq p\}"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Given a probability p, the quantile function
+            Given a probability p, the quantile function
             tells you what value x has that much probability below it.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If F(x) = x² for 0 ≤ x ≤ 1, find the median (50th percentile):
+            <strong>Example</strong> · If F(x) = x² for 0 ≤ x ≤ 1, find the median (50th percentile):
           </p>
           <div class="formula" data-latex="F(x) = 0.5 \Rightarrow x^2 = 0.5 \Rightarrow x = \sqrt{0.5} \approx 0.707"></div>
         </div>

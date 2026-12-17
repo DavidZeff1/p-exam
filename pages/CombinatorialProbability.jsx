@@ -11,14 +11,14 @@ export function CombinatorialProbability() {
         <h2>Classical Probability Formula</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> When all outcomes in a sample space are
+            When all outcomes in a sample space are
             equally likely:
           </p>
           <div class="formula" data-latex="P(E) = \frac{|E|}{|S|} = \frac{\text{number of favorable outcomes}}{\text{total number of outcomes}}"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Fair dice, well-shuffled cards, random
+            Fair dice, well-shuffled cards, random
             selections — these create equally likely outcomes. Count what you
             want, count everything, divide.
           </p>
@@ -45,7 +45,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 1 card from a standard deck. P(heart)?
+            <strong>Example</strong> · Draw 1 card from a standard deck. P(heart)?
           </p>
           <div class="formula" data-latex="P(\text{heart}) = \frac{13}{52} = \frac{1}{4}"></div>
         </div>
@@ -63,14 +63,14 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like drawing cards without putting them
+            Like drawing cards without putting them
             back. The pool shrinks with each draw, and you can't pick the same
             item twice.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 5 cards from a deck. P(all hearts)?
+            <strong>Example</strong> · Draw 5 cards from a deck. P(all hearts)?
           </p>
           <div class="formula" data-latex="P(\text{5 hearts}) = \frac{\binom{13}{5}}{\binom{52}{5}} = \frac{1287}{2598960} \approx 0.000495"></div>
         </div>
@@ -88,13 +88,13 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like rolling a die multiple times — each
+            Like rolling a die multiple times — each
             roll is independent with the same 6 outcomes available.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 3 times. P(all different numbers)?
+            <strong>Example</strong> · Roll a die 3 times. P(all different numbers)?
           </p>
           <div class="formula" data-latex="P(\text{all different}) = \frac{6 \times 5 \times 4}{6^3} = \frac{120}{216} = \frac{5}{9}"></div>
         </div>
@@ -112,7 +112,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> It's easier to count the complement. For
+            It's easier to count the complement. For
             all birthdays to differ, each new person must avoid all previous
             birthdays. The probability drops faster than intuition suggests.
           </p>
@@ -202,7 +202,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Count full houses (3 of one rank + 2 of another):
+            <strong>Example</strong> · Count full houses (3 of one rank + 2 of another):
           </p>
           <div class="formula" data-latex="\underbrace{\binom{13}{1} \binom{4}{3}}_{\text{triple}} \times \underbrace{\binom{12}{1} \binom{4}{2}}_{\text{pair}} = 13 \times 4 \times 12 \times 6 = 3744"></div>
         </div>
@@ -219,7 +219,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Choose k successes from K available AND
+            Choose k successes from K available AND
             choose n−k failures from N−K available, divided by all ways to
             choose n from N.
           </p>
@@ -244,7 +244,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A box has 10 bulbs, 3 defective. Draw 4.
+            <strong>Example</strong> · A box has 10 bulbs, 3 defective. Draw 4.
             P(exactly 1 defective)?
           </p>
           <div class="formula" data-latex="P(X=1) = \frac{\binom{3}{1}\binom{7}{3}}{\binom{10}{4}} = \frac{3 \times 35}{210} = \frac{105}{210} = 0.5"></div>
@@ -262,13 +262,13 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Only one combination wins. The denominator
+            Only one combination wins. The denominator
             is all possible tickets — that's your odds.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Pick 6 numbers from 1–49 (like many lotteries):
+            <strong>Example</strong> · Pick 6 numbers from 1–49 (like many lotteries):
           </p>
           <div class="formula" data-latex="P(\text{win}) = \frac{1}{\binom{49}{6}} = \frac{1}{13,983,816} \approx 0.00000715\%"></div>
         </div>
@@ -286,13 +286,13 @@ export function CombinatorialProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Choose which k positions match, then
+            Choose which k positions match, then
             derange the rest (none of the remaining can match).
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 4 people grab random hats. P(exactly 2 get their own)?
+            <strong>Example</strong> · 4 people grab random hats. P(exactly 2 get their own)?
           </p>
           <div class="formula" data-latex="P(2 \text{ matches}) = \frac{\binom{4}{2} \times D(2)}{4!} = \frac{6 \times 1}{24} = \frac{1}{4}"></div>
         </div>
@@ -313,7 +313,7 @@ export function CombinatorialProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Committee of 4 from 6 men and 5 women.
+            <strong>Example</strong> · Committee of 4 from 6 men and 5 women.
             P(at least 2 women)?
           </p>
           <div class="formula" data-latex="P(\geq 2W) = \frac{\binom{5}{2}\binom{6}{2} + \binom{5}{3}\binom{6}{1} + \binom{5}{4}\binom{6}{0}}{\binom{11}{4}}"></div>

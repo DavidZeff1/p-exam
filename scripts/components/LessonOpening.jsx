@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import teaching from '../content/teaching.js';
+import { RichText } from './RichText.jsx';
 import { Explore } from './Explore.jsx';
 export function ReasoningCheck({ check, title = 'Check your reasoning' }) {
   const [selected, setSelected] = useState(null),
@@ -7,7 +8,9 @@ export function ReasoningCheck({ check, title = 'Check your reasoning' }) {
   return (
     <section class="reasoning-check">
       <h3>{title}</h3>
-      <p>{check.question}</p>
+      <p>
+        <RichText text={check.question} />
+      </p>
       <div class="micro-choices">
         {check.choices.map((choice, index) => (
           <button
@@ -19,7 +22,7 @@ export function ReasoningCheck({ check, title = 'Check your reasoning' }) {
               setChecked(false);
             }}
           >
-            {choice}
+            <RichText text={choice} />
           </button>
         ))}
       </div>
@@ -33,8 +36,8 @@ export function ReasoningCheck({ check, title = 'Check your reasoning' }) {
       </button>
       {checked && (
         <p role="status">
-          {selected === check.answer ? 'Correct. ' : 'Try this reasoning: '}
-          {check.explanation}
+          {selected === check.answer ? 'Correct. ' : 'That’s incorrect. '}
+          <RichText text={check.explanation} />
         </p>
       )}
     </section>
@@ -45,22 +48,19 @@ export function LessonOpening({ topicId }) {
   return (
     <>
       <section class="lesson-opening" data-topic={topicId}>
-        <h2>Start with a question</h2>
+        <h2>The main idea</h2>
         <p class="lesson-scenario">{entry.scenario}</p>
         <p>{entry.intuition}</p>
         <div class="method-note">
-          <h3>When would I use this?</h3>
+          <h3>How to start</h3>
           <p>{entry.method}</p>
           <p>
-            <strong>Watch for:</strong> {entry.trap}
+            <strong>Remember</strong> · {entry.trap}
           </p>
         </div>
         <ReasoningCheck check={entry.check} />
       </section>
       <Explore id={topicId} />
-      <p class="lesson-reference-intro">
-        Now connect that reasoning to the definitions, formulas, and examples below.
-      </p>
     </>
   );
 }

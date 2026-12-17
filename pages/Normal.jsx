@@ -36,13 +36,13 @@ export function Normal() {
         <div class="intuition">
           <p>
             <strong>Warning:</strong> Some texts write N(μ, σ) using standard
-            deviation. Always check which parameterization is used!
+            deviation. Check whether the question gives the variance or the standard deviation before you calculate a z-score.
           </p>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Density Function:</strong>
@@ -80,7 +80,7 @@ export function Normal() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>No closed form.</strong> Defined using the standard normal CDF:
@@ -114,7 +114,7 @@ export function Normal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ N(100, 225), so σ = 15. Find P(X &lt; 130):
+            <strong>Example</strong> · X ~ N(100, 225), so σ = 15. Find P(X &lt; 130):
           </p>
           <div class="formula" data-latex="Z = \frac{130 - 100}{15} = 2"></div>
           <div class="formula" data-latex="P(X < 130) = \Phi(2) \approx 0.9772"></div>
@@ -154,7 +154,7 @@ export function Normal() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -302,7 +302,7 @@ export function Normal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ N(10, 4). Find distribution of Y = 3X − 5:
+            <strong>Example</strong> · X ~ N(10, 4). Find distribution of Y = 3X − 5:
           </p>
           <div class="formula" data-latex="Y \sim N(3(10) - 5, 3^2(4)) = N(25, 36)"></div>
         </div>
@@ -347,7 +347,7 @@ export function Normal() {
         <h2>Sample Mean Distribution</h2>
         <div class="definition">
           <p>
-            <strong>Property:</strong> If X₁, ..., Xₙ are i.i.d. N(μ, σ²):
+            <strong>Property:</strong> If X₁, ..., Xₙ are independent and identically distributed (i.i.d.) N(μ, σ²):
           </p>
           <div class="formula" data-latex="\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i \sim N\left(\mu, \frac{\sigma^2}{n}\right)"></div>
         </div>
@@ -397,7 +397,7 @@ export function Normal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip fair coin 100 times. P(45 ≤ X ≤ 55)?
+            <strong>Example</strong> · Flip fair coin 100 times. P(45 ≤ X ≤ 55)?
           </p>
           <p>X ~ Bin(100, 0.5). Use N(50, 25):</p>
           <div class="formula" data-latex="P(44.5 < X < 55.5) \approx P\left(\frac{44.5-50}{5} < Z < \frac{55.5-50}{5}\right)"></div>
@@ -453,7 +453,7 @@ export function Normal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ N(100, 225). Find 90th percentile:
+            <strong>Example</strong> · X ~ N(100, 225). Find 90th percentile:
           </p>
           <p>z₀.₉₀ = 1.282, so:</p>
           <div class="formula" data-latex="x_{0.90} = 100 + 1.282(15) = 119.23"></div>

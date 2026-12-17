@@ -1,3 +1,4 @@
+import { methodHint } from '../language.js';
 import { markSupport } from '../support.js';
 import { useState, useEffect, useMemo } from 'preact/hooks';
 import { core, skillRows, readPref, writePref, blockers, studiedTopics } from '../study.js';
@@ -27,7 +28,7 @@ export function Dashboard({ completed }) {
       ? [
           [
             due
-              ? 'Review ' + due + (due === 1 ? ' due question' : ' due questions')
+              ? 'Retry ' + due + (due === 1 ? ' question due for review' : ' questions due for review')
               : weak === 1
                 ? 'Revisit your last difficult question'
                 : 'Revisit ' + weak + ' difficult questions',
@@ -40,13 +41,13 @@ export function Dashboard({ completed }) {
       ? [
           ...(!jump ? [[next.label, '#/' + next.id, 15]] : []),
           [
-            jump ? 'Try ' + next.label + ' challenges' : 'Chapter challenges · check prerequisites first',
+            jump ? 'Try ' + next.label + ' challenges' : 'Try the chapter questions',
             '#/' + next.id + '/questions',
             12,
           ],
         ]
-      : [['Take a timed paper', '#/exam', 180]]),
-    ['Choose a method without calculating', '#/methods', 5],
+      : [['Take a timed practice exam', '#/exam', 180]]),
+    ['Practice choosing a method', '#/methods', 5],
   ];
   return (
     <section class="plan">
@@ -58,11 +59,11 @@ export function Dashboard({ completed }) {
       </div>
       <h1 class="page-title">
         {due
-          ? 'Start with recall'
+          ? 'Start with a review'
           : weak
-            ? 'Work through a mistake'
+            ? 'Try a difficult question again'
             : next
-              ? 'Build your next skill'
+              ? 'Your next lesson'
               : 'Test your exam pace'}
       </h1>
       <a class="start" href={steps[0][1]}>
@@ -76,13 +77,13 @@ export function Dashboard({ completed }) {
         ))}
       </ol>
       <p>
-        Times are estimates. A lesson checkmark records reading progress. Delayed recall measures independent
-        answers on or after the review date.
+        Times are estimates. Check off a lesson when you finish reading. To see how much you remember, try
+        the questions again without help when they come up for review.
       </p>
       {exam && (
         <p>
-          <b>Last timed paper · {exam.right}/30</b> · {exam.firstRight}/{exam.first} correct on first exposure
-          to a case. {exam.flags} flagged. <a href="#/exam">Open exam review</a>
+          <b>Last practice exam · {exam.right}/30</b> · {exam.firstRight}/{exam.first} correct on new cases.{' '}
+          {exam.flags} flagged. <a href="#/exam">Open exam review</a>
         </p>
       )}
       {rows.length > 0 && (
@@ -92,9 +93,9 @@ export function Dashboard({ completed }) {
               <thead>
                 <tr>
                   <th>Area</th>
-                  <th>Unaided</th>
+                  <th>Correct without help</th>
                   <th>Avg time</th>
-                  <th>Delayed recall</th>
+                  <th>Correct on scheduled reviews</th>
                 </tr>
               </thead>
               <tbody>
@@ -124,12 +125,16 @@ export function Skills({ rows }) {
   if (!rows.length) return null;
   return (
     <details>
-      <summary>Skill history · weakest first</summary>
+      <summary>Skills to review first</summary>
       {rows.map((r) => (
         <p class="skill">
           <a href={'#/' + r.topicId}>{r.label}</a>{' '}
           <span>
-            {r.right}/{r.n} unaided · {r.help} assisted · {r.retained}/{r.delayed} delayed
+            {r.n ? r.right + '/' + r.n + ' correct without help' : 'No attempts without help yet'} ·{' '}
+            {r.help} with help ·{' '}
+            {r.delayed
+              ? r.retained + '/' + r.delayed + ' correct on review'
+              : 'No scheduled reviews taken yet'}
           </span>
         </p>
       ))}
@@ -173,10 +178,11 @@ export function Diagnostic({ id }) {
             pickCheck({
               question:
                 teaching[id].scenario +
-                ' Choose the ' +
-                (field === 'trap' ? 'relevant caution' : field) +
-                '.',
-              choices: [teaching[id][field], ...alternatives.splice(0, 2).map((t) => teaching[t.id][field])],
+                (field === 'trap' ? ' What should you watch for?' : ' How would you start?'),
+              choices: [
+                teaching[id][field],
+                ...alternatives.splice(0, 2).map((t) => teaching[t.id][field]),
+              ],
               answer: 0,
               explanation: teaching[id].intuition,
             }),
@@ -195,9 +201,9 @@ export function Diagnostic({ id }) {
   const score = items.filter((v, i) => answers[i] === v.answer).length;
   const suggestion = (n) =>
     n === 5
-      ? 'Try an independent challenge'
+      ? 'Try a chapter question without hints'
       : n >= 3
-        ? 'Review missed steps, then practice'
+        ? 'Review your mistakes, then try a practice question'
         : 'Start with the lesson';
   function choose(i) {
     if (q.id) markSupport(q.id);
@@ -208,13 +214,13 @@ export function Diagnostic({ id }) {
   return (
     <details class="diagnostic">
       <summary>
-        Know this already? Take a short placement check
+        Already familiar with this topic? Try five questions
         {previous ? ' · Last ' + previous.score + '/' + previous.total : ''}
       </summary>
       {!items.length && (
         <p>
-          Check the concept and try calculations without hints. This optional self-check stays separate from
-          mastery scores.
+          Answer without hints to decide where to start. This optional check won’t affect your practice
+          scores.
         </p>
       )}
       {error && <p role="alert">Could not load the questions. Try again.</p>}
@@ -315,7 +321,7 @@ export function Methods({ completed }) {
         explanation: entry.intuition,
       });
       pool.push({
-        question: entry.scenario + ' Which caution matters here?',
+        question: entry.scenario + ' What should you watch for?',
         choices: [entry.trap, ...others.slice(2, 4).map((t) => teaching[t.id].trap)],
         answer: 0,
         explanation: entry.setup,
@@ -336,11 +342,11 @@ export function Methods({ completed }) {
             !other.skills.some((v) => q.skills.includes(v)),
         ),
       );
-      const plans = [...new Set(alternatives.map((o) => o.skills.join(' → ')))];
+      const plans = [...new Set(alternatives.map((o) => methodHint(o.skills)))];
       pool.push({
-        question: q.question.replace(/Round your answer.*/, '') + ' Which plan fits?',
+        question: q.question.replace(/Round your answer.*/, '') + ' How would you solve this?',
         answer: 0,
-        choices: [q.skills.join(' → '), ...plans.slice(0, 2)],
+        choices: [methodHint(q.skills), ...plans.slice(0, 2)],
         explanation: q.solution[0],
       });
     }
@@ -350,7 +356,10 @@ export function Methods({ completed }) {
   return (
     <>
       <h1 class="page-title">Choose the method</h1>
-      <p>Look for the condition, the stopping rule or the quantity being measured. Skip the arithmetic.</p>
+      <p>
+        Choose how you would start. Look for what you already know, what you need to find and when the
+        experiment stops. You can skip the arithmetic.
+      </p>
       <div class="row">
         <label>
           <input
@@ -369,7 +378,7 @@ export function Methods({ completed }) {
       </div>
       <ReasoningCheck
         key={version + ':' + i + ':' + all + ':' + drills.length}
-        title="What would you do first?"
+        title="Choose the best answer"
         check={drills[i] ?? drills[0]}
       />
       <div class="row">
@@ -382,7 +391,7 @@ export function Methods({ completed }) {
             } else move(i + 1);
           }}
         >
-          {i + 1 === drills.length ? 'Shuffle and restart' : 'Next decision →'}
+          {i + 1 === drills.length ? 'Shuffle and restart' : 'Next question →'}
         </button>
         <a href="#/review">Back to review</a>
       </div>

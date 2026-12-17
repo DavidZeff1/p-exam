@@ -10,12 +10,12 @@ export function SampleSpace() {
       <section class="definition-block">
         <h2>Sample Space (S or Ω)</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The sample space is the set of all possible outcomes
+          <p>The sample space is the set of all possible outcomes
           of a random experiment.</p>
           <p class="formula">S = {'{'}all possible outcomes{'}'}</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Before rolling a die, flipping a coin, or drawing a card,
+          <p>Before rolling a die, flipping a coin, or drawing a card,
           ask yourself: "What could possibly happen?" The complete answer is your sample space.
           It's the "universe" from set theory, applied to probability.</p>
         </div>
@@ -38,7 +38,7 @@ export function SampleSpace() {
           </div>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> An outcome is a single "thing that could happen."
+          <p>An outcome is a single "thing that could happen."
           An event is a "category" or "description" that may include multiple outcomes.
           "Rolling a 4" is an outcome. "Rolling an even number" is an event containing outcomes {'{'}2, 4, 6{'}'}.</p>
         </div>
@@ -182,7 +182,7 @@ export function SampleSpace() {
           </div>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> If you can list outcomes (even infinitely), it's discrete.
+          <p>If you can list outcomes (even infinitely), it's discrete.
           If outcomes form a continuum (like all points on a line segment), it's continuous.
           For continuous spaces, we ask "what's the probability of landing in this range?" not "at this exact point."</p>
         </div>

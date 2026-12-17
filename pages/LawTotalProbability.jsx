@@ -18,7 +18,7 @@ export function LawTotalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Event A can happen through different
+            Event A can happen through different
             "pathways" (B₁, B₂, ...). Add up the probability of A happening via
             each pathway, weighted by how likely each pathway is.
           </p>
@@ -59,7 +59,7 @@ export function LawTotalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Either B happens or it doesn't. Find P(A)
+            Either B happens or it doesn't. Find P(A)
             in each scenario, weight by how likely each scenario is, and add.
           </p>
         </div>
@@ -78,7 +78,7 @@ export function LawTotalProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 40% of days are rainy. P(traffic jam) is 70%
+            <strong>Example</strong> · 40% of days are rainy. P(traffic jam) is 70%
             on rainy days, 20% on dry days. What's P(traffic jam)?
           </p>
           <div class="formula" data-latex="P(T) = P(T|R)P(R) + P(T|R')P(R')"></div>
@@ -261,7 +261,7 @@ export function LawTotalProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Total probability tells us the overall chance
+            Total probability tells us the overall chance
             of evidence A. Bayes then asks: given we saw A, which scenario Bᵢ
             was most likely responsible?
           </p>
@@ -297,7 +297,7 @@ export function LawTotalProbability() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Stage 1: Choose Box A (60%) or Box B (40%).
+            <strong>Example</strong> · Stage 1: Choose Box A (60%) or Box B (40%).
             Stage 2: If Box A, draw from {'{3 red, 2 blue}'}; if Box B, draw from {'{1 red, 4 blue}'}.
             Stage 3: If red ball, flip a fair coin; if blue ball, flip a biased coin (70% heads).
             What's P(heads)?

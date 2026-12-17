@@ -11,7 +11,7 @@ export function ContinuousUniform() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> X has a continuous uniform distribution
+            X has a continuous uniform distribution
             on [a, b] if its probability is spread evenly across the interval.
           </p>
         </div>
@@ -36,7 +36,7 @@ export function ContinuousUniform() {
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Density Function:</strong>
@@ -45,7 +45,7 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The density is constant (flat) across the
+            The density is constant (flat) across the
             interval. The height 1/(b−a) ensures the total area equals 1.
           </p>
         </div>
@@ -63,14 +63,14 @@ export function ContinuousUniform() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8). Find f(x):
+            <strong>Example</strong> · X ~ U(2, 8). Find f(x):
           </p>
           <div class="formula" data-latex="f(x) = \frac{1}{8-2} = \frac{1}{6} \approx 0.167 \text{ for } 2 \leq x \leq 8"></div>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -79,7 +79,7 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The CDF increases linearly from 0 to 1
+            The CDF increases linearly from 0 to 1
             across the interval. It measures what fraction of the interval
             lies below x.
           </p>
@@ -100,7 +100,7 @@ export function ContinuousUniform() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8). Find F(5):
+            <strong>Example</strong> · X ~ U(2, 8). Find F(5):
           </p>
           <div class="formula" data-latex="F(5) = \frac{5-2}{8-2} = \frac{3}{6} = 0.5"></div>
         </div>
@@ -116,7 +116,7 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Probability equals the ratio of lengths.
+            Probability equals the ratio of lengths.
             What fraction of the total interval [a,b] does [c,d] occupy?
           </p>
         </div>
@@ -141,7 +141,7 @@ export function ContinuousUniform() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8). Find P(3 &lt; X &lt; 7):
+            <strong>Example</strong> · X ~ U(2, 8). Find P(3 &lt; X &lt; 7):
           </p>
           <div class="formula" data-latex="P(3 < X < 7) = \frac{7-3}{8-2} = \frac{4}{6} = \frac{2}{3}"></div>
         </div>
@@ -157,13 +157,13 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The mean is the midpoint of the interval.
+            The mean is the midpoint of the interval.
             By symmetry, the "center of mass" is right in the middle.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8):
+            <strong>Example</strong> · X ~ U(2, 8):
           </p>
           <div class="formula" data-latex="E[X] = \frac{2 + 8}{2} = 5"></div>
         </div>
@@ -180,13 +180,13 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Variance depends only on the interval
+            Variance depends only on the interval
             width (b−a). Wider interval means more spread.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8):
+            <strong>Example</strong> · X ~ U(2, 8):
           </p>
           <div class="formula" data-latex="Var(X) = \frac{(8-2)^2}{12} = \frac{36}{12} = 3"></div>
           <div class="formula" data-latex="\sigma = \sqrt{3} \approx 1.732"></div>
@@ -226,7 +226,7 @@ export function ContinuousUniform() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -287,13 +287,13 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Linear interpolation between a and b.
+            Linear interpolation between a and b.
             The median (p = 0.5) is the midpoint.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ U(2, 8). Find the 75th percentile:
+            <strong>Example</strong> · X ~ U(2, 8). Find the 75th percentile:
           </p>
           <div class="formula" data-latex="x_{0.75} = 2 + 0.75(8-2) = 2 + 4.5 = 6.5"></div>
         </div>
@@ -311,7 +311,7 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Any uniform can be standardized to U(0, 1)
+            Any uniform can be standardized to U(0, 1)
             or vice versa through linear scaling.
           </p>
         </div>
@@ -327,7 +327,7 @@ export function ContinuousUniform() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If you draw n values uniformly, they
+            If you draw n values uniformly, they
             divide [0, 1] into n+1 roughly equal parts on average.
           </p>
         </div>

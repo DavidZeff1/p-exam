@@ -10,11 +10,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Event</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> An event is any subset E of the sample space S.</p>
+          <p>An event is any subset E of the sample space S.</p>
           <p class="formula">E ⊆ S</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> An event is a question you can ask about an experiment's outcome that has a yes/no answer.
+          <p>An event is a question you can ask about an experiment's outcome that has a yes/no answer.
           "Did I roll an even number?" defines the event {'{'}2, 4, 6{'}'}.</p>
         </div>
         <div class="visual">
@@ -31,11 +31,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Simple Event (Elementary Outcome)</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A simple event is an event consisting of exactly one outcome from the sample space.</p>
+          <p>A simple event is an event consisting of exactly one outcome from the sample space.</p>
           <p class="formula">E = {'{'}ω{'}'} where ω ∈ S</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> The most specific thing that can happen — like "I rolled exactly a 3" rather than 
+          <p>The most specific thing that can happen — like "I rolled exactly a 3" rather than
           "I rolled an odd number." It's a single point in the sample space.</p>
         </div>
         <div class="visual">
@@ -56,11 +56,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Compound Event</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A compound event consists of two or more simple events.</p>
+          <p>A compound event consists of two or more simple events.</p>
           <p class="formula">E = {'{'}ω₁, ω₂, ..., ωₖ{'}'} where k ≥ 2</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Multiple outcomes grouped together by some shared property — like "rolling an even number" 
+          <p>Multiple outcomes grouped together by some shared property — like "rolling an even number"
           groups {'{'}2, 4, 6{'}'}. The event occurs if ANY of its outcomes occur.</p>
         </div>
         <div class="visual">
@@ -81,11 +81,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Certain Event</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The certain event is the entire sample space S. It always occurs.</p>
+          <p>The certain event is the entire sample space S. It always occurs.</p>
           <p class="formula">P(S) = 1</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> "Something will happen" — when you roll a die, you're certain to get some number 
+          <p>"Something will happen" — when you roll a die, you're certain to get some number
           between 1 and 6. The certain event contains every possible outcome.</p>
         </div>
         <div class="visual">
@@ -101,11 +101,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Impossible Event</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The impossible event is the empty set ∅. It never occurs.</p>
+          <p>The impossible event is the empty set ∅. It never occurs.</p>
           <p class="formula">P(∅) = 0</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> "Nothing matches" — rolling a 7 on a standard die is impossible. 
+          <p>"Nothing matches" — rolling a 7 on a standard die is impossible.
           The impossible event has no outcomes in it.</p>
         </div>
         <div class="visual">
@@ -121,11 +121,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Complementary Event</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The complement of event E, denoted E′ or Eᶜ, contains all outcomes NOT in E.</p>
+          <p>The complement of event E, denoted E′ or Eᶜ, contains all outcomes NOT in E.</p>
           <p class="formula">P(E′) = 1 − P(E)</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> The "opposite" of an event. If E is "passing the exam," then E′ is "failing the exam." 
+          <p>The "opposite" of an event. If E is "passing the exam," then E′ is "failing the exam."
           Exactly one of them must happen.</p>
         </div>
         <div class="visual">
@@ -142,13 +142,13 @@ export function Events() {
       <section class="definition-block">
         <h2>Mutually Exclusive Events</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> Events E₁ and E₂ are mutually exclusive if they cannot both occur.</p>
+          <p>Events E₁ and E₂ are mutually exclusive if they cannot both occur.</p>
           <p class="formula">E₁ ∩ E₂ = ∅</p>
           <p class="formula">P(E₁ ∪ E₂) = P(E₁) + P(E₂)</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> If one happens, the other can't — like "heads" and "tails" on a single coin flip. 
-          There's no overlap, so you can simply add their probabilities.</p>
+          <p>If one happens, the other can't — like "heads" and "tails" on a single coin flip.
+          There's no overlap, so you can add their probabilities.</p>
         </div>
         <div class="visual">
           <svg viewBox="0 0 200 150" class="set-diagram">
@@ -165,11 +165,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Exhaustive Events</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A collection of events is exhaustive if their union equals the sample space.</p>
+          <p>A collection of events is exhaustive if their union equals the sample space.</p>
           <p class="formula">E₁ ∪ E₂ ∪ ... ∪ Eₙ = S</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> The events "cover everything" — at least one of them must occur. 
+          <p>The events "cover everything" — at least one of them must occur.
           Like categorizing die rolls as "low" (1-2), "medium" (3-4), or "high" (5-6).</p>
         </div>
         <div class="visual">
@@ -189,11 +189,11 @@ export function Events() {
       <section class="definition-block">
         <h2>Partition</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> Events form a partition of S if they are both mutually exclusive AND exhaustive.</p>
+          <p>Events form a partition of S if they are both mutually exclusive AND exhaustive.</p>
           <p class="formula">Eᵢ ∩ Eⱼ = ∅ for i ≠ j, and ⋃Eᵢ = S</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> A perfect division — every outcome belongs to exactly one event, no gaps, no overlaps.
+          <p>A perfect division — every outcome belongs to exactly one event, no gaps, no overlaps.
           Like sorting students into exactly one grade level.</p>
         </div>
         <div class="visual">

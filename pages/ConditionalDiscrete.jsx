@@ -11,14 +11,14 @@ export function ConditionalDiscrete() {
         <h2>Conditional PMF</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The conditional PMF of Y given X = x is:
+            The conditional PMF of Y given X = x is:
           </p>
           <div class="formula" data-latex="p_{Y|X}(y|x) = P(Y = y | X = x) = \frac{P(X = x, Y = y)}{P(X = x)} = \frac{p_{X,Y}(x,y)}{p_X(x)}"></div>
           <p>provided P(X = x) &gt; 0.</p>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Focus on the row (or column) where X = x,
+            Focus on the row (or column) where X = x,
             then renormalize so probabilities sum to 1.
           </p>
         </div>
@@ -109,7 +109,7 @@ export function ConditionalDiscrete() {
         <h2>Conditional Expectation</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The conditional expected value of Y given X = x:
+            The conditional expected value of Y given X = x:
           </p>
           <div class="formula" data-latex="E[Y | X = x] = \sum_y y \cdot p_{Y|X}(y|x)"></div>
         </div>
@@ -191,7 +191,7 @@ export function ConditionalDiscrete() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The overall average is a weighted average
+            The overall average is a weighted average
             of conditional averages, weighted by how likely each condition is.
           </p>
         </div>

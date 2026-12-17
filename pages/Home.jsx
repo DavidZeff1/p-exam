@@ -37,10 +37,9 @@ export function Home({ completed }) {
         </a>
       </nav>
       <section class="exam-focus">
-        <h2>Where to spend your study time</h2>
+        <h2>Which topics need the most time?</h2>
         <p>
-          Univariate distributions and insurance calculations carry the most weight. Revisit all three areas;
-          questions can combine outcomes.
+          Spend the most time on distributions of one variable and insurance calculations. Practice all three areas because a single question can draw on more than one.
         </p>
         <div class="syllabus-weight-bar" aria-hidden="true">
           <span class="general">General</span>
@@ -57,7 +56,7 @@ export function Home({ completed }) {
         </div>
       </section>
       <div class="chapter-index-heading">
-        <h2>Explore the chapters</h2>
+        <h2>Find a lesson</h2>
         <label class="chapter-search">
           Find a topic
           <input
@@ -118,8 +117,7 @@ export function Home({ completed }) {
       <section class="home-resources">
         <h2>Study with the official resources</h2>
         <p>
-          The questions here are original study exercises. Use the SOA’s sample questions to compare wording
-          and difficulty, and check updates for your sitting.
+          These practice questions were written for this site. Compare them with the Society of Actuaries (SOA) samples and check for updates before your exam.
         </p>
         <ul class="resource-list">
           {resources.slice(0, 6).map(([label, url]) => (

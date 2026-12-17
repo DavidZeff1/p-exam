@@ -31,14 +31,13 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Two parameterizations:</strong> Some texts use rate λ, others
-            use mean θ = 1/λ. Always check which one is being used!
+            Check the units. A rate of λ = 2 arrivals per hour gives a mean waiting time of θ = 1/λ = 0.5 hours.
           </p>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Density Function (rate form):</strong>
@@ -64,7 +63,7 @@ export function Exponential() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Calls arrive at rate λ = 3 per hour.
+            <strong>Example</strong> · Calls arrive at rate λ = 3 per hour.
             Find P(wait &lt; 20 minutes = 1/3 hour).
           </p>
           <div class="formula" data-latex="P(X < 1/3) = \int_0^{1/3} 3e^{-3x} dx = 1 - e^{-1} \approx 0.632"></div>
@@ -72,7 +71,7 @@ export function Exponential() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Cumulative Distribution Function:</strong>
@@ -115,13 +114,13 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The survival function is even simpler than
+            The survival function is even simpler than
             the CDF — just e^(−λx). This is widely used in reliability engineering.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A light bulb has mean lifetime θ = 1000 hours.
+            <strong>Example</strong> · A light bulb has mean lifetime θ = 1000 hours.
             P(lasts more than 1500 hours)?
           </p>
           <div class="formula" data-latex="P(X > 1500) = e^{-1500/1000} = e^{-1.5} \approx 0.223"></div>
@@ -138,13 +137,13 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If events occur at rate λ per unit time,
+            If events occur at rate λ per unit time,
             you wait on average 1/λ time units between events.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Buses arrive at rate 4 per hour. Expected
+            <strong>Example</strong> · Buses arrive at rate 4 per hour. Expected
             wait time?
           </p>
           <div class="formula" data-latex="E[X] = \frac{1}{4} \text{ hour} = 15 \text{ minutes}"></div>
@@ -208,7 +207,7 @@ export function Exponential() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -227,7 +226,7 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Given that you've already waited s time
+            Given that you've already waited s time
             units, the probability of waiting at least t more is the same as
             starting fresh. The past doesn't matter!
           </p>
@@ -248,7 +247,7 @@ export function Exponential() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A component has exponential lifetime with
+            <strong>Example</strong> · A component has exponential lifetime with
             mean 5 years. Given it's survived 3 years, expected remaining life?
           </p>
           <p>
@@ -320,7 +319,7 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The sum represents time until the nth
+            The sum represents time until the nth
             event in a Poisson process (called Erlang distribution when n is
             an integer).
           </p>
@@ -338,13 +337,13 @@ export function Exponential() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The minimum represents time until the
+            The minimum represents time until the
             first of several competing events occurs. Rates add!
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Machine A fails at rate 0.1/year, B at
+            <strong>Example</strong> · Machine A fails at rate 0.1/year, B at
             rate 0.2/year. P(at least one fails within 2 years)?
           </p>
           <p>min(A, B) ~ Exp(0.3)</p>
@@ -364,7 +363,7 @@ export function Exponential() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Exp(λ = 0.5). Find P(1 &lt; X &lt; 3):
+            <strong>Example</strong> · X ~ Exp(λ = 0.5). Find P(1 &lt; X &lt; 3):
           </p>
           <div class="formula" data-latex="P(1 < X < 3) = e^{-0.5(1)} - e^{-0.5(3)} = e^{-0.5} - e^{-1.5}"></div>
           <div class="formula" data-latex="= 0.6065 - 0.2231 = 0.3834"></div>
@@ -381,7 +380,7 @@ export function Exponential() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Exp(λ = 2). Find the median (p = 0.5):
+            <strong>Example</strong> · X ~ Exp(λ = 2). Find the median (p = 0.5):
           </p>
           <div class="formula" data-latex="x_{0.5} = -\frac{\ln(0.5)}{2} = \frac{0.693}{2} = 0.347"></div>
         </div>

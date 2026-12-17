@@ -11,7 +11,7 @@ export function IndependentEvents() {
         <h2>Definition of Independence</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> Events A and B are independent if and
+            Events A and B are independent if and
             only if:
           </p>
           <div class="formula" data-latex="P(A \cap B) = P(A) \times P(B)"></div>
@@ -20,7 +20,7 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Learning that B happened doesn't change
+            Learning that B happened doesn't change
             your belief about A. Flipping heads on coin 1 tells you nothing about
             coin 2 — they're independent.
           </p>
@@ -61,14 +61,14 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Independence is a precise mathematical
+            Independence is a precise mathematical
             condition, not a vague notion. You must verify it with numbers, not
             assume it from context.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a fair die. Let A = {'{even}'} and B = {'{greater than 3}'}.
+            <strong>Example</strong> · Roll a fair die. Let A = {'{even}'} and B = {'{greater than 3}'}.
           </p>
           <p>P(A) = 3/6 = 1/2, P(B) = 3/6 = 1/2</p>
           <p>A ∩ B = {'{4, 6}'}, so P(A ∩ B) = 2/6 = 1/3</p>
@@ -108,14 +108,14 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If A and B are mutually exclusive with
+            If A and B are mutually exclusive with
             nonzero probabilities, they CAN'T be independent. Knowing A happened
             tells you B definitely didn't — that's information!
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Rolling a 1 and rolling a 6 on one die are
+            <strong>Example</strong> · Rolling a 1 and rolling a 6 on one die are
             mutually exclusive (can't happen together) but NOT independent
             (knowing you rolled 1 guarantees you didn't roll 6).
           </p>
@@ -134,7 +134,7 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each event's probability "survives"
+            Each event's probability "survives"
             independently. Getting heads AND heads AND heads = 1/2 × 1/2 × 1/2.
           </p>
         </div>
@@ -163,7 +163,7 @@ export function IndependentEvents() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip 3 fair coins. P(all heads)?
+            <strong>Example</strong> · Flip 3 fair coins. P(all heads)?
           </p>
           <div class="formula" data-latex="P(HHH) = \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}"></div>
         </div>
@@ -183,13 +183,13 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If knowing B tells you nothing about A,
+            If knowing B tells you nothing about A,
             then knowing B didn't happen also tells you nothing about A.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(A) = 0.3, P(B) = 0.4, independent. Find P(A′ ∩ B′):
+            <strong>Example</strong> · P(A) = 0.3, P(B) = 0.4, independent. Find P(A′ ∩ B′):
           </p>
           <div class="formula" data-latex="P(A' \cap B') = P(A') \times P(B') = 0.7 \times 0.6 = 0.42"></div>
         </div>
@@ -205,13 +205,13 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "At least one success" is the opposite of
+            "At least one success" is the opposite of
             "all failures." Often much easier to compute the failure case.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 4 times. P(at least one 6)?
+            <strong>Example</strong> · Roll a die 4 times. P(at least one 6)?
           </p>
           <div class="formula" data-latex="P(\text{at least one 6}) = 1 - P(\text{no 6s}) = 1 - \left(\frac{5}{6}\right)^4"></div>
           <div class="formula" data-latex="= 1 - \frac{625}{1296} = \frac{671}{1296} \approx 0.518"></div>
@@ -222,7 +222,7 @@ export function IndependentEvents() {
         <h2>Mutual Independence (3+ Events)</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> Events A, B, C are mutually independent if:
+            Events A, B, C are mutually independent if:
           </p>
           <div class="formula" data-latex="P(A \cap B) = P(A)P(B)"></div>
           <div class="formula" data-latex="P(A \cap C) = P(A)P(C)"></div>
@@ -232,7 +232,7 @@ export function IndependentEvents() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Pairwise independence isn't enough. You
+            Pairwise independence isn't enough. You
             need every subset to satisfy the multiplication rule, including the
             triple intersection.
           </p>
@@ -250,20 +250,20 @@ export function IndependentEvents() {
         <h2>Conditional Independence</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> A and B are conditionally independent
+            A and B are conditionally independent
             given C if:
           </p>
           <div class="formula" data-latex="P(A \cap B | C) = P(A | C) \times P(B | C)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Once you know C happened, A and B become
+            Once you know C happened, A and B become
             independent. The information in C "explains away" any dependence.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Two students' test scores may be correlated
+            <strong>Example</strong> · Two students' test scores may be correlated
             (both depend on teaching quality). But given the teacher's skill level,
             their individual performances are independent.
           </p>

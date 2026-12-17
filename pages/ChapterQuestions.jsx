@@ -8,14 +8,13 @@ export function ChapterQuestions({ topic }) {
       <h1 class="page-title">Questions · {topic.label}</h1>
       <PracticeProblems topicId={topic.id} mode="exam" />
       <details>
-        <summary>Practice guidance and official samples</summary>
+        <summary>How to practice and where to find official questions</summary>
         <p>
-          Choose one answer, A–E. Hints and solutions count as assisted practice. Aim for about six minutes
-          per question.
+          Choose one answer from A to E. Aim for six minutes per question. Opening a hint or solution counts as help.
         </p>
         {topic.enrichment ? (
           <p class="understanding-note">
-            Optional enrichment: lognormal is not a named distribution in the current Exam P syllabus.
+            This lesson is optional. The Exam P syllabus does not list the lognormal distribution by name.
           </p>
         ) : (
           <p class="understanding-note">
@@ -40,7 +39,7 @@ export function ChapterQuestions({ topic }) {
         )}
       </details>
       <p>
-        <a href={`#/${sectionQuestionsPath(section.id)}`}>Mixed questions · All {section.letter}</a> — 40
+        <a href={`#/${sectionQuestionsPath(section.id)}`}>Practice all of section {section.letter}</a> — 40
         questions covering the whole section.
       </p>
     </>

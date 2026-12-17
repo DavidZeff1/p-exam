@@ -69,9 +69,7 @@ export function SectionQuestions({ section }) {
       <details>
         <summary>About the questions and official samples</summary>
         <p>
-          40 original questions covering this entire section, including cumulative scenarios that combine
-          skills. Four mixed sets let you practice choosing a method across chapters. Choose one answer, A–E;
-          use hints when you need them.
+          Practice this section in four sets of ten questions. Each set mixes ideas from different chapters. Choose one answer from A to E and use a hint if you get stuck.
         </p>
         <p class="understanding-note">
           SOA-style practice with estimated difficulty scores, modeled on the format and reasoning of
@@ -103,7 +101,7 @@ export function SectionQuestions({ section }) {
             ))}
           </ul>
           {section.items.some((item) => item.enrichment) && (
-            <p>Optional lognormal enrichment has its own chapter questions.</p>
+            <p>The optional lognormal lesson has its own practice questions.</p>
           )}
         </details>
       </details>

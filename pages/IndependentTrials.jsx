@@ -11,14 +11,14 @@ export function IndependentTrials() {
         <h2>Bernoulli Trial</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> A single experiment with exactly two
+            A single experiment with exactly two
             outcomes: success (probability p) or failure (probability 1−p).
           </p>
           <div class="formula" data-latex="P(\text{success}) = p, \quad P(\text{failure}) = 1 - p = q"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Any yes/no question is a Bernoulli trial.
+            Any yes/no question is a Bernoulli trial.
             Coin flip (heads/tails), exam (pass/fail), product (defective/good).
           </p>
         </div>
@@ -49,7 +49,7 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Choose which k trials are successes: C(n,k).
+            Choose which k trials are successes: C(n,k).
             Those k succeed: p^k. The other n−k fail: (1−p)^(n−k). Multiply together.
           </p>
         </div>
@@ -73,7 +73,7 @@ export function IndependentTrials() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip a fair coin 5 times. P(exactly 3 heads)?
+            <strong>Example</strong> · Flip a fair coin 5 times. P(exactly 3 heads)?
           </p>
           <div class="formula" data-latex="P(X = 3) = \binom{5}{3} \left(\frac{1}{2}\right)^3 \left(\frac{1}{2}\right)^2 = 10 \times \frac{1}{32} = \frac{10}{32} = 0.3125"></div>
         </div>
@@ -91,13 +91,13 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> On average, you expect np successes. Variance
+            On average, you expect np successes. Variance
             is maximized when p = 0.5 (most uncertainty) and zero when p = 0 or 1.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 60 times. Expected number of 6s?
+            <strong>Example</strong> · Roll a die 60 times. Expected number of 6s?
           </p>
           <div class="formula" data-latex="E[X] = 60 \times \frac{1}{6} = 10"></div>
           <div class="formula" data-latex="Var(X) = 60 \times \frac{1}{6} \times \frac{5}{6} = \frac{50}{6} \approx 8.33"></div>
@@ -116,7 +116,7 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Fail k−1 times, then succeed once. Each
+            Fail k−1 times, then succeed once. Each
             failure has probability (1−p), final success has probability p.
           </p>
         </div>
@@ -133,7 +133,7 @@ export function IndependentTrials() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(first 6 on 4th die roll)?
+            <strong>Example</strong> · P(first 6 on 4th die roll)?
           </p>
           <div class="formula" data-latex="P(X = 4) = \left(\frac{5}{6}\right)^3 \times \frac{1}{6} = \frac{125}{1296} \approx 0.0965"></div>
         </div>
@@ -150,13 +150,13 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If success probability is 1/6, you expect
+            If success probability is 1/6, you expect
             to wait 6 trials on average. Lower p means longer expected wait.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Expected rolls until first 6?
+            <strong>Example</strong> · Expected rolls until first 6?
           </p>
           <div class="formula" data-latex="E[X] = \frac{1}{1/6} = 6 \text{ rolls}"></div>
         </div>
@@ -174,13 +174,13 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The kth trial must be a success (that's the
+            The kth trial must be a success (that's the
             rth success). Before that, you need r−1 successes in k−1 trials.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(3rd head on 5th coin flip)?
+            <strong>Example</strong> · P(3rd head on 5th coin flip)?
           </p>
           <div class="formula" data-latex="P(X = 5) = \binom{4}{2} \left(\frac{1}{2}\right)^3 \left(\frac{1}{2}\right)^2 = 6 \times \frac{1}{32} = \frac{6}{32} = 0.1875"></div>
         </div>
@@ -196,7 +196,7 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Past failures don't affect future probability.
+            Past failures don't affect future probability.
             If you've failed 10 times, the probability of needing 5 more trials is
             the same as at the start. "The coin has no memory."
           </p>
@@ -235,13 +235,13 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Generalization of binomial to more than 2
+            Generalization of binomial to more than 2
             outcomes. Like rolling a die: 6 possible outcomes per trial.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die 6 times. P(each face appears exactly once)?
+            <strong>Example</strong> · Roll a die 6 times. P(each face appears exactly once)?
           </p>
           <div class="formula" data-latex="P = \frac{6!}{1!1!1!1!1!1!} \times \left(\frac{1}{6}\right)^6 = \frac{720}{46656} = \frac{5}{324} \approx 0.0154"></div>
         </div>
@@ -258,13 +258,13 @@ export function IndependentTrials() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Rare events in many trials behave like a
+            Rare events in many trials behave like a
             Poisson process. Easier to compute when n is huge.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 1000 trials, p = 0.002. P(exactly 3 successes)?
+            <strong>Example</strong> · 1000 trials, p = 0.002. P(exactly 3 successes)?
           </p>
           <p>λ = 1000 × 0.002 = 2</p>
           <div class="formula" data-latex="P(X = 3) \approx \frac{2^3 e^{-2}}{3!} = \frac{8 \times 0.1353}{6} \approx 0.180"></div>

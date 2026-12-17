@@ -10,11 +10,11 @@ export function VennDiagrams() {
       <section class="definition-block">
         <h2>What is a Venn Diagram?</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A Venn diagram uses overlapping circles (or other shapes)
+          <p>A Venn diagram uses overlapping circles (or other shapes)
           within a rectangle to show logical relationships between sets.</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Think of each circle as a "container" for elements.
+          <p>Think of each circle as a "container" for elements.
           The rectangle is the universal set — everything we care about. Where circles overlap,
           elements belong to multiple sets simultaneously.</p>
         </div>
@@ -34,7 +34,7 @@ export function VennDiagrams() {
       <section class="definition-block">
         <h2>Regions in a Two-Set Diagram</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A two-set Venn diagram divides the universal set into exactly 4 regions:</p>
+          <p>A two-set Venn diagram divides the universal set into exactly 4 regions:</p>
         </div>
         <div class="regions-list">
           <div class="region-item">
@@ -71,7 +71,7 @@ export function VennDiagrams() {
           </svg>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> These 4 regions are mutually exclusive and exhaustive —
+          <p>These 4 regions are mutually exclusive and exhaustive —
           every element in U belongs to exactly one region. This is key for counting problems!</p>
         </div>
       </section>
@@ -79,7 +79,7 @@ export function VennDiagrams() {
       <section class="definition-block">
         <h2>Three-Set Venn Diagram</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> Three overlapping circles create 8 distinct regions,
+          <p>Three overlapping circles create 8 distinct regions,
           representing all possible combinations of membership in sets A, B, and C.</p>
         </div>
         <div class="visual">
@@ -102,7 +102,7 @@ export function VennDiagrams() {
           </svg>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> With 3 sets, each element has 3 yes/no choices (in A? in B? in C?),
+          <p>With 3 sets, each element has 3 yes/no choices (in A? in B? in C?),
           giving 2³ = 8 possible combinations. The center region where all three circles overlap
           contains elements in ALL three sets.</p>
         </div>
@@ -157,7 +157,7 @@ export function VennDiagrams() {
           <p class="formula">|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> When you add |A| + |B|, you count the overlap twice,
+          <p>When you add |A| + |B|, you count the overlap twice,
           so you subtract it once. With three sets, after adding and subtracting pairwise overlaps,
           the center (A ∩ B ∩ C) has been subtracted too many times, so add it back.</p>
         </div>

@@ -66,7 +66,7 @@ export function blockers(q, studied) {
   return prerequisites(q).filter((id) => !studied.has(id));
 }
 export function level(q, studied) {
-  return blockers(q, studied).length ? 'Cumulative' : getDifficulty(q) >= 5 ? 'Stretch' : 'Ready now';
+  return blockers(q, studied).length ? 'Uses other lessons' : getDifficulty(q) >= 5 ? 'Challenge' : 'Ready now';
 }
 export function skill(q) {
   if (q.skill) return q.skill;

@@ -49,7 +49,7 @@ export function NegativeBinomial() {
         <div class="notation-table">
           <div class="notation-row">
             <span class="notation-symbol">X ~ NB(r, p)</span>
-            <span class="notation-meaning">Negative binomial: r successes, prob p</span>
+            <span class="notation-meaning">Negative binomial: r successes, each with probability p</span>
           </div>
           <div class="notation-row">
             <span class="notation-symbol">r</span>
@@ -87,7 +87,7 @@ export function NegativeBinomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The kth trial must be a success (the rth one).
+            The kth trial must be a success (the rth one).
             Before that, we need exactly r−1 successes in k−1 trials:
           </p>
           <div class="visual">
@@ -111,7 +111,7 @@ export function NegativeBinomial() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> P(3rd head on 5th coin flip)?
+            <strong>Example</strong> · P(3rd head on 5th coin flip)?
           </p>
           <p>r = 3, k = 5, p = 0.5</p>
           <div class="formula" data-latex="P(X = 5) = \binom{4}{2} (0.5)^3 (0.5)^2 = 6 \times 0.125 \times 0.25 = 0.1875"></div>
@@ -149,13 +149,13 @@ export function NegativeBinomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If one success takes 1/p trials on average,
+            If one success takes 1/p trials on average,
             then r successes take r/p trials. Makes sense!
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Expected flips until 3rd head (p = 0.5)?
+            <strong>Example</strong> · Expected flips until 3rd head (p = 0.5)?
           </p>
           <div class="formula" data-latex="E[X] = \frac{3}{0.5} = 6 \text{ flips}"></div>
         </div>
@@ -171,13 +171,13 @@ export function NegativeBinomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> This is r times the variance of a single
+            This is r times the variance of a single
             geometric, since negative binomial is a sum of r geometrics.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Variance for 3rd head (p = 0.5)?
+            <strong>Example</strong> · Variance for 3rd head (p = 0.5)?
           </p>
           <div class="formula" data-latex="Var(X) = \frac{3 \times 0.5}{0.25} = \frac{1.5}{0.25} = 6"></div>
         </div>
@@ -216,7 +216,7 @@ export function NegativeBinomial() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function (Version 1):</strong>
@@ -226,7 +226,7 @@ export function NegativeBinomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> This is the geometric MGF raised to the rth
+            This is the geometric MGF raised to the rth
             power, since NB is a sum of r independent geometrics.
           </p>
         </div>
@@ -236,13 +236,13 @@ export function NegativeBinomial() {
         <h2>Sum of Geometrics</h2>
         <div class="definition">
           <p>
-            <strong>Key relationship:</strong> If X₁, X₂, ..., Xᵣ are i.i.d. Geometric(p), then:
+            <strong>Key relationship:</strong> If X₁, X₂, ..., Xᵣ are independent and identically distributed (i.i.d.) Geometric(p), then:
           </p>
           <div class="formula" data-latex="\sum_{i=1}^{r} X_i \sim \text{NB}(r, p)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Waiting for the rth success = waiting for
+            Waiting for the rth success = waiting for
             1st success + waiting for 2nd + ... + waiting for rth. Each wait is geometric.
           </p>
         </div>
@@ -289,7 +289,7 @@ export function NegativeBinomial() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "rth success by trial n" is the same event
+            "rth success by trial n" is the same event
             as "at least r successes in n trials."
           </p>
         </div>

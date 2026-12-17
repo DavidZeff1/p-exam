@@ -17,7 +17,7 @@ export function BayesTheorem() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> We know how likely B is given A. But we
+            We know how likely B is given A. But we
             observed B and want to know about A. Bayes flips the conditioning
             by accounting for how likely A was initially.
           </p>
@@ -80,7 +80,7 @@ export function BayesTheorem() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The denominator splits B into two paths:
+            The denominator splits B into two paths:
             B happening via A, and B happening via not-A. This is often easier
             to compute than P(B) directly.
           </p>
@@ -112,7 +112,7 @@ export function BayesTheorem() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Given evidence B, how do we update our beliefs
+            Given evidence B, how do we update our beliefs
             about which hypothesis Aᵢ is true? Each hypothesis is weighted by how
             well it explains B.
           </p>
@@ -235,7 +235,7 @@ export function BayesTheorem() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The likelihood ratio tells us how much
+            The likelihood ratio tells us how much
             more likely B is under A than under A'. This multiplies our prior odds
             to give updated odds.
           </p>

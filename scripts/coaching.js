@@ -54,21 +54,24 @@ export const intro = [
 const rules = [
   [
     /exactly one|symmetric.difference/i,
-    'Count the overlap zero times. Adding both totals counts the overlap twice, so remove it twice for two events.',
+    'For two events, subtract the overlap from each group before adding the two remainders.',
   ],
-  [/at least one/i, 'The complement of at least one is zero. Check which group forms the denominator.'],
+  [
+    /at least one/i,
+    'Find the chance of no events, then subtract it from 1. Check which group the question refers to.',
+  ],
   [
     /without replacement/i,
-    'The population shrinks on each draw. For unordered samples divide favorable combinations by all possible samples.',
+    'After each draw, one fewer item remains. If order does not matter, divide the number of groups that qualify by the total number of possible groups.',
   ],
+  [/variance/i, 'Average the squared values first. Then subtract the square of the average.'],
   [
-    /variance/i,
-    'Keep the square of the mean separate from the mean of the square. Variance is the difference.',
+    /standard deviation/i,
+    'Compute variance first. Convert to the original units by taking its square root.',
   ],
-  [/standard deviation/i, 'Compute variance first. Convert to the original units by taking its square root.'],
   [
     /given |condition/i,
-    'Restrict to the given event first. Divide the qualifying mass by the entire remaining mass.',
+    'Identify the group after the word “given”. Divide the probability of meeting both conditions by the probability of being in that group.',
   ],
   [
     /deductible|insurer|payment/i,
@@ -89,8 +92,8 @@ export function feedback(q, i) {
     y = num(actual);
   if (q.id === 'a1-set-functions:1')
     return [
-      '0.15 is the mass of neither component. Property damage includes both property-only and shared claims.',
-      'This is the mass of both components, since at most one has probability 0.80. Add property-only claims.',
+      '0.15 is the chance of neither type of damage. Include property damage on its own and property damage with an injury.',
+      'You found the chance of both types of damage. Add the chance of property damage alone.',
       '0.30 is bodily injury alone. Find the property-only region outside bodily injury and add the overlap.',
       '0.35 counts property-only claims. Include the 0.20 overlap too.',
       null,
@@ -113,11 +116,11 @@ export function feedback(q, i) {
     ][i];
   if (q.id === 'chapter:a1-set-functions:0')
     return [
-      'This is c, the mass of the first atom. Multiply by k + 1 for the last one.',
-      'Check whether you used the mass of the third atom. The fourth has one extra unit.',
-      'Substitute the implied value of k into the conditional ratio and check the sum.',
-      'Use the conditional ratio to recover k before normalizing.',
-      'Include all four weights in the total, including the extra unit in the last atom.',
+      'This is c, the probability of the first outcome. Multiply it by k + 1 for the fourth outcome.',
+      'The third outcome has probability kc. The fourth has probability (k + 1)c, so add one more c.',
+      'Substitute your value of k into k/(2 + k). Does it give the conditional probability in the question?',
+      'Find k using only outcomes 2 and 3. Then choose c so all four probabilities add up to 1.',
+      'Make sure the four probabilities add up to 1. The last term is (k + 1)c, so include the extra c.',
     ][i];
   const cue =
     q.hints?.[0] && !q.hints[0].startsWith('Break the solution')
@@ -140,33 +143,39 @@ export function feedback(q, i) {
   const setup = q.solution[0];
   return (
     (direction
-      ? 'Your value ' + choice + ' is ' + direction + '. '
-      : 'Recheck ' + choice + ' against the requested quantity. ') +
+      ? 'Your answer of ' + choice + ' is ' + direction + '. '
+      : 'Compare ' + choice + ' with what the question asks you to find. ') +
     (setup !== cue && !q.variant && !q.starter ? setup : cue)
   );
 }
 export function repair(q) {
   if (q.family === 'symmetric-difference-infer')
     return {
-      question: 'Given at least one, which group belongs in the denominator?',
-      choices: ['All claims', 'Everyone in the union', 'Only people with exactly one'],
+      question: 'If at least one event must occur, which group belongs in the denominator?',
+      choices: ['All claims', 'Claims involving at least one event', 'Claims involving exactly one event'],
       answer: 1,
       explanation:
-        'The condition removes the neither group. The numerator keeps only the two non-overlapping parts.',
+        'Exclude claims with neither event. Count claims with exactly one event in the numerator and claims with one or both in the denominator.',
     };
   if (/exactly one/i.test(q.question) && !/(three|third)/i.test(q.question))
     return {
-      question: 'How many times does the overlap count in exactly one of two events?',
+      question:
+        'When you count cases with exactly one of two events, how often should a case with both count?',
       choices: ['Zero times', 'Once', 'Twice'],
       answer: 0,
-      explanation: 'Both events occurring disqualifies the outcome.',
+      explanation: 'A case in the overlap has both events, so it falls outside the group with exactly one.',
     };
   if (q.family === 'atoms-normalize')
     return {
-      question: 'Which masses sum to one in the original sample space?',
-      choices: ['Only the two conditioned outcomes', 'All four disjoint outcomes', 'Only the last outcome'],
+      question: 'Which outcomes must have probabilities that add up to 1 before you apply the condition?',
+      choices: [
+        'Only the two outcomes in the condition',
+        'All four disjoint outcomes',
+        'Only the last outcome',
+      ],
       answer: 1,
-      explanation: 'Conditioning changes the denominator for that ratio. The original total is still one.',
+      explanation:
+        'Use two outcomes for the conditional probability. Use all four to check that the original probabilities add up to 1.',
     };
   if (q.variant) return teaching[q.topicId]?.check;
   return null;

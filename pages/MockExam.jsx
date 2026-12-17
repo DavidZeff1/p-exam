@@ -143,7 +143,7 @@ export function MockExam() {
         <h1 class="page-title">Practice under exam conditions</h1>
         <p class="page-subtitle">30 questions · Three hours · Five answer choices</p>
         <p class="intro">
-          Work through a randomized paper, flag questions to revisit, and see your solutions after submitting.
+          Answer 30 questions in three hours. Flag any you want to revisit. Submit the exam to see the worked solutions.
           Answers and the deadline are saved in this browser when storage is available.
         </p>
         <div class="exam-brief">
@@ -156,10 +156,9 @@ export function MockExam() {
           </ul>
         </div>
         <p class="lesson-paragraph">
-          Each paper draws from 116 original questions kept separate from chapter practice. They combine
-          syllabus skills and require you to choose a method. Each paper uses 30 different cases. Later papers
-          can revisit a case with a different target or repeat a question. The bank has not been statistically
-          calibrated to the real exam; its score is not a pass/fail prediction.
+          Each exam uses 30 different scenarios drawn from 116 questions reserved for timed practice.
+          Later exams may ask a different question about a familiar scenario or repeat a question.
+          Use your score to plan your review. It cannot predict whether you’ll pass the real exam.
         </p>
         <a href={resources[1][1]} target="_blank" rel="noreferrer">
           Open official normal table
@@ -405,7 +404,7 @@ export function MockExam() {
         >
           <h2>Submit your answers?</h2>
           <p>
-            {30 - answered} questions are unanswered. Submitting ends this paper and reveals the solutions.
+            {30 - answered} questions are unanswered. Submitting ends the exam and shows the worked solutions.
           </p>
           <div class="problem-actions">
             <button

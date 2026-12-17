@@ -10,12 +10,12 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Probability Function</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A probability function P is a set function that maps events to real numbers.</p>
+          <p>A probability function P is a set function that maps events to real numbers.</p>
           <p class="formula">P: ℱ → [0, 1]</p>
           <p>where ℱ is the collection of all events (subsets of S).</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Think of P as a "measuring device" for uncertainty. Just like a ruler measures length, 
+          <p>Think of P as a "measuring device" for uncertainty. Just like a ruler measures length,
           P measures how likely an event is. It takes an event (a set) as input and outputs a number between 0 and 1.</p>
         </div>
         <div class="visual">
@@ -48,13 +48,13 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Domain: The Event Space (σ-algebra)</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The event space ℱ is a collection of subsets of S that is closed under complementation and countable unions.</p>
+          <p>The event space ℱ is a collection of subsets of S that is closed under complementation and countable unions.</p>
           <p class="formula">1. S ∈ ℱ</p>
           <p class="formula">2. If A ∈ ℱ, then A′ ∈ ℱ</p>
           <p class="formula">3. If A₁, A₂, ... ∈ ℱ, then ⋃Aᵢ ∈ ℱ</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> The event space is the "menu" of events we're allowed to assign probabilities to. 
+          <p>The event space is the "menu" of events we're allowed to assign probabilities to.
           It must be complete enough that if we can ask about event A, we can also ask about "not A" and combinations of events.</p>
         </div>
       </section>
@@ -62,11 +62,11 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Codomain: The Unit Interval</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> The output of P is always a real number in [0, 1].</p>
+          <p>The output of P is always a real number in [0, 1].</p>
           <p class="formula">0 ≤ P(E) ≤ 1 for all events E</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Probabilities are percentages (as decimals). 0 means impossible, 1 means certain, 
+          <p>Probabilities are percentages (as decimals). 0 means impossible, 1 means certain,
           and everything else falls in between. You can't have -30% chance or 150% chance of something.</p>
         </div>
         <div class="visual">
@@ -92,11 +92,11 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Probability Measure</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> A probability measure is the triple (S, ℱ, P) where S is the sample space, 
+          <p>A probability measure is the triple (S, ℱ, P) where S is the sample space,
           ℱ is the event space, and P is the probability function satisfying the axioms.</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> This triple completely describes a probabilistic experiment: what can happen (S), 
+          <p>This triple completely describes a probabilistic experiment: what can happen (S),
           what questions we can ask (ℱ), and how likely each answer is (P).</p>
         </div>
         <div class="visual">
@@ -129,7 +129,7 @@ export function ProbabilitySetFunction() {
           <p class="formula">P(E) = ∫ₑ f(x) dx</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> Discrete is like counting coins — each outcome has a specific probability you can list. 
+          <p>Discrete is like counting coins — each outcome has a specific probability you can list.
           Continuous is like measuring water — you can't list probabilities for every point, so you use areas under curves instead.</p>
         </div>
         <div class="visual">
@@ -159,12 +159,12 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Probability Mass Function (PMF)</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> For discrete random variables, the PMF gives the probability of each outcome.</p>
+          <p>For discrete random variables, the PMF gives the probability of each outcome.</p>
           <p class="formula">p(x) = P(X = x)</p>
           <p class="formula">∑ p(x) = 1 over all x</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> A PMF is like a bar chart where each bar's height is the probability of that outcome. 
+          <p>A PMF is like a bar chart where each bar's height is the probability of that outcome.
           All the bars must add up to 1 (100% of probability is distributed somewhere).</p>
         </div>
         <div class="visual">
@@ -191,13 +191,13 @@ export function ProbabilitySetFunction() {
       <section class="definition-block">
         <h2>Probability Density Function (PDF)</h2>
         <div class="definition">
-          <p><strong>Definition:</strong> For continuous random variables, the PDF f(x) satisfies:</p>
+          <p>For continuous random variables, the PDF f(x) satisfies:</p>
           <p class="formula">P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</p>
           <p class="formula">∫₋∞^∞ f(x) dx = 1</p>
           <p class="formula">f(x) ≥ 0 for all x</p>
         </div>
         <div class="intuition">
-          <p><strong>Intuition:</strong> The PDF is like a "probability landscape" — the height at each point isn't the probability itself, 
+          <p>The PDF is like a "probability landscape" — the height at each point isn't the probability itself,
           but the area under the curve gives you probability. Higher regions mean more likely ranges.</p>
         </div>
         <div class="visual">

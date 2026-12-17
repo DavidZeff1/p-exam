@@ -11,14 +11,14 @@ export function PDF() {
         <h2>Probability Mass Function (Discrete)</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> For a discrete random variable X, the PMF
+            For a discrete random variable X, the PMF
             gives the probability of each value:
           </p>
           <div class="formula" data-latex="p(x) = P(X = x)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The PMF tells you the probability of landing
+            The PMF tells you the probability of landing
             exactly on each value. Think of it as probability "mass" concentrated
             at specific points.
           </p>
@@ -51,13 +51,13 @@ export function PDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Probabilities can't be negative, and all
+            Probabilities can't be negative, and all
             probabilities must sum to 1 (something has to happen).
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Die roll PMF:
+            <strong>Example</strong> · Die roll PMF:
           </p>
           <div class="formula" data-latex="p(x) = \frac{1}{6} \text{ for } x \in \{1,2,3,4,5,6\}"></div>
           <div class="formula" data-latex="\sum_{x=1}^{6} p(x) = 6 \times \frac{1}{6} = 1 \checkmark"></div>
@@ -68,14 +68,14 @@ export function PDF() {
         <h2>Probability Density Function (Continuous)</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> For a continuous random variable X, the PDF
+            For a continuous random variable X, the PDF
             f(x) satisfies:
           </p>
           <div class="formula" data-latex="P(a \leq X \leq b) = \int_a^b f(x) \, dx"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The PDF gives probability "density," not
+            The PDF gives probability "density," not
             probability itself. Probability is the area under the curve between
             two points. The height f(x) tells you how concentrated probability is
             near x.
@@ -108,7 +108,7 @@ export function PDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Density can't be negative, and total area
+            Density can't be negative, and total area
             under the curve must equal 1.
           </p>
         </div>
@@ -130,7 +130,7 @@ export function PDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The probability of hitting exactly one point
+            The probability of hitting exactly one point
             in a continuous range is zero — like the probability of a dart landing
             on exactly π inches from the center. The area of a single line is zero.
           </p>
@@ -169,7 +169,7 @@ export function PDF() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Let f(x) = 2x for 0 ≤ x ≤ 1. Find P(X &gt; 0.5):
+            <strong>Example</strong> · Let f(x) = 2x for 0 ≤ x ≤ 1. Find P(X &gt; 0.5):
           </p>
           <div class="formula" data-latex="P(X > 0.5) = \int_{0.5}^{1} 2x \, dx = [x^2]_{0.5}^{1} = 1 - 0.25 = 0.75"></div>
         </div>
@@ -200,7 +200,7 @@ export function PDF() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Is f(x) = 3x² for 0 ≤ x ≤ 1 a valid PDF?
+            <strong>Example</strong> · Is f(x) = 3x² for 0 ≤ x ≤ 1 a valid PDF?
           </p>
           <p>✓ f(x) = 3x² ≥ 0 for all x in [0,1]</p>
           <div class="formula" data-latex="\int_0^1 3x^2 \, dx = [x^3]_0^1 = 1 - 0 = 1 \checkmark"></div>
@@ -222,7 +222,7 @@ export function PDF() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The constant c "normalizes" the function so
+            The constant c "normalizes" the function so
             the total area equals 1.
           </p>
         </div>

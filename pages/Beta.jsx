@@ -35,7 +35,7 @@ export function Beta() {
         <h2>The Beta Function</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The beta function B(α, β) is the
+            The beta function B(α, β) is the
             normalizing constant:
           </p>
           <div class="formula" data-latex="B(\alpha, \beta) = \int_0^1 x^{\alpha-1}(1-x)^{\beta-1} dx"></div>
@@ -46,14 +46,14 @@ export function Beta() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> B(3, 2):
+            <strong>Example</strong> · B(3, 2):
           </p>
           <div class="formula" data-latex="B(3, 2) = \frac{\Gamma(3)\Gamma(2)}{\Gamma(5)} = \frac{2! \cdot 1!}{4!} = \frac{2 \cdot 1}{24} = \frac{1}{12}"></div>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Density Function:</strong>
@@ -120,7 +120,7 @@ export function Beta() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>No closed form in general.</strong> Expressed using the
@@ -147,13 +147,13 @@ export function Beta() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The mean is α's "share" of the total
+            The mean is α's "share" of the total
             α + β. Think of α successes out of α + β trials.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Beta(3, 2):
+            <strong>Example</strong> · Beta(3, 2):
           </p>
           <div class="formula" data-latex="E[X] = \frac{3}{3+2} = \frac{3}{5} = 0.6"></div>
         </div>
@@ -169,13 +169,13 @@ export function Beta() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Larger α + β means more "data" and less
+            Larger α + β means more "data" and less
             variance. The distribution becomes more concentrated.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Beta(3, 2):
+            <strong>Example</strong> · Beta(3, 2):
           </p>
           <div class="formula" data-latex="Var(X) = \frac{3 \times 2}{5^2 \times 6} = \frac{6}{150} = 0.04"></div>
         </div>
@@ -254,7 +254,7 @@ export function Beta() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Swapping α and β mirrors the distribution
+            Swapping α and β mirrors the distribution
             around 0.5. The complement has swapped parameters.
           </p>
         </div>
@@ -264,7 +264,7 @@ export function Beta() {
         <h2>Order Statistics Connection</h2>
         <div class="definition">
           <p>
-            <strong>Property:</strong> If U₁, U₂, ..., Uₙ are i.i.d. Uniform(0, 1),
+            <strong>Property:</strong> If U₁, U₂, ..., Uₙ are independent and identically distributed (i.i.d.) Uniform(0, 1),
             the kth order statistic has:
           </p>
           <div class="formula" data-latex="U_{(k)} \sim \text{Beta}(k, n-k+1)"></div>
@@ -330,7 +330,7 @@ export function Beta() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Prior Beta(2, 2), observe 7 successes in
+            <strong>Example</strong> · Prior Beta(2, 2), observe 7 successes in
             10 trials. Posterior?
           </p>
           <div class="formula" data-latex="\text{Posterior} \sim \text{Beta}(2+7, 2+3) = \text{Beta}(9, 5)"></div>
@@ -348,7 +348,7 @@ export function Beta() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The beta represents a "proportion" of
+            The beta represents a "proportion" of
             two gamma random variables.
           </p>
         </div>
@@ -387,7 +387,7 @@ export function Beta() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Beta(2, 1). Find P(X &lt; 0.5):
+            <strong>Example</strong> · X ~ Beta(2, 1). Find P(X &lt; 0.5):
           </p>
           <div class="formula" data-latex="f(x) = \frac{\Gamma(3)}{\Gamma(2)\Gamma(1)} x^1(1-x)^0 = 2x"></div>
           <div class="formula" data-latex="P(X < 0.5) = \int_0^{0.5} 2x \, dx = x^2 \Big|_0^{0.5} = 0.25"></div>

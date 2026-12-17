@@ -11,7 +11,7 @@ export function Lognormal() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> X has a lognormal distribution if
+            X has a lognormal distribution if
             ln(X) is normally distributed:
           </p>
           <div class="formula" data-latex="X \sim \text{Lognormal}(\mu, \sigma^2) \iff \ln(X) \sim N(\mu, \sigma^2)"></div>
@@ -61,14 +61,14 @@ export function Lognormal() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Exponentiating a normal gives lognormal.
+            Exponentiating a normal gives lognormal.
             Taking log of lognormal gives normal.
           </p>
         </div>
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Density Function:</strong>
@@ -98,7 +98,7 @@ export function Lognormal() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>Using the normal CDF:</strong>
@@ -113,7 +113,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Lognormal(2, 0.25). Find P(X &lt; 10):
+            <strong>Example</strong> · X ~ Lognormal(2, 0.25). Find P(X &lt; 10):
           </p>
           <div class="formula" data-latex="P(X < 10) = \Phi\left(\frac{\ln 10 - 2}{0.5}\right) = \Phi\left(\frac{2.303 - 2}{0.5}\right) = \Phi(0.606) \approx 0.728"></div>
         </div>
@@ -135,7 +135,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Lognormal(2, 0.25):
+            <strong>Example</strong> · X ~ Lognormal(2, 0.25):
           </p>
           <div class="formula" data-latex="E[X] = e^{2 + 0.25/2} = e^{2.125} \approx 8.37"></div>
         </div>
@@ -153,7 +153,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Lognormal(2, 0.25):
+            <strong>Example</strong> · X ~ Lognormal(2, 0.25):
           </p>
           <div class="formula" data-latex="Var(X) = e^{4 + 0.25}(e^{0.25} - 1) = e^{4.25}(1.284 - 1) \approx 70.1 \times 0.284 \approx 19.9"></div>
         </div>
@@ -212,7 +212,7 @@ export function Lognormal() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The median is simply e^μ — the "natural"
+            The median is simply e^μ — the "natural"
             center. The mode is smaller, mean is larger due to the long right tail.
           </p>
         </div>
@@ -267,7 +267,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If X ~ Lognormal(2, 1), find distribution of X²:
+            <strong>Example</strong> · If X ~ Lognormal(2, 1), find distribution of X²:
           </p>
           <div class="formula" data-latex="X^2 \sim \text{Lognormal}(4, 4)"></div>
         </div>
@@ -283,7 +283,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Lognormal(3, 0.5²). Find P(15 &lt; X &lt; 30):
+            <strong>Example</strong> · X ~ Lognormal(3, 0.5²). Find P(15 &lt; X &lt; 30):
           </p>
           <div class="formula" data-latex="P(15 < X < 30) = \Phi\left(\frac{\ln 30 - 3}{0.5}\right) - \Phi\left(\frac{\ln 15 - 3}{0.5}\right)"></div>
           <div class="formula" data-latex="= \Phi\left(\frac{3.401 - 3}{0.5}\right) - \Phi\left(\frac{2.708 - 3}{0.5}\right)"></div>
@@ -302,7 +302,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> X ~ Lognormal(3, 0.5²). Find 95th percentile:
+            <strong>Example</strong> · X ~ Lognormal(3, 0.5²). Find 95th percentile:
           </p>
           <p>z₀.₉₅ = 1.645</p>
           <div class="formula" data-latex="x_{0.95} = e^{3 + 1.645(0.5)} = e^{3.8225} \approx 45.7"></div>
@@ -320,7 +320,7 @@ export function Lognormal() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> E[X] = 10, Var(X) = 25. Find μ, σ²:
+            <strong>Example</strong> · E[X] = 10, Var(X) = 25. Find μ, σ²:
           </p>
           <div class="formula" data-latex="\sigma^2 = \ln\left(1 + \frac{25}{100}\right) = \ln(1.25) \approx 0.223"></div>
           <div class="formula" data-latex="\mu = \ln(10) - \frac{0.223}{2} = 2.303 - 0.111 \approx 2.19"></div>

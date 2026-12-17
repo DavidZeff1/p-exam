@@ -2,12 +2,12 @@
   "urv-d2-conditional-continuous": {
     "intro": "Conditioning restricts the possible losses and rescales the density on the remaining region.",
     "objectives": [
-      "Normalize a density after conditioning.",
+      "Restrict a density to a smaller interval and make its area equal to one.",
       "Use survival functions and distinguish truncation from a deductible."
     ],
     "sections": [
       {
-        "title": "Restrict and normalize",
+        "title": "Why you divide by the probability of the condition",
         "paragraphs": [
           "For an event $A$ with positive probability, $P(B\\mid A)=P(B\\cap A)/P(A)$. For $a<X<b$, the conditional density is $f_X(x)/(F(b)-F(a))$ on $(a,b)$ and zero elsewhere.",
           "$$P(X>t\\mid X>d)=\\frac{S(t)}{S(d)},\\qquad t\\ge d,\\quad S(x)=1-F(x).$$"
@@ -24,7 +24,7 @@
         "title": "Conditional expectation",
         "paragraphs": [
           "$$E[g(X)\\mid X>d]=\\frac{\\int_d^\\infty g(x)f_X(x)\\,dx}{S(d)}.$$",
-          "Use the original loss for a loss conditional on a claim. Use $g(x)=x-d$ for the payment above an ordinary deductible."
+          "If the question asks for the size of a loss above a threshold, keep the full loss amount. Use $g(x)=x-d$ for the payment above an ordinary deductible."
         ]
       },
       {
@@ -34,13 +34,13 @@
         ]
       }
     ],
-    "tip": "An unconditional payment includes zero payments. A payment conditional on being positive does not."
+    "tip": "Circle the group you are averaging over. \u201cPer loss\u201d includes losses with no payment. \u201cPer payment\u201d includes only positive payments."
   },
   "urv-e1-expected-value": {
     "intro": "Expected value is a probability-weighted average. For insurance, it describes long-run average cost, rather than the most likely individual loss.",
     "objectives": [
       "Compute discrete and continuous expectations.",
-      "Apply LOTUS and linearity to functions of a loss."
+      "Find the average payment directly from the possible losses."
     ],
     "sections": [
       {
@@ -51,10 +51,10 @@
         ]
       },
       {
-        "title": "Functions of a variable: LOTUS",
+        "title": "How to average a function of a loss",
         "paragraphs": [
           "$$E[g(X)]=\\sum_x g(x)p_X(x)\\quad\\text{or}\\quad \\int g(x)f_X(x)\\,dx.$$",
-          "You can compute a payment expectation directly from the original loss without first deriving its distribution."
+          "This shortcut is called the law of the unconscious statistician (LOTUS). Calculate the payment for each loss and weight it by the probability of that loss. You can skip finding a separate distribution for the payment."
         ]
       },
       {
@@ -72,7 +72,7 @@
         ]
       }
     ],
-    "tip": "In general, $E[g(X)]\\ne g(E[X])$. Linearity applies to sums, not arbitrary nonlinear functions."
+    "tip": "Apply the payment rule to each possible loss before taking the average. A deductible can wipe out a small loss while leaving part of a larger loss payable."
   },
   "urv-e2-moments": {
     "intro": "Moments summarize location, spread, and shape. Exam calculations often need only the first and second raw moments.",
@@ -109,7 +109,7 @@
         ]
       }
     ],
-    "tip": "Calculate the raw second moment first, then subtract the square of the mean. Moment generating functions are extra material, not a requirement of this syllabus."
+    "tip": "Square each value before you average it to get $E[X^2]$. To get $(E[X])^2$, find the average first and square it at the end. The difference is the variance."
   },
   "urv-e3-mode-median-percentiles": {
     "intro": "The mean, mode, and median answer different questions. Percentiles identify loss thresholds exceeded with a specified probability.",
@@ -144,7 +144,7 @@
         ]
       }
     ],
-    "tip": "A 95th percentile leaves 5% in the upper tail. Convert the wording into a CDF probability before solving."
+    "tip": "Translate \u201cexceeded 5% of the time\u201d into \u201cat or below 95% of the time.\u201d For a continuous distribution, solve $F(q)=0.95$."
   },
   "urv-f1-variance": {
     "intro": "Variance measures squared deviations around the mean. Its units are the square of the loss units.",
@@ -181,7 +181,7 @@
         ]
       }
     ],
-    "tip": "Keep full precision for both raw moments before subtracting. A negative variance indicates an error or excessive rounding."
+    "tip": "Keep all the digits until you subtract the squared mean from the mean square. If the variance comes out negative, check both the arithmetic and the rounding."
   },
   "urv-f2-standard-deviation": {
     "intro": "Standard deviation converts squared spread back into the original units, making loss variability easier to interpret.",
@@ -217,7 +217,7 @@
         ]
       }
     ],
-    "tip": "In $N(\\mu,\\sigma^2)$, the second parameter is variance. Take its square root when standardizing."
+    "tip": "For $N(100,25)$, the variance is 25, so the standard deviation is 5. A value of 110 is two standard deviations above the mean."
   },
   "urv-f3-coefficient-variation": {
     "intro": "The coefficient of variation compares spread relative to the mean, useful when portfolios have different average costs.",
@@ -252,7 +252,7 @@
         ]
       }
     ],
-    "tip": "CV is not variance divided by the mean. It uses standard deviation; a zero mean makes this definition undefined."
+    "tip": "Divide the standard deviation by the mean. A standard deviation of 20 on a mean of 100 gives a coefficient of variation of 0.20, or 20%. This ratio is undefined when the mean is zero."
   },
   "urv-g1-deductibles": {
     "intro": "An ordinary deductible makes the policyholder pay the first portion of each covered loss. A franchise deductible uses a different payment rule.",
@@ -288,7 +288,7 @@
         ]
       }
     ],
-    "tip": "A deductible truncates the payment amount; it does not simply condition the original loss distribution."
+    "tip": "With an ordinary deductible of 500, losses of 200 and 500 both lead to zero payment. A loss of 800 leads to a payment of 300. Keep all three cases when averaging per loss."
   },
   "urv-g2-coinsurance": {
     "intro": "Coinsurance specifies what fraction of a covered loss the insurer pays. Identify whose percentage is being stated.",
@@ -323,7 +323,7 @@
         ]
       }
     ],
-    "tip": "Write the contract as one function before substituting the loss. The location of a cap relative to coinsurance matters."
+    "tip": "Check whose share the question gives. If the policyholder pays 20% after the deductible, multiply the remaining covered amount by 0.80 to find the insurer\u2019s share."
   },
   "urv-g3-benefit-limits": {
     "intro": "A benefit limit caps what the insurer pays. Capping creates probability mass at the maximum payment.",
@@ -358,7 +358,7 @@
         ]
       }
     ],
-    "tip": "Check whether the limit caps the original covered loss or the insurer payment. Never ignore the probability mass at the cap."
+    "tip": "A limit on covered loss comes before the insurer\u2019s share. A limit on the final payment comes after it. Include every loss that produces the maximum payment."
   },
   "urv-g4-inflation": {
     "intro": "Inflation scales the loss before applying fixed policy terms. A fixed deductible changes its relative size after inflation.",
@@ -393,7 +393,7 @@
         ]
       }
     ],
-    "tip": "Inflating a payment after subtracting a fixed deductible gives a different answer from inflating the loss first."
+    "tip": "If the loss rises from 1,000 to 1,100 and the deductible stays at 500, the payment rises from 500 to 600. A 10% rise in losses produces a 20% rise in this payment."
   },
   "urv-h1-loss-variable": {
     "intro": "Separate the occurrence of a claim from its severity. A loss random variable may include a substantial chance of no loss.",
@@ -418,7 +418,7 @@
       {
         "title": "Worked example",
         "paragraphs": [
-          "Claim probability is $0.1$. Conditional severity has mean $1000$ and variance $400000$. Then $E[X]=100$, $E[X^2]=0.1(400000+1000000)=140000$, and $\\operatorname{Var}(X)=130000$."
+          "Claim probability is $0.1$. Among policies with a claim, the loss has mean $1000$ and variance $400000$. Then $E[X]=100$, $E[X^2]=0.1(400000+1000000)=140000$, and $\\operatorname{Var}(X)=130000$."
         ]
       },
       {
@@ -428,7 +428,7 @@
         ]
       }
     ],
-    "tip": "Determine whether a supplied severity distribution is conditional on a claim or already includes no-claim outcomes."
+    "tip": "Check whether the average describes people who filed a claim or all policyholders. Multiply by the claim probability only if you still need to include the people with no claims."
   },
   "urv-h2-payment-variable": {
     "intro": "A policy transforms a loss into an insurer payment. Even a continuous loss can produce a mixed payment distribution.",
@@ -463,7 +463,7 @@
         ]
       }
     ],
-    "tip": "A payment PDF over positive amounts may integrate to less than one. The missing probability belongs to zero and any capped payment."
+    "tip": "If the density between zero and the cap has area 0.65, the remaining 0.35 belongs to payments at zero or at the cap. Account for both endpoints."
   },
   "urv-h3-moments-loss-payment": {
     "intro": "Calculate payment moments by applying the policy to the loss inside the expectation. Keep zero and capped outcomes in the calculation.",
@@ -499,7 +499,7 @@
         ]
       }
     ],
-    "tip": "The second moment is not the variance. For a cap, include the cap amount raised to the relevant power times its probability."
+    "tip": "A cap of 100 reached with probability 0.2 contributes $100(0.2)$ to the mean and $100^2(0.2)$ to the second moment. Subtract the squared mean only after combining all the contributions."
   },
   "mrv-a1-joint-distributions": {
     "intro": "A joint PMF assigns probability to each possible pair. Row and column totals recover the individual distributions.",
@@ -534,7 +534,7 @@
         ]
       }
     ],
-    "tip": "This syllabus requires discrete joint and conditional calculations. Continuous order statistics and sums of independent normals are covered in their own chapters."
+    "tip": "For a single pair of values, read one cell. For the probability of one variable alone, add all cells in its row or column. The whole table must add up to 1."
   },
   "mrv-a2-conditional-distributions": {
     "intro": "Conditioning on one coordinate reduces the joint table to a row or column and normalizes its entries.",
@@ -570,7 +570,7 @@
         ]
       }
     ],
-    "tip": "Do not divide by the probability of the variable you are trying to find. The denominator is the probability of the condition."
+    "tip": "Read the words after \u201cgiven\u201d first. If the question says \u201cgiven $Y=2$,\u201d the denominator is the total of all cells with $Y=2$."
   },
   "mrv-b1-joint-moments": {
     "intro": "Joint moments summarize the combined behavior of two discrete variables. Marginal and conditional moments use the same weighted-average principle.",
@@ -607,7 +607,7 @@
         ]
       }
     ],
-    "tip": "$E[XY]=E[X]E[Y]$ follows from independence; it is not a general identity for joint distributions."
+    "tip": "When averaging a product, multiply the two values in each cell by that cell\u2019s probability. You can use $E[XY]=E[X]E[Y]$ if the variables are independent."
   },
   "mrv-b2-conditional-variance": {
     "intro": "Conditional and marginal distributions describe different populations. Compute the variance using the probability weights for the population specified.",
@@ -643,7 +643,7 @@
         ]
       }
     ],
-    "tip": "A condition can increase or decrease variance. Do not assume conditional variance always shrinks."
+    "tip": "A particular group may vary more than the entire population. Calculate the variance inside the specified group using that group\u2019s own mean."
   },
   "mrv-c1-covariance": {
     "intro": "Covariance measures the direction of linear association. Correlation rescales that association to a dimensionless number between \u22121 and 1.",
@@ -680,7 +680,7 @@
         ]
       }
     ],
-    "tip": "Independence implies zero covariance when the relevant moments exist. The converse is false."
+    "tip": "Independence implies zero covariance when the moments exist. To check independence, compare each joint probability with the product of its two marginal probabilities."
   },
   "mrv-d1-order-statistics": {
     "intro": "Order statistics are sample values sorted from smallest to largest. Their distributions describe maximum claims, minimum waiting times, and ranked losses.",
@@ -735,7 +735,7 @@
         ]
       }
     ],
-    "tip": "The second largest of n observations is rank n\u22121, not rank 2. The beta and binomial rank formulas require identically distributed observations."
+    "tip": "Write the values in increasing order. With eight observations, the second largest is seventh from the left. In general its rank is $n-1$."
   },
   "mrv-e1-linear-combinations": {
     "intro": "Linear combinations represent totals, differences, and weighted portfolios. Start with the mean and variance, then identify the distribution.",
@@ -776,7 +776,7 @@
         ]
       }
     ],
-    "tip": "Weights are squared in the variance. A negative weight reverses the mean contribution but never creates a negative variance contribution."
+    "tip": "In $X-2Y$, the coefficient of $Y$ is $-2$. Its variance term is $4\\operatorname{Var}(Y)$. If the variables are dependent, include the covariance term too."
   },
   "mrv-e2-linear-moments": {
     "intro": "Expectations of linear combinations are linear. Variances use squared weights and, when necessary, covariance terms.",
@@ -811,7 +811,7 @@
         ]
       }
     ],
-    "tip": "A constant adds to the mean, contributes zero variance, and still affects the second raw moment through the squared mean."
+    "tip": "Adding a fixed fee shifts the mean but leaves the variance alone. To get the new second moment, add the square of the new mean to the variance."
   },
   "mrv-f1-central-limit-theorem": {
     "intro": "The CLT approximates the distribution of a large sum or average of independent, identically distributed variables with finite variance.",
@@ -854,6 +854,6 @@
         ]
       }
     ],
-    "tip": "Standardize totals with SD times the square root of n; standardize averages with SD divided by the square root of n."
+    "tip": "For 100 independent losses with the same standard deviation of 20, the total has standard deviation $20\\sqrt{100}=200$. The average has standard deviation $20/\\sqrt{100}=2$."
   }
 }

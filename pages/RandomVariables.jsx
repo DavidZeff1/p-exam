@@ -11,7 +11,7 @@ export function RandomVariables() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> A random variable X is a function from
+            A random variable X is a function from
             the sample space S to the real numbers:
           </p>
           <div class="formula" data-latex="X: S \rightarrow \mathbb{R}"></div>
@@ -21,14 +21,14 @@ export function RandomVariables() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> A random variable converts outcomes like
+            A random variable converts outcomes like
             "heads" or "rolled a 4" into numbers we can do math with. Instead of
             asking P(heads), we ask P(X = 1).
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Flip a coin. Define X = 1 if heads, X = 0
+            <strong>Example</strong> · Flip a coin. Define X = 1 if heads, X = 0
             if tails. Now X is a random variable that maps {'{H, T}'} → {'{0, 1}'}.
           </p>
         </div>
@@ -91,7 +91,7 @@ export function RandomVariables() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> If X = number on a die roll:
+            <strong>Example</strong> · If X = number on a die roll:
           </p>
           <div class="formula" data-latex="P(X = 3) = \frac{1}{6}"></div>
           <div class="formula" data-latex="P(X \leq 2) = P(X=1) + P(X=2) = \frac{2}{6} = \frac{1}{3}"></div>
@@ -102,7 +102,7 @@ export function RandomVariables() {
         <h2>Support (Range)</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The support of X is the set of all values
+            The support of X is the set of all values
             X can take with positive probability:
           </p>
           <div class="formula" data-latex="\text{Support}(X) = \{x : P(X = x) > 0\} \quad \text{(discrete)}"></div>
@@ -110,7 +110,7 @@ export function RandomVariables() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> The support tells you which values are
+            The support tells you which values are
             "possible." Values outside the support have zero probability.
           </p>
         </div>
@@ -140,14 +140,14 @@ export function RandomVariables() {
         <h2>Indicator Random Variables</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> An indicator variable I_A equals 1 if event
+            An indicator variable I_A equals 1 if event
             A occurs, 0 otherwise:
           </p>
           <div class="formula" data-latex="I_A = \begin{cases} 1 & \text{if } A \text{ occurs} \\ 0 & \text{if } A \text{ does not occur} \end{cases}"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Indicator variables are the simplest random
+            Indicator variables are the simplest random
             variables — just yes/no converted to 1/0. Very useful for counting.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function RandomVariables() {
             <li>Y = aX + b (linear)</li>
           </ul>
           <p>
-            <strong>Example:</strong> If X is claim size, then Y = min(X, 1000) is
+            <strong>Example</strong> · If X is claim size, then Y = min(X, 1000) is
             the payment with a $1000 benefit limit.
           </p>
         </div>

@@ -21,9 +21,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> You can't have negative chance. The
-            "worst" an event can be is impossible (probability 0), but it can
-            never be "less than impossible."
+            Probability starts at zero. For instance, a fair six-sided die has no face marked 7, so the probability of rolling a 7 is zero.
           </p>
         </div>
         <div class="visual">
@@ -61,7 +59,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Something must happen. When you roll a
+            Something must happen. When you roll a
             die, you're 100% certain to get some outcome. This anchors our
             probability scale — total certainty equals 1.
           </p>
@@ -96,7 +94,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If events can't overlap, you can just
+            If events can't overlap, you can just
             add their probabilities. The chance of "A or B or C" is the sum of
             each individual chance — but only when they're mutually exclusive.
           </p>
@@ -134,7 +132,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If nothing is in the event, there's no
+            If nothing is in the event, there's no
             chance of it happening.
           </p>
         </div>
@@ -165,7 +163,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> A and "not A" together cover everything.
+            A and "not A" together cover everything.
             If there's a 70% chance of rain, there's a 30% chance of no rain.
           </p>
         </div>
@@ -202,7 +200,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> When you add P(A) and P(B), you count
+            When you add P(A) and P(B), you count
             the overlap twice. Subtract it once to get the correct total.
           </p>
         </div>
@@ -234,7 +232,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Add individuals, subtract pairs
+            Add individuals, subtract pairs
             (overcounted), add back the triple (subtracted too many times). The
             pattern alternates: add, subtract, add...
           </p>
@@ -262,7 +260,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> A smaller target is harder to hit. If
+            A smaller target is harder to hit. If
             every outcome in A is also in B, then B has "at least as much
             probability" as A.
           </p>
@@ -291,7 +289,7 @@ export function AxiomsOfProbability() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Adding probabilities might double-count
+            Adding probabilities might double-count
             overlaps, so the true union probability is at most the sum. Equality
             holds only when events are mutually exclusive.
           </p>

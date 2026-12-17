@@ -1,1005 +1,1005 @@
 export default {
   "a1-set-functions": {
-    "scenario": "How could you assign a dollar amount to every collection of claims?",
-    "intuition": "A set function takes a whole collection as its input and returns one value. Probability is one example; a claim total is another.",
-    "method": "Identify the input set and what the output measures.",
-    "trap": "A set function need not be a probability.",
+    "scenario": "Three claims are worth 200 each. Why might one report show 3 and another show 600?",
+    "intuition": "One person counts the claims. The other adds their amounts. Each rule takes a set of claims and returns one number. We call that rule a set function.",
+    "method": "Identify the set first. Then ask what the rule measures.",
+    "trap": "A count, a dollar total and a probability measure different things. Only the probability must stay between 0 and 1 in these examples.",
     "check": {
-      "question": "Must every set function take values between 0 and 1?",
+      "question": "Must every set function give a value between 0 and 1?",
       "choices": [
         "Yes, every set function is a probability.",
-        "Yes; a set can only contain one outcome.",
+        "Yes. A set can only contain one outcome.",
         "No. A function that totals claim amounts can exceed 1."
       ],
       "answer": 2,
-      "explanation": "A total-loss set function can return 5000. The probability axioms impose additional restrictions."
+      "explanation": "Adding the three claim amounts gives 600. A probability must lie between 0 and 1, but a total can be much larger."
     },
-    "setup": "Write the collection of inputs, then apply the stated rule to that whole collection."
+    "setup": "Write down the members of the set. Apply the rule once to the whole set."
   },
   "a2-venn-diagrams": {
-    "scenario": "Some policyholders have both auto and home coverage. How can you count them only once?",
-    "intuition": "A Venn diagram makes overlapping events visible. Read each region as an event before adding its probability.",
-    "method": "Translate and, or, and not into intersection, union, and complement.",
-    "trap": "Adding both circles counts their intersection twice.",
+    "scenario": "A customer buys both home and auto insurance. Which part of a Venn diagram represents that customer?",
+    "intuition": "Each circle represents a group. The overlap contains everyone who belongs to both. Each customer occupies exactly one region of the diagram.",
+    "method": "Shade the regions that match the wording before adding any numbers.",
+    "trap": "Adding both circle totals counts the overlap twice.",
     "check": {
-      "question": "Where do outcomes in A but not B belong?",
+      "question": "Where would you shade A but not B?",
       "choices": [
         "Inside the overlap.",
         "Inside A and outside B.",
         "Outside both circles."
       ],
       "answer": 1,
-      "explanation": "The event is the intersection of A with the complement of B."
+      "explanation": "Start with the entire circle for A. Remove its overlap with B. The remaining region is A ∩ Bᶜ."
     },
-    "setup": "Write P(A union B)=P(A)+P(B)-P(A intersection B). For exactly one, remove the overlap from both events."
+    "setup": "Fill in the overlap first. Subtract it from each circle total to find the two exclusive groups."
   },
   "a3-sample-space": {
-    "scenario": "What counts as one outcome when you observe claims on two policies?",
-    "intuition": "The sample space lists complete outcomes. Define one outcome before deciding which outcomes satisfy the question.",
-    "method": "List complete outcomes, then decide whether they are equally likely.",
-    "trap": "Counting favorable outcomes only works as a probability ratio when outcomes are equally likely.",
+    "scenario": "You record yes or no for each of two policies, depending on whether it had a claim. How many different records are possible?",
+    "intuition": "The sample space lists every possible result. If you keep track of which policy had a claim, a claim on the first policy alone differs from a claim on the second alone.",
+    "method": "Decide what counts as one complete outcome and list all possibilities.",
+    "trap": "Listing outcomes does not make them equally likely.",
     "check": {
-      "question": "Two yes/no claim indicators are observed. How many ordered outcomes are there?",
+      "question": "For each of two policies, record whether it had a claim. How many outcomes are possible?",
       "choices": [
         "Four.",
         "Two.",
         "Three."
       ],
       "answer": 0,
-      "explanation": "The outcomes are no/no, no/yes, yes/no, and yes/yes. The policy labels distinguish the middle two."
+      "explanation": "The four records are no/no, no/yes, yes/no and yes/yes. The middle two differ because the claim belongs to a different policy."
     },
-    "setup": "List complete outcomes and mark every outcome satisfying the question. For at least one, consider the complement of none."
+    "setup": "Use one position for each policy. Write yes or no in each position and check that every possible result appears once."
   },
   "a4-events": {
-    "scenario": "What does “at least one claim” include when two policies are observed?",
-    "intuition": "An event collects every outcome that meets a condition. Its complement is often simpler to calculate.",
-    "method": "Write the event and its complement in words first.",
-    "trap": "At least one includes both; exactly one does not.",
+    "scenario": "What does “at least one claim” include?",
+    "intuition": "An event is the set of outcomes that meet a condition. One, two and three claims all qualify. Only zero claims fails the condition.",
+    "method": "Translate the words into a list or inequality before calculating.",
+    "trap": "“At least one” includes exactly one. “More than one” excludes it.",
     "check": {
-      "question": "What is the complement of at least one claim?",
+      "question": "Which event is the complement of “at least one claim”?",
       "choices": [
         "No claims.",
         "Exactly one claim.",
         "Two claims."
       ],
       "answer": 0,
-      "explanation": "Every outcome either has no claims or at least one claim."
+      "explanation": "The phrase “at least one” covers every positive count. The only count left is zero."
     },
-    "setup": "List complete outcomes and mark every outcome satisfying the question. For at least one, consider the complement of none."
+    "setup": "Write the event and its opposite. If the opposite is easier to count, subtract its probability from 1."
   },
   "a5-probability-set-function": {
-    "scenario": "Why can you add some event probabilities directly but not others?",
-    "intuition": "Probability assigns a number to an event. Additivity applies directly to disjoint events because no outcome is counted twice.",
-    "method": "Check for overlap before adding probabilities.",
-    "trap": "Probabilities of overlapping events are not directly additive.",
+    "scenario": "How can you combine the probabilities of two events without counting anyone twice?",
+    "intuition": "Probability assigns a number to each event. For events that cannot happen together, you can add their probabilities because the groups share no outcomes.",
+    "method": "Check whether the events overlap before adding their probabilities.",
+    "trap": "Two events can be independent and still happen together.",
     "check": {
-      "question": "When is P(A union B) equal to P(A)+P(B)?",
+      "question": "When can you add P(A) and P(B) to find P(A ∪ B) without making a correction?",
       "choices": [
         "Whenever A and B are independent.",
         "Whenever both probabilities are positive.",
         "When A and B are disjoint."
       ],
       "answer": 2,
-      "explanation": "Disjoint events have an empty intersection; independence is a different property."
+      "explanation": "Disjoint events have no overlap. More generally, the sum works whenever P(A ∩ B) = 0."
     },
-    "setup": "For disjoint exhaustive outcomes, set the sum of their probabilities equal to one. Check that every mass is nonnegative."
+    "setup": "For two overlapping events, add their probabilities and subtract the probability of both once."
   },
   "a6-axioms-probability": {
-    "scenario": "Can a proposed table really describe a probability model?",
-    "intuition": "A valid model assigns nonnegative probabilities and total probability one. These simple rules constrain every calculation.",
-    "method": "Check nonnegativity, total mass, and disjoint additivity.",
-    "trap": "Individual entries in range do not guarantee their total is one.",
+    "scenario": "A table gives a probability for every possible outcome. How can you tell whether the table makes sense?",
+    "intuition": "Each probability must be nonnegative. When the rows cover all possible outcomes and no outcome appears twice, the probabilities must add to 1.",
+    "method": "Check the individual entries, then check that the rows cover every outcome exactly once.",
+    "trap": "Each entry can look reasonable on its own even when the total exceeds 1.",
     "check": {
-      "question": "Probabilities 0.2, 0.3, and 0.6 cover disjoint exhaustive outcomes. Is the model valid?",
+      "question": "The only possible outcomes have probabilities 0.2, 0.3 and 0.6. Is this a valid model?",
       "choices": [
-        "Yes; each entry is between zero and one.",
-        "No; they sum to 1.1.",
-        "Yes; there are three outcomes."
+        "Yes. Each entry is between zero and one.",
+        "No. They sum to 1.1.",
+        "Yes. There are three outcomes."
       ],
       "answer": 1,
-      "explanation": "Disjoint exhaustive outcomes must have probabilities summing to exactly one."
+      "explanation": "Each number is between 0 and 1, but together they add up to 1.1. The probabilities of all possible outcomes must add up to 1."
     },
-    "setup": "For disjoint exhaustive outcomes, set the sum of their probabilities equal to one. Check that every mass is nonnegative."
+    "setup": "For a missing entry, subtract the sum of the known probabilities from 1. Check that the result is between 0 and 1."
   },
   "b1-counting-principles": {
-    "scenario": "How many policies can be built from three deductible options and two coverage options?",
-    "intuition": "Count choices stage by stage. Multiply when every first choice can be paired with every second choice; add across disjoint alternatives.",
-    "method": "Describe the stages and check whether every pairing is allowed.",
-    "trap": "Restrictions can change the number of choices at later stages.",
+    "scenario": "A customer can choose one of three deductibles and one of two coverage levels. How many policies can you offer?",
+    "intuition": "Each deductible can go with either coverage level. That gives two choices for each of three starting points, or six policies.",
+    "method": "Multiply the number of choices at each stage when every earlier choice leaves the same number of options.",
+    "trap": "A restriction can change how many choices remain.",
     "check": {
-      "question": "Three deductibles can each be paired with two coverage options. How many policies?",
+      "question": "You can pair each of three deductibles with either of two coverage levels. How many policies can you offer?",
       "choices": [
         "Five.",
         "Nine.",
         "Six."
       ],
       "answer": 2,
-      "explanation": "Each of the three first choices has two second choices, giving 3 times 2."
+      "explanation": "Each deductible gives you two options. That makes 2 + 2 + 2 = 6 policies."
     },
-    "setup": "Write one factor for each choice stage. Recalculate later factors when earlier choices impose restrictions."
+    "setup": "Draw a branch for each first choice. If the branches have different numbers of endings, count each branch separately and add."
   },
   "b2-permutations": {
-    "scenario": "How many ways can you assign three different prizes to five people?",
-    "intuition": "Order matters when roles or positions differ. Count arrangements rather than unordered groups.",
-    "method": "Ask whether swapping two selected people changes the outcome.",
-    "trap": "A committee and a ranked list have different counts.",
+    "scenario": "Five people apply for president and treasurer. How many ways can you fill the two roles?",
+    "intuition": "There are five choices for president. Once you choose a president, four people remain for treasurer. Swapping the two people changes the result.",
+    "method": "Use a permutation when the positions have different roles or the order matters.",
+    "trap": "Allowing one person to fill both roles would change the count.",
     "check": {
-      "question": "Does swapping the president and treasurer create a different assignment?",
+      "question": "If the president and treasurer trade roles, does the assignment change?",
       "choices": [
-        "No; the same people are selected.",
-        "Yes; the roles are different.",
+        "No. The same people are selected.",
+        "Yes. The roles are different.",
         "Only if the people have different ages."
       ],
       "answer": 1,
-      "explanation": "Different labeled roles make order relevant."
+      "explanation": "The people stay the same, but each person now has a different job. Order matters when you fill distinct roles."
     },
-    "setup": "For r different labeled positions chosen from n people without repeats, write n(n-1)...(n-r+1)."
+    "setup": "Write one space for each role and multiply the number of choices left for each space."
   },
   "b3-combinations": {
-    "scenario": "How many committees of three can be chosen from five people?",
-    "intuition": "When only membership matters, many ordered lists describe the same group. Divide out those repeated arrangements.",
-    "method": "Use combinations when order within the selection is irrelevant.",
-    "trap": "Do not divide by a factorial when positions are labeled.",
+    "scenario": "Five people volunteer for a two-person committee. How many different committees can you form?",
+    "intuition": "Choosing Ana then Ben gives the same committee as choosing Ben then Ana. Counting both orders would count each pair twice.",
+    "method": "Use a combination when only group membership matters.",
+    "trap": "An ordered list counts the same group once for every possible arrangement.",
     "check": {
-      "question": "Does selecting A, B, C differ from selecting C, A, B for an ordinary committee?",
+      "question": "Do the lists A, B, C and C, A, B describe different committees if everyone has the same role?",
       "choices": [
-        "Yes; every ordering is a different committee.",
-        "No; membership is the same.",
+        "Yes. Every ordering is a different committee.",
+        "No. Membership is the same.",
         "Only if selection is without replacement."
       ],
       "answer": 1,
-      "explanation": "There are 3 factorial ordered lists for one three-member committee."
+      "explanation": "You can list three people in 3 × 2 × 1 = 6 orders. All six lists describe the same committee."
     },
-    "setup": "For an unordered selection of r from n, write n!/[r!(n-r)!]. Separate required groups before multiplying counts."
+    "setup": "Count ordered selections, then divide by the number of ways to arrange the selected members."
   },
   "b4-combinatorial-probability": {
-    "scenario": "A sample of claims contains two large losses. How many samples satisfy that condition?",
-    "intuition": "Count favorable selections and all selections using the same outcome definition. Their ratio is a probability when each selection is equally likely.",
-    "method": "Choose a counting model, then use it in numerator and denominator.",
-    "trap": "Mixing ordered numerators with unordered denominators changes the ratio.",
+    "scenario": "If you draw two files at random, how likely are you to find exactly one error?",
+    "intuition": "Count all possible pairs. Then count pairs with one incorrect file and one correct file. The fraction works because every pair has the same chance of selection.",
+    "method": "Divide the number of favorable outcomes by the total number of equally likely outcomes.",
+    "trap": "A numerator that counts ordered draws cannot be compared directly with a denominator that counts unordered pairs.",
     "check": {
-      "question": "Can an ordered favorable count be divided by an unordered total count?",
+      "question": "Can you count the favorable pairs in order and the possible pairs without regard to order?",
       "choices": [
-        "No; both counts must use the same outcome definition.",
-        "Yes; the ratio always corrects order.",
-        "Yes; if the numerator is smaller."
+        "No. Both counts must use the same rule.",
+        "Yes. The division always corrects for order.",
+        "Yes, if the numerator is smaller."
       ],
       "answer": 0,
-      "explanation": "A probability ratio needs consistent, equally likely elementary outcomes."
+      "explanation": "Count pairs the same way in both places. Otherwise a pair like AB and BA could count twice in the numerator and only once in the denominator."
     },
-    "setup": "Write probability as favorable equally likely selections divided by total equally likely selections. Use the same counting convention in both."
+    "setup": "Choose one counting rule for both totals. For exactly one error, choose one file from each group."
   },
   "c1-independent-events": {
-    "scenario": "Does knowing one policy had a claim change the chance another did?",
-    "intuition": "Independence means information about one event does not change the probability of the other. It permits multiplication of their probabilities.",
-    "method": "Check a stated independence assumption or the product identity.",
-    "trap": "Mutually exclusive positive-probability events are dependent.",
+    "scenario": "If you know a customer bought auto insurance, does that change the chance they bought home insurance?",
+    "intuition": "Two events are independent when learning that one happened leaves the chance of the other unchanged. This gives a direct test using their overlap.",
+    "method": "Compare the probability of both events with the product of their separate probabilities.",
+    "trap": "Events that cannot happen together are dependent if each has a positive probability.",
     "check": {
-      "question": "Can independent events each with probability 0.5 have an empty intersection?",
+      "question": "Two independent events each have probability 0.5. Can they be disjoint?",
       "choices": [
-        "Yes; independence means they cannot occur together.",
-        "No; their intersection must have probability 0.25.",
-        "Yes; their union must have probability 1."
+        "Yes. Independent events cannot occur together.",
+        "No. Their intersection must have probability 0.25.",
+        "Yes. Their union must have probability 1."
       ],
       "answer": 1,
-      "explanation": "Independence gives the product 0.5 times 0.5."
+      "explanation": "Independence gives P(A ∩ B) = 0.5 × 0.5 = 0.25. Disjoint events would have an overlap of zero."
     },
-    "setup": "For independent events, multiply their probabilities. For at least one, write one minus the product of no-occurrence probabilities."
+    "setup": "Multiply the two individual probabilities. Compare the result with the given probability of both events."
   },
   "c2-independent-trials": {
-    "scenario": "What is the chance no claim occurs across five independent policies?",
-    "intuition": "Independence lets you multiply probabilities across trials. For at least one occurrence, calculating no occurrences first is often easier.",
-    "method": "Use a product across independent trials; use a complement for at least one.",
-    "trap": "Identical trial probabilities alone do not establish independence.",
+    "scenario": "How likely is at least one claim across several independent policies?",
+    "intuition": "The opposite outcome is often easier to calculate. Every policy must have no claim. Independence lets you multiply those individual probabilities.",
+    "method": "For at least one success in independent trials, start with the chance of no successes.",
+    "trap": "Adding the individual claim probabilities counts some outcomes more than once.",
     "check": {
-      "question": "If each independent policy has claim probability p, what is the chance none of n has a claim?",
+      "question": "Each of n independent policies has a claim with probability p. What is the chance that none has a claim?",
       "choices": [
-        "1 minus p raised to n.",
-        "n times (1-p).",
-        "(1-p) raised to n."
+        "1 − pⁿ",
+        "n × (1 − p)",
+        "(1 − p)ⁿ"
       ],
       "answer": 2,
-      "explanation": "Every policy must avoid a claim, so multiply n no-claim probabilities."
+      "explanation": "Each policy has probability 1 − p of avoiding a claim. Independence lets you multiply that probability by itself n times."
     },
-    "setup": "For independent events, multiply their probabilities. For at least one, write one minus the product of no-occurrence probabilities."
+    "setup": "Find the chance that each trial fails. Multiply those chances, then subtract the product from 1."
   },
   "d1-mutually-exclusive": {
-    "scenario": "Can a single claim be both below 1000 and at least 1000?",
-    "intuition": "Mutually exclusive events cannot happen together. Their intersection is empty, so union probabilities add directly.",
-    "method": "Check whether one outcome can satisfy both descriptions.",
-    "trap": "Disjointness does not imply independence.",
+    "scenario": "Can a single die roll be both odd and even?",
+    "intuition": "No outcome belongs to both groups. We call events like these mutually exclusive, or disjoint.",
+    "method": "Look for a single outcome that would satisfy both conditions. If none exists, the events are disjoint.",
+    "trap": "If two disjoint events each have positive probability, knowing one happened rules out the other.",
     "check": {
-      "question": "Two disjoint events have positive probability. Are they independent?",
+      "question": "Two disjoint events each have a positive probability. Are they independent?",
       "choices": [
-        "Yes; disjoint means independent.",
+        "Yes. Disjoint means independent.",
         "No.",
         "Always, if their probabilities are equal."
       ],
       "answer": 1,
-      "explanation": "Their intersection is zero, but the product of their positive probabilities is positive."
+      "explanation": "Once one event occurs, the other becomes impossible. Knowing the first event occurred changes the probability of the second."
     },
-    "setup": "Set the intersection probability to zero. For a union of disjoint events, add the individual probabilities."
+    "setup": "For disjoint events, the probability of both is zero. Add their probabilities to find the chance of either."
   },
   "d2-partitions": {
-    "scenario": "An insurer has three risk classes. How can their claim rates give the overall rate?",
-    "intuition": "A partition separates the population into nonoverlapping groups that cover everyone. Weight each group rate by its population share.",
-    "method": "Check that the groups are exhaustive and disjoint before weighting.",
-    "trap": "Group rates are not averaged equally unless group sizes are equal.",
+    "scenario": "Most customers are low risk. How much should a small high-risk group affect the overall claim rate?",
+    "intuition": "A partition divides the population into groups. Every customer belongs to exactly one group. Larger groups contribute more customers to the overall rate.",
+    "method": "Weight each group’s claim rate by its share of the population.",
+    "trap": "A simple average gives a small group as much influence as a large one.",
     "check": {
-      "question": "Risk classes have different population shares. How should their claim rates be combined?",
+      "question": "How do you combine claim rates for risk groups of different sizes?",
       "choices": [
         "Weight each rate by its class probability.",
         "Take their unweighted average.",
         "Add the rates directly."
       ],
       "answer": 0,
-      "explanation": "The overall rate counts claims from each class in proportion to how common that class is."
+      "explanation": "Multiply each claim rate by the fraction of customers in that group. Add the results so that larger groups carry more weight."
     },
-    "setup": "Make a row for each group with its population share and conditional event rate. Multiply within rows, then add all group contributions."
+    "setup": "Multiply each group’s share by its claim rate. Add the results and check that the group shares total 1."
   },
   "e1-addition-rule": {
-    "scenario": "How likely is auto coverage or home coverage, including people with both?",
-    "intuition": "A union counts every qualifying outcome once. Subtract the intersection after adding the individual probabilities.",
-    "method": "Use union equals A plus B minus their intersection.",
-    "trap": "The word or is inclusive unless the question says exactly one.",
+    "scenario": "How many customers have home insurance, auto insurance or both?",
+    "intuition": "Adding the two totals counts customers with both policies twice. Subtracting the overlap once leaves each qualifying customer in the total once.",
+    "method": "Use the addition rule when either event, including both, satisfies the question.",
+    "trap": "“Exactly one” excludes the overlap entirely. “At least one” includes it.",
     "check": {
-      "question": "Why subtract the intersection in the addition rule?",
+      "question": "Why do you subtract P(A ∩ B) when you calculate P(A ∪ B)?",
       "choices": [
         "It was counted twice.",
         "It is impossible.",
         "It must be independent."
       ],
       "answer": 0,
-      "explanation": "An outcome in both events enters each individual probability, but belongs only once in the union."
+      "explanation": "A customer with both policies appears once in each total. Subtract the overlap once to count that customer exactly once."
     },
-    "setup": "Write P(A union B)=P(A)+P(B)-P(A intersection B). For exactly one, remove the overlap from both events."
+    "setup": "Add the two probabilities. Subtract the overlap once for at least one or twice for exactly one."
   },
   "e2-multiplication-rule": {
-    "scenario": "How likely is a claim followed by a large payment?",
-    "intuition": "Build a joint event in stages. Multiply the first-event probability by the second-event probability conditional on the first.",
-    "method": "Use a conditional probability at the second stage unless independence is established.",
-    "trap": "The unconditional second probability may differ from its conditional probability.",
+    "scenario": "What is the chance that a claim is filed and then approved?",
+    "intuition": "Only filed claims can be approved. Start with the chance of filing, then use the approval rate among filed claims.",
+    "method": "Multiply the probability of the first event by the probability of the second given the first.",
+    "trap": "The overall approval rate can differ from the approval rate within a particular group.",
     "check": {
-      "question": "Which identity always gives P(A intersection B) when P(A)>0?",
+      "question": "If P(A) > 0, which formula always gives P(A ∩ B)?",
       "choices": [
-        "P(A) times P(B given A).",
-        "P(A) times P(B).",
-        "P(A)+P(B)."
+        "P(A) × P(B given A)",
+        "P(A) × P(B)",
+        "P(A) + P(B)"
       ],
       "answer": 0,
-      "explanation": "The conditional factor restricts the second stage to outcomes where A occurs."
+      "explanation": "First find the fraction in A. Then take the fraction of that group that also belongs to B."
     },
-    "setup": "For a path write P(first event) times P(second given first). Add alternative paths only after checking they are disjoint."
+    "setup": "Follow one path at a time. Write down which outcomes remain possible at the second step."
   },
   "e3-combined-problems": {
-    "scenario": "A claim can arrive through several routes. Which rules should be used at each stage?",
-    "intuition": "Separate mutually exclusive routes, calculate each route with conditional multiplication, and then add the routes.",
-    "method": "Draw routes first; multiply along a route and add across disjoint routes.",
-    "trap": "Adding overlapping routes counts some outcomes more than once.",
+    "scenario": "A claim can reach approval through two different review processes. How do you combine them?",
+    "intuition": "Calculate the chance of reaching approval along each path. If each claim follows just one path, you can add those probabilities.",
+    "method": "Multiply along a path and add the probabilities of the separate paths that qualify.",
+    "trap": "Adding paths that overlap would count some outcomes twice.",
     "check": {
-      "question": "How do you combine disjoint routes through a probability tree?",
+      "question": "How do you find the probability of reaching a result by any of several mutually exclusive paths?",
       "choices": [
         "Add along each route, then multiply routes.",
         "Multiply every number in the whole tree.",
         "Multiply along each route, then add route probabilities."
       ],
       "answer": 2,
-      "explanation": "A route is a joint event; alternative disjoint routes form a union."
+      "explanation": "Multiply along each path to find its probability. Add the path probabilities because only one path can occur."
     },
-    "setup": "For a path write P(first event) times P(second given first). Add alternative paths only after checking they are disjoint."
+    "setup": "Draw the branches, label their probabilities and circle the endings that answer the question."
   },
   "f1-conditional-probability": {
-    "scenario": "Of policyholders who filed a claim, what fraction have home coverage?",
-    "intuition": "Given a claim, only claim-filing policyholders remain in the denominator. Conditional probability rescales that smaller population to total probability one.",
-    "method": "Put the event after given in the denominator.",
-    "trap": "Reversing the condition usually changes the answer.",
+    "scenario": "Among customers with auto insurance, how many also have home insurance?",
+    "intuition": "The word “among” limits the group you are looking at. Everyone in the denominator has auto insurance. Only customers with both policies belong in the numerator.",
+    "method": "Use the condition to choose the denominator. Then find the part of that group that meets the other requirement.",
+    "trap": "Reversing the condition changes the group you divide by.",
     "check": {
-      "question": "For P(A given B), which event defines the denominator?",
+      "question": "In P(A given B), which event determines the group you start with?",
       "choices": [
         "B.",
         "A.",
         "The union of A and B."
       ],
       "answer": 0,
-      "explanation": "The reference population is the event B, so divide the intersection probability by P(B)."
+      "explanation": "You already know B happened. Of the outcomes in B, keep the ones in A as well. This gives P(A ∩ B) / P(B)."
     },
-    "setup": "Write P(requested event intersection condition)/P(condition). Identify the conditioning population before inserting numbers."
+    "setup": "For P(A given B), divide the probability of both events by the probability of B. This requires P(B) greater than zero."
   },
   "f2-bayes-theorem": {
-    "scenario": "A claim was flagged as suspicious. What is the chance it is actually fraudulent?",
-    "intuition": "Among flagged claims, compare flagged fraud with all flagged claims. A sensitive screen can still flag many legitimate claims when fraud is rare.",
-    "method": "Reverse a known conditional probability using prior group shares and total probability.",
-    "trap": "Sensitivity is not the probability of fraud given a flag.",
+    "scenario": "A fraud detector flags a claim. How likely is it that the claim is fraudulent?",
+    "intuition": "A flag can come from a fraudulent claim or a legitimate one. Bayes’ theorem compares true flags with all flags, including false alarms.",
+    "method": "Use Bayes’ theorem when you know how often each group produces a result and want the group given that result.",
+    "trap": "A detector can catch most fraud and still produce many false alarms when fraud is rare.",
     "check": {
-      "question": "If fraud becomes rarer while screening accuracy stays fixed, what happens to the fraud fraction among flagged claims?",
+      "question": "A screening test catches some fraud and also flags some legitimate claims. If the true and false positive rates stay fixed and fraud becomes rarer, what happens to the share of flagged claims that are fraudulent?",
       "choices": [
         "It decreases.",
         "It increases.",
         "It stays equal to sensitivity."
       ],
       "answer": 0,
-      "explanation": "Fewer flags come from fraud; legitimate false positives become a larger share of all flags."
+      "explanation": "Fewer fraudulent claims enter the flagged group. Legitimate claims now account for a larger share of the flags."
     },
-    "setup": "The numerator is the target group share times its event rate. The denominator adds share times event rate over every group."
+    "setup": "Multiply each group’s share by its flag rate. Divide the fraudulent flags by the total flags."
   },
   "f3-law-total-probability": {
-    "scenario": "What is the overall claim rate when risk classes have different claim rates?",
-    "intuition": "Find the contribution from each group, then add those contributions. This is a weighted average across a partition.",
-    "method": "Multiply each conditional probability by its group share and add.",
-    "trap": "Every possible group must be included in the denominator used by Bayes.",
+    "scenario": "How do you find the claim rate for a portfolio with several risk groups?",
+    "intuition": "Every claim comes from some group. The law of total probability adds the contributions of groups that cover the whole population without overlap.",
+    "method": "Use the group sizes and their separate event rates to calculate an overall probability.",
+    "trap": "A rate within one group describes only that group.",
     "check": {
-      "question": "Which expression is a group contribution to P(claim)?",
+      "question": "What does one risk group contribute to the overall probability of a claim?",
       "choices": [
-        "P(group given claim).",
-        "P(claim given group) alone.",
-        "P(claim given group) times P(group)."
+        "P(group given claim)",
+        "P(claim given group)",
+        "P(claim given group) × P(group)"
       ],
       "answer": 2,
-      "explanation": "A group contributes only in proportion to how often that group occurs."
+      "explanation": "Multiply the chance of being in the group by the chance of having a claim within that group."
     },
-    "setup": "Make a row for each group with its population share and conditional event rate. Multiply within rows, then add all group contributions."
+    "setup": "Multiply each group’s probability by the event rate within it. Add those products."
   },
   "urv-a1-random-variables": {
-    "scenario": "How can an outcome such as a claim history become a number you can average?",
-    "intuition": "A random variable assigns a numerical value to each outcome. Different outcomes can produce the same value.",
-    "method": "Define exactly what is counted or measured and its possible values.",
-    "trap": "An outcome and the number assigned to it are different objects.",
+    "scenario": "How can you turn a year of claim records into a single number?",
+    "intuition": "A random variable assigns a number to each possible outcome. The same record can give you a claim count, a total cost or a largest loss, depending on the rule you choose.",
+    "method": "Define what X measures and list the values it can take.",
+    "trap": "Different outcomes can give the same value of X.",
     "check": {
-      "question": "Must different sample outcomes have different random-variable values?",
+      "question": "Must a random variable assign a different number to every outcome?",
       "choices": [
         "Yes.",
         "No.",
         "Only for discrete variables."
       ],
       "answer": 1,
-      "explanation": "For example, several different claim histories can each contain exactly two claims."
+      "explanation": "Two customers can file claims on different dates and still have the same claim count."
     },
-    "setup": "Define the value X assigned to each outcome, its support, and the probabilities of those values."
+    "setup": "Group all outcomes that lead to the same value and add their probabilities."
   },
   "urv-a2-pdf": {
-    "scenario": "A density is taller than one. Can it still describe a valid loss distribution?",
-    "intuition": "A density describes how probability is spread over an interval. Probability is area under the curve, not its height at a point.",
-    "method": "Integrate over the requested interval and normalize over the full support.",
-    "trap": "A continuous point probability is zero even when the density there is positive.",
+    "scenario": "Can a probability density be greater than 1?",
+    "intuition": "Yes. For a continuous variable, the area under the density curve gives probability. A narrow interval can have a tall curve and still have total area 1.",
+    "method": "Use a probability density function (PDF) to find the probability of an interval by integrating over it.",
+    "trap": "The height of the curve at a point is a density. A single exact value has probability zero under a continuous density.",
     "check": {
-      "question": "Can a continuous density exceed 1?",
+      "question": "Can a probability density be greater than 1?",
       "choices": [
         "Yes, if its total area is 1.",
-        "No; height is always probability.",
+        "No. Height is always probability.",
         "Only if some probabilities are negative."
       ],
       "answer": 0,
-      "explanation": "A uniform density on (0,0.5) has height 2 and area 1."
+      "explanation": "A uniform density on (0, 0.5) has height 2. Its area is 2 × 0.5 = 1, so it is a valid density."
     },
-    "setup": "First set the integral over the entire support equal to one. Then integrate the normalized density over the requested region."
+    "setup": "Find where the density is positive. Integrate over the part of that range that satisfies the question."
   },
   "urv-a3-cdf": {
-    "scenario": "What fraction of losses are no greater than a chosen threshold?",
-    "intuition": "The CDF accumulates probability from the left. Differences of cumulative probabilities isolate an interval.",
-    "method": "Translate inequalities carefully; use CDF differences for intervals.",
-    "trap": "For a discrete variable, endpoint masses matter.",
+    "scenario": "What fraction of losses are at most 500?",
+    "intuition": "The cumulative distribution function (CDF) adds up the probability of every value up to and including a cutoff. At 500, it includes a loss of exactly 500.",
+    "method": "Use the CDF for “at most” questions or subtract two CDF values for an interval.",
+    "trap": "At a jump in the CDF, including an endpoint can change the answer.",
     "check": {
-      "question": "What does F(b)-F(a) give for any random variable?",
+      "question": "If a < b, which probability does F(b) − F(a) give?",
       "choices": [
-        "P(a < X <= b).",
-        "P(a <= X <= b).",
-        "The density at b."
+        "P(a < X ≤ b)",
+        "P(a ≤ X ≤ b)",
+        "The density at b"
       ],
       "answer": 0,
-      "explanation": "Subtracting F(a) removes all mass at or below a; mass at b remains included."
+      "explanation": "F(b) includes all values up to b. Subtracting F(a) removes a and everything below it, leaving b included."
     },
-    "setup": "Write F(x)=P(X<=x). For an interval, subtract cumulative probabilities and check whether each endpoint is included."
+    "setup": "For values above a and at most b, subtract F(a) from F(b). For values above b, subtract F(b) from 1."
   },
   "urv-b1-discrete-uniform": {
-    "scenario": "An integer claim count is equally likely to be any value from 1 to 6. What is its mean?",
-    "intuition": "Each supported integer has the same probability. Count supported values before assigning weights.",
-    "method": "Use equal weights on a finite list of integers.",
-    "trap": "An inclusive integer range a through b contains b-a+1 values.",
+    "scenario": "A ticket number is drawn uniformly from 2 through 6. How many numbers are possible?",
+    "intuition": "The five numbers are 2, 3, 4, 5 and 6. A discrete uniform distribution gives each of them the same probability.",
+    "method": "Count the equally likely values, including both endpoints.",
+    "trap": "Subtracting the endpoints counts gaps between integers. There is one more integer than there are gaps.",
     "check": {
-      "question": "How many integer values are in the inclusive range 2 through 6?",
+      "question": "How many integers are there from 2 through 6, including both ends?",
       "choices": [
         "Five.",
         "Four.",
         "Six."
       ],
       "answer": 0,
-      "explanation": "The list is 2,3,4,5,6. Both endpoints are included."
+      "explanation": "List them to check your count. There are five values, 2, 3, 4, 5 and 6. The difference 6 − 2 counts only the gaps."
     },
-    "setup": "Count the supported integers. Give each weight 1/(number of values), then sum only the requested values."
+    "setup": "For consecutive integers from a through b, divide the number that qualify by b − a + 1."
   },
   "urv-b2-binomial": {
-    "scenario": "Among ten independent policies, how many will file a claim this year?",
-    "intuition": "The number of successes in a fixed number of independent trials is binomial when every trial has the same success probability.",
-    "method": "Look for fixed n, independence, a common p, and two outcomes per trial.",
-    "trap": "Sampling without replacement from a finite population is usually not binomial.",
+    "scenario": "Out of ten policies, how many will have a claim this year?",
+    "intuition": "Treat each policy as a yes-or-no trial. If the policies are independent and each has the same chance of a claim, the number with claims follows a binomial distribution.",
+    "method": "Look for a fixed number of independent trials, two outcomes per trial and the same success probability each time.",
+    "trap": "Drawing from a finite group without replacement usually changes the chance of success from one draw to the next.",
     "check": {
-      "question": "Which feature makes a binomial model appropriate?",
+      "question": "When can you use a binomial distribution to count successes?",
       "choices": [
         "Trials stop at the first success.",
         "Sampling a finite population without replacement.",
         "A fixed number of independent trials with a common success probability."
       ],
       "answer": 2,
-      "explanation": "The fixed trial count distinguishes binomial from geometric and negative binomial models."
+      "explanation": "You choose the number of trials in advance. Each trial is independent and has the same chance of success."
     },
-    "setup": "Write P(X=k)=choose(n,k) p^k (1-p)^(n-k). Sum over all permitted k values if the question asks for a range."
+    "setup": "Choose which trials succeed. Multiply by the probability of those successes and the remaining failures."
   },
   "urv-b3-geometric": {
-    "scenario": "How many independent policies are checked before the first claim is found?",
-    "intuition": "Geometric waiting counts stop at the first success. Decide whether the count includes the successful trial.",
-    "method": "Look for repeated independent trials with fixed p, stopping at the first success.",
-    "trap": "Trial count starts at 1; failure count starts at 0.",
+    "scenario": "How many calls will it take to make the first sale?",
+    "intuition": "With independent calls and the same chance of a sale each time, the waiting time in calls follows a geometric distribution.",
+    "method": "Use the geometric model when you stop at the first success.",
+    "trap": "Some questions count only failures. Others include the successful trial.",
     "check": {
-      "question": "If the first trial succeeds, what is the number of trials until success?",
+      "question": "You count trials up to and including the first success. If you succeed immediately, what is the count?",
       "choices": [
         "Zero.",
         "Two.",
         "One."
       ],
       "answer": 2,
-      "explanation": "The successful trial is included. A failures-before-success convention would instead give zero."
+      "explanation": "The first trial counts because it produced the success. You had one trial and zero failures."
     },
-    "setup": "For trials until success, write P(T=t)=(1-p)^(t-1) p. A failures-before-success count instead starts at zero."
+    "setup": "For a first success on call k, require k − 1 failures followed by one success."
   },
   "urv-b4-negative-binomial": {
-    "scenario": "How many policies are checked before the third claim is found?",
-    "intuition": "Negative binomial counts stop at a specified success number. The final trial must be a success.",
-    "method": "Fix the stopping success r and distinguish trials from failures.",
-    "trap": "For a trial count t, the first t-1 trials must contain exactly r-1 successes.",
+    "scenario": "How many calls will it take to make the third sale?",
+    "intuition": "The third sale ends the experiment. Earlier calls must include exactly two sales. Their positions can vary, but the last call must be a sale.",
+    "method": "Use the negative binomial model to count independent trials up to a specified number of successes at a constant success rate.",
+    "trap": "The last success has a fixed position, so only the earlier successes can move.",
     "check": {
-      "question": "What must happen on the last trial when stopping at the rth success?",
+      "question": "You stop as soon as you reach r successes. What must the final trial be?",
       "choices": [
         "A success.",
         "A failure.",
         "Either outcome."
       ],
       "answer": 0,
-      "explanation": "The stopping rule is met only by the success that brings the total to r."
+      "explanation": "Just before the last trial you had r − 1 successes. Only a success can bring the count to r."
     },
-    "setup": "For trials until success r, write choose(t-1,r-1) p^r (1-p)^(t-r). The final trial must be a success."
+    "setup": "For success number r on trial k, place r − 1 successes in the first k − 1 trials. Require success on trial k."
   },
   "urv-b5-hypergeometric": {
-    "scenario": "Three files are selected without replacement from a known set of fraudulent and legitimate files. How many are fraudulent?",
-    "intuition": "Removing a file changes the composition of the remaining pool. Count selections of successes and failures separately.",
-    "method": "Use a finite population with a fixed success count and sampling without replacement.",
-    "trap": "The draws are dependent even if every file initially has the same selection chance.",
+    "scenario": "You inspect five files from a box without putting any back. How many contain errors?",
+    "intuition": "Each draw changes the contents of the box. The hypergeometric distribution counts how many selected items have a particular property.",
+    "method": "Use this model for a random sample without replacement from a finite group with a known composition.",
+    "trap": "Treating the draws as independent ignores the files already removed.",
     "check": {
-      "question": "Which condition points to hypergeometric rather than binomial?",
+      "question": "Which sampling method calls for a hypergeometric model when counting successes?",
       "choices": [
         "A constant probability on independent trials.",
         "Sampling without replacement from a finite population.",
         "Waiting for a first event."
       ],
       "answer": 1,
-      "explanation": "The success probability on a later draw depends on what has already been removed."
+      "explanation": "Each draw removes an item. The fraction of successes left in the population can change, so the draws are dependent."
     },
-    "setup": "Write choose(K,k) choose(N-K,n-k)/choose(N,n). Label the population size N, success count K, and sample size n first."
+    "setup": "Choose the required number from each group. Divide the product of those counts by the number of possible samples."
   },
   "urv-b6-poisson": {
-    "scenario": "How many claims arrive during a month when arrivals follow a constant-rate Poisson process?",
-    "intuition": "A Poisson variable counts events over an exposure period. Its parameter is the expected count for that period.",
-    "method": "Match rate units to the exposure before finding lambda.",
-    "trap": "A rate per year is not the monthly expected count.",
+    "scenario": "A claims desk receives an average of 12 claims per year. How many might arrive in three months?",
+    "intuition": "A Poisson variable counts events in a fixed interval. For a constant arrival rate, the expected count grows in proportion to the length of the interval.",
+    "method": "Use a Poisson count when events occur independently at a constant average rate in a Poisson process.",
+    "trap": "An annual rate and a three-month expected count have different units.",
     "check": {
-      "question": "A Poisson process averages 12 claims per year. What is the mean count over three months?",
+      "question": "Claims arrive at a constant average rate of 12 per year. How many do you expect in three months?",
       "choices": [
         "Twelve.",
         "Thirty-six.",
         "Three."
       ],
       "answer": 2,
-      "explanation": "Three months is one quarter of a year, giving 12 times one quarter."
+      "explanation": "Three months is a quarter of a year. Multiply the annual average by 3/12 to get 3 claims."
     },
-    "setup": "Convert rate times exposure into lambda. Use P(N=k)=exp(-lambda) lambda^k/k!, summing if more than one count is allowed."
+    "setup": "Multiply the rate by the length of the interval in matching units. Use that result as the Poisson mean."
   },
   "urv-c1-continuous-uniform": {
-    "scenario": "Loss amounts are uniformly spread between 0 and 1000. What fraction exceed 600?",
-    "intuition": "Equal-length subintervals have equal probabilities. Divide the qualifying length by the total support length.",
-    "method": "Use interval lengths on a bounded continuous support.",
-    "trap": "Uniform height is the reciprocal of the support length.",
+    "scenario": "A bus arrives uniformly over a 30-minute period. What is the chance it arrives in the first 10 minutes?",
+    "intuition": "Intervals of the same length have the same probability. The first 10 minutes cover one third of the full waiting window.",
+    "method": "Use the continuous uniform model when probability depends only on interval length within a fixed range.",
+    "trap": "Any part of the requested interval outside the possible range contributes zero probability.",
     "check": {
-      "question": "For uniform (0,10), what is P(2<X<5)?",
+      "question": "X is uniform on (0, 10). What is P(2 < X < 5)?",
       "choices": [
         "0.3.",
         "3.",
         "0.5."
       ],
       "answer": 0,
-      "explanation": "The qualifying interval has length 3 out of total length 10."
+      "explanation": "Every interval of the same length has the same probability. Divide the length 5 − 2 = 3 by the full length 10."
     },
-    "setup": "Probability is the length of the qualifying part of (a,b) divided by b-a. Intersect with the support before measuring."
+    "setup": "Divide the length of the qualifying interval by the length of the full range."
   },
   "urv-c2-exponential": {
-    "scenario": "How long until the next claim in a constant-rate Poisson process?",
-    "intuition": "Exponential waiting times have constant hazard. Survival over a time interval decays exponentially.",
-    "method": "Look for one waiting time with constant rate; state rate versus mean.",
-    "trap": "Memorylessness applies to exponential waiting times, not to every continuous distribution.",
+    "scenario": "How long will you wait for the next claim to arrive?",
+    "intuition": "In a constant-rate Poisson process, the time until the next arrival follows an exponential distribution. Waiting longer than t means there were no arrivals during that time.",
+    "method": "Use an exponential waiting time for the next arrival in a Poisson process.",
+    "trap": "The arrival rate counts events per unit of time. The mean waiting time is its reciprocal.",
     "check": {
-      "question": "What is a rate-lambda exponential mean?",
+      "question": "An exponential waiting time has rate λ. What is its mean?",
       "choices": [
-        "1 divided by lambda.",
-        "Lambda.",
-        "Lambda squared."
+        "1/λ",
+        "λ",
+        "λ²"
       ],
       "answer": 0,
-      "explanation": "Rate has units events per time, so its reciprocal has units of time."
+      "explanation": "The rate tells you how many events occur per unit of time on average. Its reciprocal gives the average time per event."
     },
-    "setup": "Label the rate lambda; if the mean is given, lambda=1/mean. Survival beyond t is exp(-lambda t)."
+    "setup": "Multiply the rate by the waiting time. The probability of waiting longer is e raised to the negative of that product."
   },
   "urv-c3-gamma": {
-    "scenario": "How long until the third claim arrives in a constant-rate Poisson process?",
-    "intuition": "For integer shape, gamma adds independent exponential waiting times. More generally, positive shape allows flexible right-skewed continuous models.",
-    "method": "State shape and rate or scale before using a formula.",
-    "trap": "Rate is the reciprocal of scale; swapping them changes moments.",
+    "scenario": "How long will you wait for the third arrival?",
+    "intuition": "In a constant-rate Poisson process, the waiting time to the third arrival is the sum of three independent exponential waiting times. That sum follows a gamma distribution.",
+    "method": "For the time to arrival number r, use shape r and the process rate.",
+    "trap": "Some formulas use a rate and others use a scale. These parameters are reciprocals.",
     "check": {
-      "question": "If scale is 4, what is the corresponding rate?",
+      "question": "A gamma distribution has scale 4. What is its rate?",
       "choices": [
         "0.25.",
         "4.",
         "16."
       ],
       "answer": 0,
-      "explanation": "Rate and scale are reciprocals. Mean is shape times scale, or shape divided by rate."
+      "explanation": "Rate and scale are reciprocals. Divide 1 by 4 to get 0.25."
     },
-    "setup": "State shape alpha and rate lambda or scale theta. Mean is alpha/lambda=alpha theta; variance is alpha/lambda squared=alpha theta squared."
+    "setup": "Identify the shape and the parameter convention. Multiply the shape by the scale or divide it by the rate to find the mean."
   },
   "urv-c4-beta": {
-    "scenario": "How can you model a random proportion constrained between zero and one?",
-    "intuition": "Beta distributions describe continuous proportions. Two shape parameters control where density concentrates inside the unit interval.",
-    "method": "Look for a continuous proportion with support (0,1).",
-    "trap": "A beta density is not a binomial count probability.",
+    "scenario": "How can you model the fraction of a loss that an insurer recovers?",
+    "intuition": "A fraction ranges from 0 to 1. The two shape parameters of a beta distribution let the density concentrate near either end or in the middle.",
+    "method": "Consider a beta distribution when the quantity is a continuous proportion.",
+    "trap": "A percentage such as 65% must be entered as 0.65. A standard beta distribution has no point mass at either endpoint.",
     "check": {
-      "question": "What support does a standard beta variable have?",
+      "question": "What values can a standard beta random variable take?",
       "choices": [
         "Between zero and one.",
         "Nonnegative integers.",
         "The whole real line."
       ],
       "answer": 0,
-      "explanation": "The standard beta model describes a continuous fraction; scaled beta models require a transformation."
+      "explanation": "A standard beta distribution models fractions between 0 and 1. To use a different interval, shift and scale the variable."
     },
-    "setup": "Label the two shapes alpha and beta. Mean is alpha/(alpha+beta); for probabilities integrate the normalized density over the requested part of (0,1)."
+    "setup": "For a beta mean, divide the first shape parameter by the sum of both shape parameters."
   },
   "urv-c5-normal": {
-    "scenario": "How likely is a loss to exceed its mean by more than two standard deviations?",
-    "intuition": "Standardization measures distance from the mean in standard-deviation units. The standard normal table then supplies cumulative probabilities.",
-    "method": "Subtract the mean and divide by SD, then choose the correct tail.",
-    "trap": "The second parameter in N(mu,sigma squared) is variance, not SD.",
+    "scenario": "Is a loss of 150 unusually large if the average loss is 100?",
+    "intuition": "You also need to know how much losses vary. A z-score tells you how many standard deviations a value lies above or below its mean.",
+    "method": "For a normal variable, convert the cutoff to a z-score and use the standard normal table.",
+    "trap": "Divide by the standard deviation. If you are given the variance, take its square root first.",
     "check": {
-      "question": "If X has mean 10 and variance 4, what z-score corresponds to X=14?",
+      "question": "X has mean 10 and variance 4. What is the z-score for a value of 14?",
       "choices": [
         "One.",
         "Two.",
         "Four."
       ],
       "answer": 1,
-      "explanation": "SD is the square root of 4, so (14-10)/2=2."
+      "explanation": "The standard deviation is √4 = 2. The value 14 is four units above the mean, or two standard deviations."
     },
-    "setup": "Write z=(threshold-mean)/SD. Take the square root if variance is given, then identify lower tail, upper tail, or an interval."
+    "setup": "Subtract the mean from the cutoff, then divide by the standard deviation. Check which side of the cutoff you need."
   },
   "urv-c6-lognormal": {
-    "scenario": "What kind of positive variable results when its logarithm is normal?",
-    "intuition": "A lognormal variable is positive and right-skewed. Transform a threshold by taking its logarithm, then use a normal probability.",
-    "method": "Use this optional topic when the logarithm, rather than the original variable, is normal.",
-    "trap": "The mean of X is not the exponential of the mean of log X.",
+    "scenario": "A few unusually large losses pull the average far above the median. Could a lognormal model fit?",
+    "intuition": "A positive variable is lognormal when its natural logarithm is normal. Working on the log scale makes normal probability calculations possible.",
+    "method": "Take the natural logarithm of the cutoff before using the normal table.",
+    "trap": "The average of the logarithms generally differs from the logarithm of the average.",
     "check": {
-      "question": "If log X is normal, which variable is standardized directly?",
+      "question": "If X is lognormal, which quantity do you convert to a z-score?",
       "choices": [
-        "log X.",
-        "X.",
-        "X squared."
+        "log X",
+        "X",
+        "X²"
       ],
       "answer": 0,
-      "explanation": "Take the log of the threshold and standardize using the mean and SD of log X."
+      "explanation": "The logarithm of X follows a normal distribution. Use the mean and standard deviation of log X to calculate the z-score."
     },
-    "setup": "For a probability, transform the threshold with log and standardize log X. For the mean of X, use exp(mu+sigma squared/2)."
+    "setup": "Use the mean and standard deviation of the logged values to calculate the z-score."
   },
   "urv-d1-conditional-discrete": {
-    "scenario": "What is the expected claim count given that at least one claim occurred?",
-    "intuition": "Keep only values allowed by the condition and renormalize their probabilities. The remaining weights must sum to one.",
-    "method": "Restrict the support, divide by condition probability, then calculate.",
-    "trap": "Dropping disallowed values without renormalizing leaves incomplete weights.",
+    "scenario": "If you know a policy had a claim, how does the distribution of its claim count change?",
+    "intuition": "Zero claims is no longer possible. The positive counts keep their relative probabilities, but together they now account for the entire group.",
+    "method": "Keep the values that meet the condition and rescale their probabilities to total 1.",
+    "trap": "Removing excluded values is only the first step. The remaining probabilities still need a new denominator.",
     "check": {
-      "question": "After conditioning, what must the retained probabilities sum to?",
+      "question": "After you condition on an event, what must the remaining probabilities add up to?",
       "choices": [
         "The original condition probability.",
         "One.",
         "Zero."
       ],
       "answer": 1,
-      "explanation": "Dividing retained masses by the condition probability rescales the restricted population."
+      "explanation": "The event now includes every outcome you can still observe. Divide each remaining probability by the probability of the event so the new total is 1."
     },
-    "setup": "Restrict to values meeting the condition. Divide their masses or integrated density by the total condition probability before computing the requested quantity."
+    "setup": "Add the probabilities of all qualifying values. Divide each of those probabilities by that total."
   },
   "urv-d2-conditional-continuous": {
-    "scenario": "A loss exceeds the deductible. How likely is it to exceed a higher threshold?",
-    "intuition": "The condition narrows the possible interval. Compare probability in the intersection with probability in the condition.",
-    "method": "Intersect the intervals before integrating and dividing.",
-    "trap": "Exponential memorylessness is not valid for a general density.",
+    "scenario": "You know a loss exceeds 500. How likely is it to exceed 800?",
+    "intuition": "Every loss above 800 is also above 500. Compare the area above 800 with the area above 500, since only the latter group is still possible.",
+    "method": "For a continuous variable, restrict the density to the allowed range and divide by the probability of that range.",
+    "trap": "A condition changes which losses you consider. A deductible changes how much the insurer pays.",
     "check": {
-      "question": "If b>a, what is P(X>b given X>a)?",
+      "question": "Suppose b > a and P(X > a) > 0. What is P(X > b given X > a)?",
       "choices": [
-        "P(X>a) divided by P(X>b).",
-        "P(X>b) divided by P(X>a).",
-        "P(X>b) minus P(X>a)."
+        "P(X > a) / P(X > b)",
+        "P(X > b) / P(X > a)",
+        "P(X > b) − P(X > a)"
       ],
       "answer": 1,
-      "explanation": "The stricter event is contained in the condition, so its probability is the numerator."
+      "explanation": "Every value above b is already above a. Divide the probability above b by the probability above a to find the fraction that qualifies."
     },
-    "setup": "Restrict to values meeting the condition. Divide their masses or integrated density by the total condition probability before computing the requested quantity."
+    "setup": "Divide the area satisfying both conditions by the area satisfying the given condition."
   },
   "urv-e1-expected-value": {
-    "scenario": "What is the long-run average payment across many policies?",
-    "intuition": "Expected value is a probability-weighted average. A nonlinear payment rule must be applied to each loss before averaging.",
-    "method": "Sum or integrate value times probability; use g(x) for transformed payments.",
-    "trap": "E[g(X)] generally differs from g(E[X]).",
+    "scenario": "What would an insurer pay on average across many similar policies?",
+    "intuition": "Expected value is a weighted average. Each possible payment contributes in proportion to how often it occurs. The average can fall between possible payments.",
+    "method": "Use a sum for distinct outcomes or an integral for a continuous density.",
+    "trap": "The most common payment can differ from the average payment.",
     "check": {
-      "question": "Is E[X squared] generally equal to E[X] squared?",
+      "question": "Is E[X²] always equal to (E[X])²?",
       "choices": [
         "No.",
         "Yes.",
         "Only for continuous variables."
       ],
       "answer": 0,
-      "explanation": "Their difference is the variance, so equality occurs only when the variance is zero."
+      "explanation": "The difference E[X²] − (E[X])² is the variance. The two quantities are equal only when the variance is zero."
     },
-    "setup": "Write E[g(X)] as a sum or integral of g(x) times its probability weight. Include any no-claim or zero-loss part."
+    "setup": "Work out the payment for each loss first. Weight each payment by its probability or density."
   },
   "urv-e2-moments": {
-    "scenario": "How can two averages describe both a loss level and its variability?",
-    "intuition": "The first raw moment is the mean; the second raw moment averages squared values. Centered moments instead measure departures from the mean.",
-    "method": "Keep raw moments and centered moments distinct.",
-    "trap": "The second raw moment is not itself the variance.",
+    "scenario": "Why do we need the average of squared losses as well as the average loss?",
+    "intuition": "Two portfolios can have the same mean and very different spreads. Squaring each loss gives unusually large losses more weight. The second moment helps measure that spread.",
+    "method": "For a raw moment, raise each value to the required power before averaging.",
+    "trap": "Squaring an average generally gives a different result from averaging the squares.",
     "check": {
-      "question": "How is variance obtained from the first two raw moments?",
+      "question": "How do you find the variance from the first two raw moments?",
       "choices": [
-        "Second raw moment minus mean.",
-        "Squared mean minus second raw moment.",
-        "Second raw moment minus squared mean."
+        "E[X²] − E[X]",
+        "(E[X])² − E[X²]",
+        "E[X²] − (E[X])²"
       ],
       "answer": 2,
-      "explanation": "Centering the squared loss subtracts the square of the mean, not the mean itself."
+      "explanation": "The second raw moment is the average of the squares. Subtract the square of the average to get Var(X) = E[X²] − (E[X])²."
     },
-    "setup": "Find m=E[X] and s=E[X squared]. Variance is s-m squared; SD is its square root; CV is SD/m for a positive mean."
+    "setup": "Calculate the first and second raw moments. Subtract the square of the first from the second to get the variance."
   },
   "urv-e3-mode-median-percentiles": {
-    "scenario": "What loss threshold covers 90% of claims?",
-    "intuition": "A percentile is a threshold with a specified cumulative probability. It answers a different question from the mean or the most likely value.",
-    "method": "Solve a CDF threshold problem, checking endpoints and discrete jumps.",
-    "trap": "Mean, median, and mode need not coincide.",
+    "scenario": "What loss amount is large enough to cover 90% of losses?",
+    "intuition": "The 90th percentile is the smallest cutoff with at least 90% of the probability at or below it. The median works the same way at 50%.",
+    "method": "Use cumulative probability for a percentile. For the mode, look for the highest probability or density.",
+    "trap": "The tallest point on a density curve need not split the area in half.",
     "check": {
-      "question": "Which equation identifies a continuous 90th percentile in a strictly increasing CDF?",
+      "question": "If the cumulative distribution function F is continuous and strictly increasing, which equation gives the 90th percentile q?",
       "choices": [
         "f(q)=0.9.",
         "E[X]=0.9.",
         "F(q)=0.9."
       ],
       "answer": 2,
-      "explanation": "A percentile is defined by accumulated probability, not density height."
+      "explanation": "The 90th percentile is the point with 90% of the probability at or below it. F(q) measures exactly that probability."
     },
-    "setup": "For a percentile q, solve F(q)=the requested fraction in a continuous increasing region. In a discrete model, locate the first CDF jump reaching that fraction."
+    "setup": "Read the CDF from left to right. Stop at the first value where it reaches or exceeds the requested probability."
   },
   "urv-f1-variance": {
-    "scenario": "Two portfolios have the same average loss. Which is more variable?",
-    "intuition": "Variance averages squared deviations from the mean. Scaling a loss stretches each deviation and squares that scale in the variance.",
-    "method": "Find E[X squared] minus squared mean; square scale factors.",
-    "trap": "A constant shift changes the mean but not the variance.",
+    "scenario": "Two portfolios have the same average loss. Which one varies more?",
+    "intuition": "Variance averages the squared distances from the mean. Squaring prevents values above and below the mean from canceling each other out.",
+    "method": "Use variance to measure how widely values spread around the mean.",
+    "trap": "Adding a fixed amount shifts every value equally, so it leaves the variance unchanged.",
     "check": {
-      "question": "What is Var(3X+5)?",
+      "question": "What is Var(3X + 5)?",
       "choices": [
-        "9 times Var(X).",
-        "3 times Var(X)+5.",
-        "9 times Var(X)+25."
+        "9 Var(X)",
+        "3 Var(X) + 5",
+        "9 Var(X) + 25"
       ],
       "answer": 0,
-      "explanation": "The shift adds no variability; the multiplier is squared."
+      "explanation": "Adding 5 shifts every value equally. Multiplying by 3 triples each distance from the mean, so squared distances grow by a factor of 9."
     },
-    "setup": "Find m=E[X] and s=E[X squared]. Variance is s-m squared; SD is its square root; CV is SD/m for a positive mean."
+    "setup": "Find the mean of the squares and subtract the square of the mean. Check that the result is nonnegative."
   },
   "urv-f2-standard-deviation": {
-    "scenario": "How can you express variability in the same units as the loss?",
-    "intuition": "Standard deviation is the square root of variance. Unlike variance, it is measured in the original units.",
-    "method": "Take the square root once and use the absolute scaling factor.",
-    "trap": "Dividing by variance in a z-score gives the wrong units.",
+    "scenario": "If losses are measured in dollars, how do you describe their spread in dollars?",
+    "intuition": "Variance uses squared units. Taking its square root gives the standard deviation (SD), which has the same units as the losses.",
+    "method": "Use standard deviation to express spread on the original measurement scale.",
+    "trap": "Multiplying every loss by 3 triples the standard deviation and multiplies the variance by 9.",
     "check": {
-      "question": "If variance is 400, what is SD?",
+      "question": "If the variance is 400, what is the standard deviation?",
       "choices": [
         "20.",
         "400.",
         "160000."
       ],
       "answer": 0,
-      "explanation": "Taking the square root restores the original loss units."
+      "explanation": "Take the square root of the variance. Since 20 × 20 = 400, the standard deviation is 20 in the original units."
     },
-    "setup": "Find m=E[X] and s=E[X squared]. Variance is s-m squared; SD is its square root; CV is SD/m for a positive mean."
+    "setup": "Calculate the variance first. Take its nonnegative square root."
   },
   "urv-f3-coefficient-variation": {
-    "scenario": "How can you compare relative variability in portfolios with different mean losses?",
-    "intuition": "Coefficient of variation divides standard deviation by a positive mean. It measures variability relative to average size.",
-    "method": "Use SD divided by the positive mean and cancel units.",
-    "trap": "A pure positive scale leaves CV unchanged; a shift usually does not.",
+    "scenario": "How do you compare the spread of small auto claims with much larger property claims?",
+    "intuition": "The coefficient of variation (CV) measures the standard deviation relative to a positive mean. A CV of 0.4 means the standard deviation is 40% of the mean.",
+    "method": "Use the CV when the typical size differs across groups and you want to compare relative spread.",
+    "trap": "Changing dollars to cents leaves the CV unchanged. Adding a fixed fee usually changes it.",
     "check": {
-      "question": "Does multiplying every positive loss by 2 change its CV?",
+      "question": "If you double every positive loss, does the coefficient of variation (CV) change?",
       "choices": [
-        "Yes; CV doubles.",
+        "Yes. CV doubles.",
         "No.",
-        "Yes; CV quadruples."
+        "Yes. CV quadruples."
       ],
       "answer": 1,
-      "explanation": "Both SD and mean double, so their ratio is unchanged."
+      "explanation": "Both the standard deviation and the mean double. Dividing one by the other gives the same ratio."
     },
-    "setup": "Find m=E[X] and s=E[X squared]. Variance is s-m squared; SD is its square root; CV is SD/m for a positive mean."
+    "setup": "Divide the standard deviation by the positive mean. Use the same units for both."
   },
   "urv-g1-deductibles": {
-    "scenario": "A loss is below the deductible. What does the insurer pay?",
-    "intuition": "An ordinary deductible leaves the policyholder paying the first d of every loss. The insurer pays only the positive excess.",
-    "method": "Write max(loss minus deductible,0) before substituting a loss.",
-    "trap": "A franchise deductible has a different rule from an ordinary deductible.",
+    "scenario": "A loss is 800 and the ordinary deductible is 500. How much does the insurer pay?",
+    "intuition": "The policyholder covers the first 500. The insurer pays the remaining 300. If the loss does not reach the deductible, the insurer pays zero.",
+    "method": "For an ordinary deductible, subtract it from the loss and keep only a positive remainder.",
+    "trap": "A franchise deductible works differently. Once the loss exceeds its threshold, the full loss may be covered.",
     "check": {
-      "question": "For an ordinary deductible of 500 and loss of 300, what is insurer payment?",
+      "question": "The loss is 300 and the ordinary deductible is 500. How much does the insurer pay?",
       "choices": [
         "Negative 200.",
         "300.",
         "Zero."
       ],
       "answer": 2,
-      "explanation": "Payment cannot be negative; the positive-part rule truncates the excess at zero."
+      "explanation": "The policyholder covers the first 500. The entire loss falls within the deductible, so the insurer pays zero."
     },
-    "setup": "For an ordinary deductible, payment is max(X-d,0). Read separately if the contract instead uses a franchise deductible."
+    "setup": "Compare the loss with the deductible. Use zero below the threshold and the excess above it."
   },
   "urv-g2-coinsurance": {
-    "scenario": "The policyholder pays 20% above the deductible. What fraction does the insurer pay?",
-    "intuition": "Apply the deductible, then multiply the remaining covered loss by the insurer share. Follow the order specified in the contract.",
-    "method": "Convert policyholder share to insurer share; apply it to the covered amount.",
-    "trap": "“Policyholder pays 20%” means insurer pays 80%.",
+    "scenario": "A policyholder pays 20% of the covered amount. What share does the insurer pay?",
+    "intuition": "The two shares must add to 100%. Here the insurer pays the remaining 80% of the amount covered by the policy.",
+    "method": "Identify whose share the question gives before multiplying.",
+    "trap": "A percentage of the amount above a deductible differs from the same percentage of the full loss.",
     "check": {
-      "question": "A policyholder pays 20% of the covered loss. What is the insurer share?",
+      "question": "The policyholder pays 20% of the covered amount. What share does the insurer pay?",
       "choices": [
         "80%.",
         "20%.",
         "100%."
       ],
       "answer": 0,
-      "explanation": "The two shares sum to 100%; read whose percentage the contract specifies."
+      "explanation": "The two shares add up to 100%. Subtract the policyholder’s 20% to get the insurer’s 80%."
     },
-    "setup": "Convert the stated policyholder share to the insurer share. For the stated ordinary deductible followed by coinsurance, write insurer share times max(X-d,0)."
+    "setup": "Apply the deductible as the contract specifies. Multiply the covered amount by the insurer’s share."
   },
   "urv-g3-benefit-limits": {
-    "scenario": "A loss is very large. At what amount does the insurer payment stop growing?",
-    "intuition": "A payment cap flattens the loss-to-payment graph. A limit on covered loss can produce a different formula, so locate the cap precisely.",
-    "method": "Identify whether the limit applies to the final payment or the loss before coinsurance.",
-    "trap": "Moving a cap inside or outside coinsurance can change payment.",
+    "scenario": "What happens when the calculated payment exceeds the policy limit?",
+    "intuition": "A payment cap sets the largest amount the insurer will pay. Once the cap is reached, a larger loss produces the same payment.",
+    "method": "Compare the calculated payment with the cap and choose the smaller amount.",
+    "trap": "A limit on the covered loss can give a different result from a limit on the final payment.",
     "check": {
-      "question": "If the final insurer payment is capped at 3000, can it exceed 3000 after coinsurance?",
+      "question": "The contract caps the final payment at 3,000. Can the insurer pay more than 3,000 after coinsurance?",
       "choices": [
-        "Yes; if the loss is large enough.",
+        "Yes, if the loss is large enough.",
         "No.",
-        "Yes; if the deductible is zero."
+        "Yes, if the deductible is zero."
       ],
       "answer": 1,
-      "explanation": "A final payment cap is applied to the amount actually paid by the insurer."
+      "explanation": "The cap applies to the final amount. If the calculated payment is 3,500, the insurer pays only 3,000."
     },
-    "setup": "Locate the cap in the contract. A cap L on final payment gives min(uncapped payment,L), while a covered-loss limit may be inside the coinsurance calculation."
+    "setup": "Follow the contract in order. If the limit applies to the final payment, apply it after coinsurance."
   },
   "urv-g4-inflation": {
-    "scenario": "Losses rise by 10% but the deductible stays fixed. Does every payment rise by 10%?",
-    "intuition": "Inflation changes the loss before policy terms are applied. A fixed deductible or cap makes payment respond nonlinearly.",
-    "method": "Inflate the loss first, then apply the stated current policy terms.",
-    "trap": "Do not inflate the deductible unless the contract says it changes.",
+    "scenario": "If repair costs rise by 10%, will the insurer’s payments also rise by 10%?",
+    "intuition": "A fixed deductible stays the same while the loss grows. On a loss of 1,000 with a deductible of 500, a 10% increase raises the payment from 500 to 600, a 20% increase.",
+    "method": "Apply inflation to the amount named in the contract, then recalculate the payment.",
+    "trap": "A fixed deductible or cap can change the percentage increase in the payment.",
     "check": {
-      "question": "With fixed deductible d, is payment after 10% inflation equal to 1.1 times the old payment?",
+      "question": "If losses rise by 10% and the deductible stays fixed, do all payments rise by 10%?",
       "choices": [
         "Always.",
         "Not generally.",
         "Only if d is positive."
       ],
       "answer": 1,
-      "explanation": "The new rule is max(1.1X-d,0), which differs from 1.1 max(X-d,0)."
+      "explanation": "With a loss of 1,000 and a deductible of 500, the payment is 500. When the loss rises to 1,100, the payment becomes 600. That is a 20% increase."
     },
-    "setup": "Replace original loss X by (1+inflation rate)X first. Apply the current deductible, share, and cap afterward; change policy terms only if stated."
+    "setup": "Multiply the original loss by one plus the inflation rate. Apply the deductible, share and limit in the stated order."
   },
   "urv-h1-loss-variable": {
-    "scenario": "What is the average policy loss when many policies have no claims?",
-    "intuition": "A policy-level loss may mix a zero-loss outcome with a positive severity distribution. Weight both parts when computing moments.",
-    "method": "Distinguish whether the variable is per policy or conditional on a claim.",
-    "trap": "Severity mean alone ignores the no-claim probability.",
+    "scenario": "How do you include policies with no claims when calculating average loss?",
+    "intuition": "A policy with no loss contributes zero. A policy with a loss contributes the amount of that loss. The overall average depends on both the chance of a loss and its size.",
+    "method": "Separate the probability of a positive loss from the average size of a positive loss.",
+    "trap": "Averages across all policies include policies with no loss. Averages across positive losses exclude them.",
     "check": {
-      "question": "A claim occurs with probability p and has conditional mean m. What is mean policy loss?",
+      "question": "A policy has a claim with probability p. Given a claim, the average loss is m. Otherwise the loss is zero. What is the average loss across all policies?",
       "choices": [
-        "m.",
-        "p times m.",
-        "m divided by p."
+        "m",
+        "p × m",
+        "m / p"
       ],
       "answer": 1,
-      "explanation": "Zero-loss policies contribute zero; positive severities contribute with weight p."
+      "explanation": "The policies with claims contribute p × m. The others contribute (1 − p) × 0, so the overall average is p × m."
     },
-    "setup": "Write E[g(X)] as a sum or integral of g(x) times its probability weight. Include any no-claim or zero-loss part."
+    "setup": "Multiply the probability of a positive loss by the conditional mean of positive losses."
   },
   "urv-h2-payment-variable": {
-    "scenario": "Why can a continuous loss create a payment with positive probability at zero?",
-    "intuition": "A deductible maps a whole interval of losses to zero. A cap can map another interval to one fixed maximum payment.",
-    "method": "Transform loss regions and track any point masses at zero or the cap.",
-    "trap": "The payment need not remain a purely continuous random variable.",
+    "scenario": "Can a loss be positive even when the insurer pays nothing?",
+    "intuition": "Yes. A loss below a deductible costs the insurer nothing. A whole interval of different losses can therefore produce the same payment of zero.",
+    "method": "Write a rule that turns each possible loss into the insurer’s payment.",
+    "trap": "Even when loss amounts are continuous, payments can have positive probability at zero or at a cap.",
     "check": {
-      "question": "Where does zero-payment probability come from under an ordinary deductible d?",
+      "question": "Which losses produce a payment of zero under an ordinary deductible d?",
       "choices": [
         "Only the loss X=0.",
         "Losses at or below d.",
         "Only the loss X=d."
       ],
       "answer": 1,
-      "explanation": "Every loss below the deductible produces the same payment of zero."
+      "explanation": "The insurer pays only the part above d. A loss exactly equal to d still produces a payment of zero."
     },
-    "setup": "Write payment Y=g(X), including zero and capped regions. Average g(X) and g(X) squared per loss; divide by P(Y>0) only for conditional positive-payment moments."
+    "setup": "Split the loss range wherever the payment rule changes. Find the probability of each part."
   },
   "urv-h3-moments-loss-payment": {
-    "scenario": "What is the mean payment across all losses, compared with only positive payments?",
-    "intuition": "Payment per loss includes zeros. Payment per payment conditions on a positive amount, so its average is larger when some losses pay nothing.",
-    "method": "Calculate the transformed moments, then condition only if asked.",
-    "trap": "Per-loss and per-payment moments use different denominators.",
+    "scenario": "Why does the average payment rise when you leave out losses that lead to no payment?",
+    "intuition": "The first average includes zeros. The second excludes them. Both use the same total paid, but the first divides it by more losses whenever some payments are zero.",
+    "method": "Check whether the question asks about every loss or only positive payments.",
+    "trap": "The second moment of a payment uses the square of the payment for each loss.",
     "check": {
-      "question": "How is E[Y given Y>0] related to E[Y] for nonnegative Y?",
+      "question": "If Y is nonnegative and P(Y > 0) > 0, how do you find the mean among positive payments?",
       "choices": [
-        "E[Y] divided by P(Y>0).",
-        "E[Y] times P(Y>0).",
-        "Always equal to E[Y]."
+        "E[Y] / P(Y > 0)",
+        "E[Y] × P(Y > 0)",
+        "It always equals E[Y]."
       ],
       "answer": 0,
-      "explanation": "The zero outcomes contribute nothing, and conditioning rescales the positive-payment population."
+      "explanation": "Removing zero payments keeps the same total but reduces the number of payments in the average. Divide the overall mean by the fraction that are positive."
     },
-    "setup": "Write payment Y=g(X), including zero and capped regions. Average g(X) and g(X) squared per loss; divide by P(Y>0) only for conditional positive-payment moments."
+    "setup": "Apply the payment rule before taking an average. For a mean per positive payment, divide the overall mean payment by the probability of a positive payment."
   },
   "mrv-a1-joint-distributions": {
-    "scenario": "Two claim indicators are recorded together. What can their joint table tell you?",
-    "intuition": "Each cell describes a pair of outcomes. Marginals sum cells; joint CDFs sum rectangles satisfying both thresholds.",
-    "method": "Mark the qualifying cells before summing probabilities.",
-    "trap": "Marginal products equal joint probabilities only under independence.",
+    "scenario": "How likely are two claims and a total loss above 5,000 in the same year?",
+    "intuition": "A joint distribution describes two quantities together. Each cell of a joint probability table gives the chance of one specific pair of values.",
+    "method": "Identify the pairs that meet both conditions and add their probabilities.",
+    "trap": "Multiplying two separate probabilities assumes independence unless one is already conditional.",
     "check": {
-      "question": "How do you obtain the marginal probability for X=x from a joint PMF?",
+      "question": "How do you find P(X = x) in a joint probability table for X and Y?",
       "choices": [
         "Divide by the probability of Y.",
         "Multiply row and column totals.",
         "Sum over every possible Y value."
       ],
       "answer": 2,
-      "explanation": "Summing removes the Y restriction while retaining X=x."
+      "explanation": "Keep X fixed at x and add the probabilities for every possible value of Y. This includes every way X can equal x."
     },
-    "setup": "For a marginal, sum all joint cells with the specified X or Y value. For a joint CDF, sum the rectangle satisfying both thresholds."
+    "setup": "Mark the qualifying cells in a table. For a continuous model, draw the qualifying region before integrating."
   },
   "mrv-a2-conditional-distributions": {
-    "scenario": "What does a joint claim table look like after you learn one indicator equals one?",
-    "intuition": "Conditioning selects a row or column and divides its cells by the selected total. Marginalization instead sums out a variable.",
-    "method": "Restrict to the condition and normalize the retained cells.",
-    "trap": "A raw joint cell is not already a conditional probability.",
+    "scenario": "If you know the claim count, how does that change the possible total losses?",
+    "intuition": "The known count limits you to one row or column of the joint table. The probabilities within that group must now add to 1.",
+    "method": "Choose the row or column that matches the known value. Use its total as the denominator.",
+    "trap": "Dividing by the wrong margin answers the reverse question.",
     "check": {
-      "question": "For P(X=x given Y=y), what is the denominator?",
+      "question": "Which probability goes in the denominator of P(X = x given Y = y)?",
       "choices": [
         "The marginal probability P(Y=y).",
         "P(X=x).",
         "The joint cell P(X=x,Y=y)."
       ],
       "answer": 0,
-      "explanation": "The denominator is the total probability of the conditioning slice."
+      "explanation": "Only outcomes with Y = y remain possible. Add their probabilities to get the total for the group you are conditioning on."
     },
-    "setup": "Keep the row or column for the condition and divide its cells by that slice total. The resulting conditional weights must sum to one."
+    "setup": "Divide each selected cell by the total for the group you kept. The group must have positive probability."
   },
   "mrv-b1-joint-moments": {
-    "scenario": "How can you calculate the average product of two claim indicators?",
-    "intuition": "Evaluate the requested function in every joint cell and weight it by that cell probability. Conditioning changes the weights.",
-    "method": "For E[g(X,Y)], weight g(x,y) by the joint PMF.",
-    "trap": "E[XY] is not generally E[X]E[Y].",
+    "scenario": "How can a table of paired values tell you the average of their product?",
+    "intuition": "Each pair contributes its product times the probability of that pair. Adding all contributions gives the expected product.",
+    "method": "For a joint moment, calculate the expression for each pair before averaging.",
+    "trap": "Multiplying the separate means can give the wrong answer when the variables depend on each other.",
     "check": {
-      "question": "Do you need independence to calculate E[XY] from a joint table?",
+      "question": "Do X and Y have to be independent for you to calculate E[XY] from their joint table?",
       "choices": [
         "Yes.",
         "No.",
         "Only if X and Y are discrete."
       ],
       "answer": 1,
-      "explanation": "The joint table already supplies the probabilities of every pair, including their dependence."
+      "explanation": "Each cell already gives the probability of one pair. Multiply the two values by each other and by the cell probability, then add across cells."
     },
-    "setup": "Evaluate the requested g(x,y) in every joint cell and weight it by p(x,y). Use normalized conditional weights if a condition is specified."
+    "setup": "For each table cell, multiply its two values and its probability. Add across all cells."
   },
   "mrv-b2-conditional-variance": {
-    "scenario": "How much loss variation remains within a particular risk class?",
-    "intuition": "Use the conditional population to find its first and second moments. Overall variance can also include variation between class means.",
-    "method": "Normalize the conditional distribution before computing its moments.",
-    "trap": "Average within-group variance can miss variation between group means.",
+    "scenario": "Why might an entire portfolio vary more than its individual risk groups suggest?",
+    "intuition": "Losses vary within each group, and average losses vary across groups. The law of total variance accounts for both sources of variation.",
+    "method": "Add the weighted average of the group variances to the variance of the group means.",
+    "trap": "Averaging group variances alone misses the differences between group means.",
     "check": {
-      "question": "Can average conditional variance alone always give total variance?",
+      "question": "Does averaging the variances within groups always give the overall variance?",
       "choices": [
-        "No; variation in conditional means must also be included.",
+        "No. Variation in conditional means must also be included.",
         "Yes.",
         "Only when there are two groups."
       ],
       "answer": 0,
-      "explanation": "Total variance adds within-group variation and the variance of group means."
+      "explanation": "Even if everyone in each group has the same loss, the group averages may differ. Include both the average within-group variance and the variance of the group means."
     },
-    "setup": "Within the conditioning slice, calculate its mean and second moment. Subtract the squared conditional mean; take a square root only if SD is requested."
+    "setup": "List each group’s probability, mean and variance. Use the group probabilities in both parts of the calculation."
   },
   "mrv-c1-covariance": {
-    "scenario": "Do large values of two losses tend to occur together?",
-    "intuition": "Covariance compares the average product with the product of the averages. Correlation divides out the two standard deviations.",
-    "method": "Calculate E[XY] and both means before subtracting.",
-    "trap": "Zero covariance does not generally imply independence.",
+    "scenario": "Do large claims on one policy tend to come with large claims on another?",
+    "intuition": "Covariance tracks whether two values tend to fall on the same side of their means. Correlation puts that relationship on a scale from −1 to 1 when both standard deviations are positive.",
+    "method": "Use covariance to measure how two quantities move together. Use correlation to compare the strength of linear relationships.",
+    "trap": "A correlation of zero can hide a curved relationship.",
     "check": {
-      "question": "Does zero covariance prove independence?",
+      "question": "Does zero covariance prove that two variables are independent?",
       "choices": [
         "Yes.",
         "No.",
         "Yes, whenever both variables have finite variance."
       ],
       "answer": 1,
-      "explanation": "Nonlinear dependence can remain even when linear association is zero."
+      "explanation": "Covariance measures linear association. For example, if X is uniform on (−1, 1) and Y = X², knowing X determines Y even though their covariance is zero."
     },
-    "setup": "Compute E[XY], E[X], and E[Y]. Covariance is E[XY]-E[X]E[Y]; correlation divides by both SDs."
+    "setup": "Subtract the product of the means from the mean of the products. For correlation, divide by both standard deviations."
   },
   "mrv-d1-order-statistics": {
-    "scenario": "What is the chance the largest of five independent losses is below a threshold?",
-    "intuition": "A maximum is below a threshold only when every observation is below it. Intermediate ranks can be handled by counting observations below the threshold.",
-    "method": "Translate the rank event into counts or simultaneous inequalities.",
-    "trap": "Rank 2 is the second smallest, not usually the second largest.",
+    "scenario": "What is the chance that even the largest claim stays below a limit?",
+    "intuition": "The largest claim stays below a limit only if every claim does. Ordering the observations turns a question about the maximum into a question about all the observations.",
+    "method": "For the maximum, require every value to meet the cutoff. For the minimum, consider whether every value exceeds it.",
+    "trap": "Count from the smallest value. The second largest is in position n − 1.",
     "check": {
-      "question": "For n independent identically distributed observations, what is P(maximum <= x)?",
+      "question": "You have n independent observations with the same cumulative distribution function F. What is the chance that their maximum is at most x?",
       "choices": [
-        "n times F(x).",
-        "1 minus F(x) raised to n.",
-        "F(x) raised to n."
+        "n × F(x)",
+        "1 − F(x)ⁿ",
+        "F(x)ⁿ"
       ],
       "answer": 2,
-      "explanation": "All n observations must be at or below x; independence gives the product."
+      "explanation": "Every observation must be at most x. Each meets that condition with probability F(x), so independence lets you multiply n copies of F(x)."
     },
-    "setup": "A maximum below x requires all values below x. A kth smallest below x requires at least k values below x. Use independence and the appropriate individual CDFs."
+    "setup": "For the kth smallest value to be at most x, at least k observations must be at most x. Count those observations."
   },
   "mrv-e1-linear-combinations": {
-    "scenario": "What is the probability one independent normal loss exceeds another?",
-    "intuition": "Turn the comparison into a difference. Its mean uses signed weights; its variance uses squared weights.",
-    "method": "Identify the distribution of the combination, then standardize.",
-    "trap": "Subtracting variables does not subtract their independent variances.",
+    "scenario": "How likely is one portfolio’s loss to exceed another’s?",
+    "intuition": "Subtract the second loss from the first. The first loss is larger exactly when the difference is positive. For independent normal losses, that difference is also normal.",
+    "method": "Rewrite the comparison as a sum or difference with a single cutoff.",
+    "trap": "Subtracting independent variables still adds their variances. A negative coefficient becomes positive when squared.",
     "check": {
-      "question": "For independent X and Y, what is Var(X-Y)?",
+      "question": "If X and Y are independent, what is Var(X − Y)?",
       "choices": [
         "Var(X)+Var(Y).",
         "Var(X)-Var(Y).",
         "SD(X)+SD(Y)."
       ],
       "answer": 0,
-      "explanation": "The coefficient of Y is minus one, whose square is one."
+      "explanation": "The coefficient of Y is −1. Squaring it gives 1, and independence makes the covariance term zero. The two variances add."
     },
-    "setup": "For b+sum(a_i X_i), mean is b+sum(a_i mean_i). Independent variance is sum(a_i squared variance_i). Identify the combined distribution before finding a probability."
+    "setup": "Calculate the mean and variance of the difference, then standardize the cutoff if the difference is normal."
   },
   "mrv-e2-linear-moments": {
-    "scenario": "How variable is a portfolio that holds two units of one loss and three of another?",
-    "intuition": "Means combine linearly. Independent variance contributions use squared position sizes, and constants add no variance.",
-    "method": "Write coefficients explicitly; square them only in the variance.",
-    "trap": "Independence is needed to omit covariance, not to add expectations.",
+    "scenario": "What happens to the average and spread when a contract doubles a loss and adds a fixed fee?",
+    "intuition": "Doubling each loss doubles its mean and standard deviation. The fee shifts the mean but leaves the distances between observations unchanged.",
+    "method": "Use the original coefficients for the mean. Square the coefficients for each variance term.",
+    "trap": "Combining dependent variables can introduce covariance terms.",
     "check": {
-      "question": "Does E[X+Y]=E[X]+E[Y] require independence?",
+      "question": "Must X and Y be independent for E[X + Y] = E[X] + E[Y] to hold when both means are finite?",
       "choices": [
         "Yes.",
         "Only if the means are positive.",
         "No."
       ],
       "answer": 2,
-      "explanation": "Linearity of expectation applies even when X and Y depend on each other."
+      "explanation": "Each value contributes to the sum in full. You can average each variable separately and add the results even when the variables depend on each other."
     },
-    "setup": "For b+sum(a_i X_i), mean is b+sum(a_i mean_i). Independent variance is sum(a_i squared variance_i). Identify the combined distribution before finding a probability."
+    "setup": "Calculate the mean first. For the variance, include the covariance terms unless you know they vanish."
   },
   "mrv-f1-central-limit-theorem": {
-    "scenario": "Can you approximate the total of many independent skewed claim amounts?",
-    "intuition": "A large sum or average can be approximately normal even when individual losses are skewed. The individual loss distribution itself does not become normal.",
-    "method": "Check i.i.d. assumptions and finite positive variance; distinguish total from average.",
-    "trap": "A total SD grows with square root n; an average SD shrinks with square root n.",
+    "scenario": "Why are the average losses of large groups often easier to predict than individual losses?",
+    "intuition": "When independent losses follow the same distribution and have finite variance, their average becomes less variable as the group grows. For large samples, a normal curve can approximate its distribution.",
+    "method": "Use the central limit theorem to approximate a sum or average when its assumptions are reasonable.",
+    "trap": "The standard deviation of a sum grows with sample size. The standard deviation of an average shrinks.",
     "check": {
-      "question": "What is the SD of the mean of n i.i.d. observations with SD sigma?",
+      "question": "Each of n independent observations has standard deviation σ. What is the standard deviation of their average?",
       "choices": [
-        "sigma times square root n.",
-        "sigma divided by square root n.",
-        "sigma divided by n."
+        "σ × √n",
+        "σ / √n",
+        "σ / n"
       ],
       "answer": 1,
-      "explanation": "Variance of the average is sigma squared divided by n, so its SD is sigma divided by square root n."
+      "explanation": "The sum has variance nσ². Dividing the sum by n divides its variance by n², giving σ²/n. Take the square root to get σ/√n."
     },
-    "setup": "For a total, use mean n mu and SD sigma sqrt(n). For an average, use mean mu and SD sigma/sqrt(n). Use an appropriate continuity correction for a lattice count."
+    "setup": "Decide whether the question asks for a sum or a mean. Multiply the individual standard deviation by √n for a sum or divide by √n for a mean."
   }
 };

@@ -88,7 +88,7 @@ export function Deck({ items, answerFor, save, offset = 0, hideTopic = false }) 
             {needs.length > 0 && (
               <>
                 {' '}
-                · Learn first{' '}
+                · Review first{' '}
                 {needs.map((id) => (
                   <a href={'#/' + id}>{getTopic(id)?.label} </a>
                 ))}
@@ -185,7 +185,7 @@ export function Deck({ items, answerFor, save, offset = 0, hideTopic = false }) 
             <textarea
               key={current.id}
               aria-label="Scratchpad"
-              placeholder="Write the event, setup and calculations here. Saved on this device."
+              placeholder="Write what you know and what you need to find. Your notes stay on this device."
               defaultValue={readPref('pad-' + current.id, '')}
               onInput={(e) => writePref('pad-' + current.id, e.currentTarget.value)}
             />
@@ -211,7 +211,7 @@ export function Deck({ items, answerFor, save, offset = 0, hideTopic = false }) 
       {!remaining && (
         <p role="status">
           Set complete · {items.filter((q) => answerFor(q) === q.answer).length}/{items.length} correct.{' '}
-          <a href="#/review">Review weak skills →</a>
+          <a href="#/review">Review your mistakes →</a>
         </p>
       )}
     </section>

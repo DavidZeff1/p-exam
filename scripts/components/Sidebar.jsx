@@ -53,7 +53,7 @@ export function Sidebar({ currentPage, completed, isOpen, onClose, onNavigate })
           </span>
         </div>
       </div>
-      <div class="sidebar-tools"><a href="#/review" aria-current={currentPage === "review" ? "page" : undefined} onClick={onNavigate}>Review & understanding</a><a href="#/methods" aria-current={currentPage === "methods" ? "page" : undefined} onClick={onNavigate}>Method drills</a><a href="#/syllabus" aria-current={currentPage === "syllabus" ? "page" : undefined} onClick={onNavigate}>Syllabus checklist</a><a href="#/exam" aria-current={currentPage === "exam" ? "page" : undefined} onClick={onNavigate}>Practice exam</a><a href="#/reference" aria-current={currentPage === "reference" ? "page" : undefined} onClick={onNavigate}>Formulas & prerequisites</a></div>
+      <div class="sidebar-tools"><a href="#/review" aria-current={currentPage === "review" ? "page" : undefined} onClick={onNavigate}>Review and retry</a><a href="#/methods" aria-current={currentPage === "methods" ? "page" : undefined} onClick={onNavigate}>Choose a method</a><a href="#/syllabus" aria-current={currentPage === "syllabus" ? "page" : undefined} onClick={onNavigate}>Syllabus checklist</a><a href="#/exam" aria-current={currentPage === "exam" ? "page" : undefined} onClick={onNavigate}>Practice exam</a><a href="#/reference" aria-current={currentPage === "reference" ? "page" : undefined} onClick={onNavigate}>Formulas & prerequisites</a></div>
       <label class="sidebar-search">Find a lesson<input type="search" placeholder="Search topics" value={search} onInput={event => setSearch(event.target.value)} /></label>
       {search.trim() ? <div class="sidebar-results">{availableTopics.filter(topic => `${topic.label} ${topic.sectionTitle}`.toLowerCase().includes(search.trim().toLowerCase())).map(topic => <a class="nav-link" href={`#/${topic.id}`} key={topic.id} onClick={() => { setSearch(""); onNavigate(); }}>{topic.label}</a>)}{!availableTopics.some(topic => `${topic.label} ${topic.sectionTitle}`.toLowerCase().includes(search.trim().toLowerCase())) && <p role="status">No matching lessons.</p>}</div> : <ul class="nav-list">
         {navStructure.map((category) => {
@@ -107,7 +107,7 @@ export function Sidebar({ currentPage, completed, isOpen, onClose, onNavigate })
                     <a href={`#/${sectionQuestionsPath(`${category.id}-${section.title[0].toLowerCase()}`)}`}
                       class={`nav-link nav-section-questions ${currentPage === sectionQuestionsPath(`${category.id}-${section.title[0].toLowerCase()}`) ? 'active' : ''}`}
                       aria-current={currentPage === sectionQuestionsPath(`${category.id}-${section.title[0].toLowerCase()}`) ? 'page' : undefined}
-                      onClick={onNavigate}>Mixed questions · All {section.title[0]}</a>
+                      onClick={onNavigate}>Section {section.title[0]} · Mixed practice</a>
                   </li>
                 ))}
               </ul>

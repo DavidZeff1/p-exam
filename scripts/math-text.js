@@ -38,5 +38,9 @@ export function eventNotation(source) {
       return '$P(' + tex + ')' + (a ? '=\\frac{' + a + '}{' + b + '}' : '') + '$';
     })
     .replace(/outcomes ω1, ω2, ω3, ω4/g, () => 'outcomes $\\omega_1,\\omega_2,\\omega_3,\\omega_4$')
+    .replace(
+      'probabilities are c, 2c, kc, and (k+1)c',
+      () => 'probabilities are $c$, $2c$, $kc$, and $(k+1)c$',
+    )
     .replace('masses c, 2c, kc, and (k+1)c', () => 'masses $c$, $2c$, $kc$, and $(k+1)c$');
 }

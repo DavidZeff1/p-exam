@@ -11,7 +11,7 @@ export function Partitions() {
         <h2>Partition Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> Events B₁, B₂, ..., Bₙ form a partition
+            Events B₁, B₂, ..., Bₙ form a partition
             of sample space S if:
           </p>
           <div class="formula" data-latex="1. \quad B_i \cap B_j = \emptyset \text{ for } i \neq j \quad \text{(mutually exclusive)}"></div>
@@ -19,7 +19,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like slicing a pie — every piece is
+            Like slicing a pie — every piece is
             separate, and together they make the whole pie. Every outcome belongs
             to exactly one slice.
           </p>
@@ -93,7 +93,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Break A into pieces based on which Bᵢ
+            Break A into pieces based on which Bᵢ
             occurred. Each piece A ∩ Bᵢ is disjoint, so add them up. It's like
             asking "What's P(A)?" by considering each scenario separately.
           </p>
@@ -119,7 +119,7 @@ export function Partitions() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A factory has 3 machines. Machine 1 makes
+            <strong>Example</strong> · A factory has 3 machines. Machine 1 makes
             30% of items (2% defective), Machine 2 makes 45% (3% defective),
             Machine 3 makes 25% (4% defective). What's P(defective)?
           </p>
@@ -139,7 +139,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Either B happens or it doesn't. Find P(A)
+            Either B happens or it doesn't. Find P(A)
             in each case, weight by how likely each case is.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function Partitions() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 60% of days are sunny. P(late to work) is
+            <strong>Example</strong> · 60% of days are sunny. P(late to work) is
             5% on sunny days, 20% on non-sunny days. What's P(late)?
           </p>
           <div class="formula" data-latex="P(L) = P(L|S)P(S) + P(L|S')P(S')"></div>
@@ -176,7 +176,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each path through the tree is a scenario.
+            Each path through the tree is a scenario.
             The probability of a path is the product of its branches. Total
             probability sums all paths that lead to your event.
           </p>
@@ -235,7 +235,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like computing a course grade: each
+            Like computing a course grade: each
             assignment has a score (conditional probability) and a weight
             (probability of that scenario). The final grade is the weighted sum.
           </p>
@@ -267,7 +267,7 @@ export function Partitions() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Total Probability tells you P(A). Bayes
+            Total Probability tells you P(A). Bayes
             then "inverts" to find P(Bᵢ|A) — given A happened, which Bᵢ was
             responsible?
           </p>
@@ -284,7 +284,7 @@ export function Partitions() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Urn 1 has 3 red, 2 blue. Urn 2 has 1 red,
+            <strong>Example</strong> · Urn 1 has 3 red, 2 blue. Urn 2 has 1 red,
             4 blue. Flip a fair coin: heads → draw from Urn 1, tails → draw from
             Urn 2. What's P(red)?
           </p>

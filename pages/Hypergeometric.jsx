@@ -64,7 +64,7 @@ export function Hypergeometric() {
       </section>
 
       <section class="definition-block">
-        <h2>PMF</h2>
+        <h2>Probability mass function (PMF)</h2>
         <div class="definition">
           <p>
             <strong>Probability Mass Function:</strong>
@@ -74,7 +74,7 @@ export function Hypergeometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Count favorable outcomes over total outcomes:
+            Count favorable outcomes over total outcomes:
           </p>
           <div class="visual">
             <div class="binom-breakdown">
@@ -97,7 +97,7 @@ export function Hypergeometric() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A deck has 52 cards, 4 aces. Draw 5 cards.
+            <strong>Example</strong> · A deck has 52 cards, 4 aces. Draw 5 cards.
             P(exactly 2 aces)?
           </p>
           <p>N = 52, K = 4, n = 5, k = 2</p>
@@ -125,7 +125,7 @@ export function Hypergeometric() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> N = 10, K = 7, n = 5
+            <strong>Example</strong> · N = 10, K = 7, n = 5
           </p>
           <p>min(5, 7) = 5, max(0, 5−3) = 2</p>
           <p>So X ∈ {'{2, 3, 4, 5}'} — must draw at least 2 successes!</p>
@@ -142,14 +142,14 @@ export function Hypergeometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Same as binomial with p = K/N. On average,
+            Same as binomial with p = K/N. On average,
             the proportion of successes in the sample equals the proportion in
             the population.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw 5 cards from a deck. Expected number of aces?
+            <strong>Example</strong> · Draw 5 cards from a deck. Expected number of aces?
           </p>
           <div class="formula" data-latex="E[X] = 5 \times \frac{4}{52} = \frac{20}{52} \approx 0.385"></div>
         </div>
@@ -168,9 +168,9 @@ export function Hypergeometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> It's like binomial variance npq, multiplied
+            It's like binomial variance npq, multiplied
             by the "finite population correction" factor (N−n)/(N−1). This factor
-            is always ≤ 1, so hypergeometric has less variance than binomial.
+            is at most 1, so sampling without replacement cannot increase the variance compared with sampling with replacement.
           </p>
         </div>
         <div class="visual">
@@ -264,14 +264,14 @@ export function Hypergeometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> When the population is much larger than the
+            When the population is much larger than the
             sample, removing items barely changes the probabilities — it's almost
             like sampling with replacement.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Survey 100 people from a city of 100,000.
+            <strong>Example</strong> · Survey 100 people from a city of 100,000.
             n/N = 0.001 &lt; 0.05, so binomial approximation is excellent.
           </p>
         </div>
@@ -288,7 +288,7 @@ export function Hypergeometric() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Drawing n items and counting K-type is the
+            Drawing n items and counting K-type is the
             same as marking K items and counting how many are in the n drawn.
           </p>
         </div>
@@ -357,7 +357,7 @@ export function Hypergeometric() {
             </div>
             <div class="check-item">
               <span class="check-num">3</span>
-              <span class="check-text">Mean nK/N is same as binomial — easy to remember</span>
+              <span class="check-text">The mean is np, where p = K/N. Sampling without replacement changes the variance.</span>
             </div>
             <div class="check-item">
               <span class="check-num">4</span>

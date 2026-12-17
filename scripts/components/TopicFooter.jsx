@@ -11,7 +11,7 @@ export function TopicFooter({ topic, questions = false, isCompleted, onToggleCom
           class={`complete-toggle ${isCompleted ? "done" : ""}`}
           onClick={() => onToggleCompleted(topic.id)}
         >
-          {isCompleted ? "✓ Completed" : "Mark topic as complete"}
+          {isCompleted ? "✓ Completed" : "Mark lesson complete"}
         </button>
       )}
       <nav class="pager" aria-label="Topic navigation">

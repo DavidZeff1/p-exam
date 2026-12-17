@@ -11,7 +11,7 @@ export function MutuallyExclusive() {
         <h2>Definition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> Events A and B are mutually exclusive
+            Events A and B are mutually exclusive
             (or disjoint) if they cannot both occur:
           </p>
           <div class="formula" data-latex="A \cap B = \emptyset"></div>
@@ -19,7 +19,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Like choosing a single door — you can't
+            Like choosing a single door — you can't
             walk through door A AND door B at the same time. One excludes the other.
           </p>
         </div>
@@ -49,8 +49,8 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> No overlap means no double-counting. The
-            probability of "A or B" is simply the sum because they share no outcomes.
+            No overlap means no double-counting. The
+            probability of "A or B" is the sum because they share no outcomes.
           </p>
         </div>
         <div class="visual">
@@ -73,7 +73,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die. P(1 or 6)?
+            <strong>Example</strong> · Roll a die. P(1 or 6)?
           </p>
           <p>Events "roll 1" and "roll 6" are mutually exclusive.</p>
           <div class="formula" data-latex="P(1 \cup 6) = P(1) + P(6) = \frac{1}{6} + \frac{1}{6} = \frac{2}{6} = \frac{1}{3}"></div>
@@ -129,7 +129,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If events can overlap, adding them counts
+            If events can overlap, adding them counts
             the intersection twice. You must subtract it once to correct.
           </p>
         </div>
@@ -155,7 +155,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Draw a card. P(red OR king)?
+            <strong>Example</strong> · Draw a card. P(red OR king)?
           </p>
           <p>Not mutually exclusive — king of hearts and king of diamonds are both red AND kings.</p>
           <div class="formula" data-latex="P(R \cup K) = \frac{26}{52} + \frac{4}{52} - \frac{2}{52} = \frac{28}{52} = \frac{7}{13}"></div>
@@ -193,14 +193,14 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If A and B are mutually exclusive with
+            If A and B are mutually exclusive with
             P(A), P(B) &gt; 0, they CANNOT be independent. Knowing B happened tells
             you A definitely didn't — that's information!
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Roll a die. Let A = {'{1, 2}'}, B = {'{3, 4}'}.
+            <strong>Example</strong> · Roll a die. Let A = {'{1, 2}'}, B = {'{3, 4}'}.
           </p>
           <p>These are mutually exclusive (no overlap).</p>
           <p>But NOT independent: P(A|B) = 0 ≠ P(A) = 1/3</p>
@@ -218,7 +218,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> No two events can happen together. This is
+            No two events can happen together. This is
             the standard meaning when we say events are "mutually exclusive."
           </p>
         </div>
@@ -237,7 +237,7 @@ export function MutuallyExclusive() {
         <h2>Complementary Events</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> A and A′ are always mutually exclusive
+            A and A′ are always mutually exclusive
             and exhaustive:
           </p>
           <div class="formula" data-latex="A \cap A' = \emptyset"></div>
@@ -246,7 +246,7 @@ export function MutuallyExclusive() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Something either happens or it doesn't.
+            Something either happens or it doesn't.
             These two possibilities are mutually exclusive and cover everything.
           </p>
         </div>

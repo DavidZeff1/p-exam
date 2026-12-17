@@ -11,7 +11,7 @@ export function Combinations() {
         <h2>Combination Formula</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> C(n,r), nCr, or "n choose r" counts the
+            C(n,r), nCr, or "n choose r" counts the
             number of ways to select r objects from n distinct objects without
             regard to order.
           </p>
@@ -19,7 +19,7 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Start with permutations P(n,r), then
+            Start with permutations P(n,r), then
             divide by r! because the r! arrangements of the same r objects all
             count as one combination.
           </p>
@@ -40,7 +40,7 @@ export function Combinations() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Choose 3 people from 10 for a committee.
+            <strong>Example</strong> · Choose 3 people from 10 for a committee.
           </p>
           <div class="formula" data-latex="\binom{10}{3} = \frac{10!}{3! \times 7!} = \frac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120"></div>
         </div>
@@ -72,7 +72,7 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Ask yourself: if I swap two selected items,
+            Ask yourself: if I swap two selected items,
             is it a different outcome? If yes → permutation. If no → combination.
           </p>
         </div>
@@ -113,14 +113,14 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Picking 3 people for a team of 10 is the
+            Picking 3 people for a team of 10 is the
             same as picking 7 people to leave out. Every "in" group defines a
             unique "out" group.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Verify the symmetry:
+            <strong>Example</strong> · Verify the symmetry:
           </p>
           <div class="formula" data-latex="\binom{10}{3} = \binom{10}{7} = 120"></div>
         </div>
@@ -137,7 +137,7 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> To choose r from n: either include the
+            To choose r from n: either include the
             nth item (then choose r−1 from the rest) or exclude it (choose all r
             from the rest). Add both cases.
           </p>
@@ -159,7 +159,7 @@ export function Combinations() {
         <h2>Combinations with Repetition</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> When selecting r items from n types
+            When selecting r items from n types
             where repetition is allowed (and order doesn't matter):
           </p>
           <div class="formula" data-latex="\binom{n+r-1}{r} = \binom{n+r-1}{n-1}"></div>
@@ -167,7 +167,7 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Imagine distributing r identical balls into
+            Imagine distributing r identical balls into
             n distinct bins. Use r stars (balls) and n−1 bars (dividers). Arrange
             these r + n − 1 symbols, choosing where to place the n−1 bars.
           </p>
@@ -191,7 +191,7 @@ export function Combinations() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Buy 5 donuts from 4 flavors. How many
+            <strong>Example</strong> · Buy 5 donuts from 4 flavors. How many
             selections?
           </p>
           <div class="formula" data-latex="\binom{4+5-1}{5} = \binom{8}{5} = 56"></div>
@@ -209,14 +209,14 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> When expanding (x+y)ⁿ, each term comes
+            When expanding (x+y)ⁿ, each term comes
             from choosing x from some factors and y from the rest. C(n,k) counts
             how many ways to get exactly k y's.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Expand (x + y)⁴:
+            <strong>Example</strong> · Expand (x + y)⁴:
           </p>
           <div class="formula" data-latex="x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4"></div>
           <p class="visual-caption">Coefficients: 1, 4, 6, 4, 1 (row 4 of Pascal's triangle)</p>
@@ -234,14 +234,14 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each of n items is either in or out of a
+            Each of n items is either in or out of a
             subset — 2 choices per item gives 2ⁿ total subsets. This equals the
             sum of subsets of each size.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Verify for n = 4:
+            <strong>Example</strong> · Verify for n = 4:
           </p>
           <div class="formula" data-latex="1 + 4 + 6 + 4 + 1 = 16 = 2^4"></div>
         </div>
@@ -258,13 +258,13 @@ export function Combinations() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> To choose r from m+n people, pick k from
+            To choose r from m+n people, pick k from
             the first group and r−k from the second. Sum over all valid k values.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Choose 3 from 5 men and 4 women:
+            <strong>Example</strong> · Choose 3 from 5 men and 4 women:
           </p>
           <div class="formula" data-latex="\binom{9}{3} = \binom{5}{0}\binom{4}{3} + \binom{5}{1}\binom{4}{2} + \binom{5}{2}\binom{4}{1} + \binom{5}{3}\binom{4}{0}"></div>
           <div class="formula" data-latex="84 = 4 + 30 + 40 + 10 = 84 \checkmark"></div>

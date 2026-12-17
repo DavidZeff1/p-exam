@@ -36,8 +36,7 @@ export function Gamma() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Warning:</strong> Two parameterizations exist! Always check
-            whether the problem uses rate λ or scale θ = 1/λ.
+            Check how the second parameter is defined. A rate of λ = 2 corresponds to a scale of θ = 1/λ = 0.5.
           </p>
         </div>
       </section>
@@ -46,7 +45,7 @@ export function Gamma() {
         <h2>The Gamma Function</h2>
         <div class="definition">
           <p>
-            <strong>Definition:</strong> The gamma function Γ(α) generalizes
+            The gamma function Γ(α) generalizes
             factorials to non-integers:
           </p>
           <div class="formula" data-latex="\Gamma(\alpha) = \int_0^{\infty} t^{\alpha-1} e^{-t} dt"></div>
@@ -90,7 +89,7 @@ export function Gamma() {
       </section>
 
       <section class="definition-block">
-        <h2>PDF</h2>
+        <h2>Probability density function (PDF)</h2>
         <div class="definition">
           <p>
             <strong>Rate parameterization (λ):</strong>
@@ -123,7 +122,7 @@ export function Gamma() {
       </section>
 
       <section class="definition-block">
-        <h2>CDF</h2>
+        <h2>Cumulative distribution function (CDF)</h2>
         <div class="definition">
           <p>
             <strong>No closed form in general.</strong> Expressed using the
@@ -150,13 +149,13 @@ export function Gamma() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If each event takes 1/λ time on average,
+            If each event takes 1/λ time on average,
             waiting for α events takes α/λ time.
           </p>
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Gamma(3, 2) with rate λ = 2:
+            <strong>Example</strong> · Gamma(3, 2) with rate λ = 2:
           </p>
           <div class="formula" data-latex="E[X] = \frac{3}{2} = 1.5"></div>
         </div>
@@ -173,7 +172,7 @@ export function Gamma() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Gamma(3, 2) with rate λ = 2:
+            <strong>Example</strong> · Gamma(3, 2) with rate λ = 2:
           </p>
           <div class="formula" data-latex="Var(X) = \frac{3}{4} = 0.75"></div>
         </div>
@@ -212,7 +211,7 @@ export function Gamma() {
       </section>
 
       <section class="definition-block">
-        <h2>MGF (optional enrichment)</h2>
+        <h2>Moment-generating function (MGF) · Optional</h2>
         <div class="definition">
           <p>
             <strong>Moment Generating Function:</strong>
@@ -294,7 +293,7 @@ export function Gamma() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Waiting for α₁ events plus α₂ more events
+            Waiting for α₁ events plus α₂ more events
             is the same as waiting for α₁ + α₂ events total.
           </p>
         </div>
@@ -304,13 +303,13 @@ export function Gamma() {
         <h2>Sum of Exponentials</h2>
         <div class="definition">
           <p>
-            <strong>Key result:</strong> If X₁, X₂, ..., Xₙ are i.i.d. Exp(λ):
+            <strong>Key result:</strong> If X₁, X₂, ..., Xₙ are independent and identically distributed (i.i.d.) Exp(λ):
           </p>
           <div class="formula" data-latex="\sum_{i=1}^{n} X_i \sim \text{Gamma}(n, \lambda)"></div>
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each Xᵢ is Gamma(1, λ). Sum of n
+            Each Xᵢ is Gamma(1, λ). Sum of n
             independent exponentials = Gamma(n, λ).
           </p>
         </div>
@@ -333,7 +332,7 @@ export function Gamma() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Time until 3rd arrival ~ Gamma(3, 2).
+            <strong>Example</strong> · Time until 3rd arrival ~ Gamma(3, 2).
             P(wait &gt; 2)?
           </p>
           <div class="formula" data-latex="P(X > 2) = P(N(2) < 3) = P(N(2) \leq 2)"></div>

@@ -1,3 +1,4 @@
+import { learnerText } from '../language.js';
 import katex from 'katex';
 import { tokenizeMath, eventNotation } from '../math-text.js';
 
@@ -5,7 +6,7 @@ import { tokenizeMath, eventNotation } from '../math-text.js';
 export function RichText({ text }) {
   return (
     <>
-      {tokenizeMath(eventNotation(text)).map((segment, i) => {
+      {tokenizeMath(eventNotation(learnerText(text))).map((segment, i) => {
         if (segment.type === 'text') return segment.value;
         if (segment.type === 'dollar') return '$';
         const html = katex.renderToString(segment.value, {

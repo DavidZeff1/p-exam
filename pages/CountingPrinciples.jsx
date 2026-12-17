@@ -22,7 +22,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Each choice multiplies the
+            Each choice multiplies the
             possibilities. If you have 3 shirts and 4 pants, you have 3 × 4 = 12
             outfits. Each shirt can pair with each pant independently.
           </p>
@@ -51,7 +51,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> A license plate has 3 letters followed by
+            <strong>Example</strong> · A license plate has 3 letters followed by
             3 digits. How many plates are possible?
           </p>
           <div
@@ -73,7 +73,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> "Or" means add. If you can take bus A (5
+            "Or" means add. If you can take bus A (5
             routes) OR bus B (3 routes) to work, you have 5 + 3 = 8 options.
             You're choosing one category, then counting within it.
           </p>
@@ -107,7 +107,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Choose a president from 10 seniors OR 8
+            <strong>Example</strong> · Choose a president from 10 seniors OR 8
             juniors. How many choices?
           </p>
           <div class="formula" data-latex="10 + 8 = 18 \text{ choices}"></div>
@@ -126,7 +126,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> Sometimes it's easier to count what you
+            Sometimes it's easier to count what you
             DON'T want. To count passwords with at least one digit, count all
             passwords minus those with no digits.
           </p>
@@ -151,7 +151,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> 4-digit PINs (0000–9999) with at least one
+            <strong>Example</strong> · 4-digit PINs (0000–9999) with at least one
             7:
           </p>
           <div
@@ -175,7 +175,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If you're counting committees but your
+            If you're counting committees but your
             method counts {'{Alice, Bob}'} and {'{Bob, Alice}'} as different, you've double-counted. Divide by 2 to correct.
           </p>
         </div>
@@ -207,7 +207,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> Handshakes among 10 people. Each pair
+            <strong>Example</strong> · Handshakes among 10 people. Each pair
             shakes once:
           </p>
           <div
@@ -235,7 +235,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> When sets overlap, adding them
+            When sets overlap, adding them
             double-counts the intersection. Subtract it once to correct. With
             three sets, you subtract too much, so add the triple intersection
             back.
@@ -253,7 +253,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> In a class of 30: 18 take Math, 15 take
+            <strong>Example</strong> · In a class of 30: 18 take Math, 15 take
             Physics, 10 take both. How many take at least one?
           </p>
           <div
@@ -274,7 +274,7 @@ export function CountingPrinciples() {
         </div>
         <div class="intuition">
           <p>
-            <strong>Intuition:</strong> If you have 13 pigeons and 12 holes, at
+            If you have 13 pigeons and 12 holes, at
             least one hole has 2+ pigeons. Useful for proving something MUST
             exist without finding it explicitly.
           </p>
@@ -303,7 +303,7 @@ export function CountingPrinciples() {
         </div>
         <div class="example">
           <p>
-            <strong>Example:</strong> In any group of 13 people, at least 2
+            <strong>Example</strong> · In any group of 13 people, at least 2
             share a birth month.
           </p>
           <div
