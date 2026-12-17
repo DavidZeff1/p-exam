@@ -1,5204 +1,1125 @@
-export default {
-  "a1-set-functions": [
-    {
-      "question": "A probability set function assigns masses c, 2c, kc, and (k+1)c to four exhaustive disjoint outcomes ω1, ω2, ω3, ω4. If P({ω3} given {ω2,ω3})=10/12, calculate P({ω4}). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0417$",
-        "$0.4167$",
-        "$0.4231$",
-        "$0.4583$",
-        "$0.4783$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The conditional ratio is k/(2+k)=10/12; solving gives k=10.",
-        "Normalize the four masses: c(1+2+k+k+1)=1, so c=1/24.",
-        "P({ω4})=(k+1)c=11/24=0.458333."
-      ],
-      "feedback": {
-        "0": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "1": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "2": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "4": "First solve the conditional ratio, then normalize all four outcome masses."
-      },
-      "skills": [
-        "conditional ratio",
-        "normalization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional ratio, normalization.",
-        "The conditional ratio is k/(2+k)=10/12; solving gives k=10."
-      ],
-      "verification": {
-        "kind": "four-atoms",
-        "k": 10,
-        "target": "last"
-      },
-      "level": "challenge",
-      "id": "exam:a1-set-functions:0",
-      "topicId": "a1-set-functions",
-      "family": "atoms-normalize"
-    },
-    {
-      "question": "Three coverage events A, B, C satisfy P(A)=12/22, P(B)=12/22, P(C)=8/22, P(A∩B)=6/22, P(A∩C)=4/22, and P(B∩C)=3/22. Also P(C given A∩B)=1/6. Calculate the probability that none occurs, given that A does not occur. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0909$",
-        "$0.1364$",
-        "$0.1667$",
-        "$0.2000$",
-        "$0.4545$"
-      ],
-      "answer": 3,
-      "solution": [
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/22.",
-        "Inclusion–exclusion gives the union: add the three marginal probabilities, subtract the three pair intersections, and add the triple intersection.",
-        "The probability of none is 2/22. The probability of not A is 10/22.",
-        "None is contained in not A, so the requested conditional probability is 0.2."
-      ],
-      "feedback": {
-        "0": "This is the probability of none before conditioning; divide by P(not A).",
-        "1": "The triple intersection must be included once with the correct sign in inclusion–exclusion.",
-        "2": "The condition is not A, so use its probability in the denominator.",
-        "4": "This is the condition probability, not the conditional numerator divided by it."
-      },
-      "skills": [
-        "recover an intersection",
-        "inclusion–exclusion",
-        "conditional probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover an intersection, inclusion–exclusion, conditional probability.",
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/22."
-      ],
-      "verification": {
-        "kind": "atoms",
-        "weights": [
-          2,
-          3,
-          4,
-          5,
-          2,
-          3,
-          2,
-          1
-        ],
-        "target": "none-given-notA"
-      },
-      "level": "challenge",
-      "id": "exam:a1-set-functions:1",
-      "topicId": "a1-set-functions",
-      "family": "region-conditional"
-    }
+// Each case has two different targets. Papers use at most one per case.
+// The authoring data contains the setup, computation and plausible alternatives.
+// tools/verify-cases.js computes a second key independently.
+import { availableTopics } from '../topics.js';
+const topics = availableTopics.filter((t) => !t.enrichment);
+const bank = {};
+const E = Math.exp,
+  L = Math.log,
+  S = Math.sqrt;
+const fixed = (x) => Number(x.toFixed(4));
+function pair(code, name, level, stem, setup, a, b) {
+  const topicId = topics.find((t) => t.id === code)?.id;
+  if (!topicId || bank[topicId]) throw Error(code);
+  bank[topicId] = [a, b].map(([target, step, value, others], i) => {
+    const values = [value, ...others].map(fixed);
+    const answer = (Object.keys(bank).length * 3 + i * 2) % 5;
+    [values[0], values[answer]] = [values[answer], values[0]];
+    const choices = values.map((v) => '$' + v + '$');
+    const id = 'exam:v2:' + code + ':' + i;
+    return {
+      id,
+      topicId,
+      level: 'challenge',
+      family: 'case-' + code,
+      difficulty: level,
+      question: stem + ' ' + target + ' Round to four decimals if needed.',
+      solution: [setup, step, 'The requested result is ' + choices[answer] + '.'],
+      skills: [name, target],
+      hints: [setup, step],
+      verification: { kind: 'case', code, i },
+      choices,
+      answer,
+      feedback: Object.fromEntries(
+        choices.flatMap((v, j) =>
+          j === answer ? [] : [[j, 'Compare ' + v + ' with this calculation. ' + step]],
+        ),
+      ),
+    };
+  });
+}
+pair(
+  'a1-set-functions',
+  'Additive totals',
+  4,
+  'A fund pays a fixed 40 processing fee per nonempty batch plus the sum of the bills in it. Two overlapping batches cost 340 and 250 separately. Their shared bills alone cost 110 including the fee.',
+  'Remove one fee from each amount. The bill sums are 300, 210 and 70 in the overlap.',
+  [
+    'What is the cost of processing the union once?',
+    'Add the bill totals, remove the duplicate 70 and restore one fee.',
+    300 + 210 - 70 + 40,
+    [440, 510, 550, 590],
   ],
-  "a2-venn-diagrams": [
-    {
-      "question": "Three coverage events A, B, C satisfy P(A)=14/25, P(B)=12/25, P(C)=8/25, P(A∩B)=6/25, P(A∩C)=4/25, and P(B∩C)=3/25. Also P(C given A∩B)=1/6. Calculate the probability that none occurs, given that A does not occur. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1200$",
-        "$0.1600$",
-        "$0.2143$",
-        "$0.2727$",
-        "$0.4400$"
-      ],
-      "answer": 3,
-      "solution": [
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/25.",
-        "Inclusion–exclusion gives the union: add the three marginal probabilities, subtract the three pair intersections, and add the triple intersection.",
-        "The probability of none is 3/25. The probability of not A is 11/25.",
-        "None is contained in not A, so the requested conditional probability is 0.272727."
-      ],
-      "feedback": {
-        "0": "This is the probability of none before conditioning; divide by P(not A).",
-        "1": "The triple intersection must be included once with the correct sign in inclusion–exclusion.",
-        "2": "The condition is not A, so use its probability in the denominator.",
-        "4": "This is the condition probability, not the conditional numerator divided by it."
-      },
-      "skills": [
-        "recover an intersection",
-        "inclusion–exclusion",
-        "conditional probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover an intersection, inclusion–exclusion, conditional probability.",
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/25."
-      ],
-      "verification": {
-        "kind": "atoms",
-        "weights": [
-          3,
-          5,
-          4,
-          5,
-          2,
-          3,
-          2,
-          1
-        ],
-        "target": "none-given-notA"
-      },
-      "level": "challenge",
-      "id": "exam:a2-venn-diagrams:0",
-      "topicId": "a2-venn-diagrams",
-      "family": "region-conditional"
-    },
-    {
-      "question": "For two policy features A and B, P(neither)=0.475, P(A∩B)=0.125, and P(B)-P(A)=0.05. Calculate P(not B given A). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1750$",
-        "$0.3571$",
-        "$0.4167$",
-        "$0.5833$",
-        "$0.6500$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The union probability is 1-0.475=0.525. Thus P(A)+P(B)=0.65.",
-        "Combine this sum with the difference 0.05 to get P(A)=0.3 and P(B)=0.35.",
-        "The A-only probability is 0.175. Divide by P(A): 0.175/0.3=0.583333."
-      ],
-      "feedback": {
-        "0": "This is a joint event; normalize by the probability of A.",
-        "1": "This reverses the condition and omits the complement.",
-        "2": "This gives B rather than not B conditional on A.",
-        "4": "This ignores the condition A."
-      },
-      "skills": [
-        "solve marginal probabilities",
-        "conditional complement"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: solve marginal probabilities, conditional complement.",
-        "The union probability is 1-0.475=0.525. Thus P(A)+P(B)=0.65."
-      ],
-      "verification": {
-        "kind": "two-events",
-        "a": 0.30000000000000004,
-        "b": 0.35,
-        "joint": 0.125,
-        "target": "notB-given-A"
-      },
-      "level": "challenge",
-      "id": "exam:a2-venn-diagrams:1",
-      "topicId": "a2-venn-diagrams",
-      "family": "two-events-infer"
-    }
+  [
+    'What would it cost to process just the bills in exactly one batch together?',
+    'Remove the overlap twice, then add one fee.',
+    300 + 210 - 140 + 40,
+    [370, 440, 450, 480],
   ],
-  "a3-sample-space": [
-    {
-      "question": "A box contains 3 damaged and 3 sound components. Three are inspected in order without replacement. Calculate the probability the first is damaged and the other two are sound. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1250$",
-        "$0.1500$",
-        "$0.2025$",
-        "$0.4500$",
-        "$0.5000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The first-stage damaged probability is 3/6.",
-        "After removing a damaged component there are 3 sound components out of 5; after removing a sound component there are 2 out of 4.",
-        "Multiply conditional stage probabilities: (3/6)(3/5)(2/4)=0.15."
-      ],
-      "feedback": {
-        "0": "This treats changing without-replacement probabilities as constant.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "This allows the damaged component in any position, but the order is specified.",
-        "4": "This only accounts for the first inspection."
-      },
-      "skills": [
-        "conditional multiplication",
-        "without replacement",
-        "ordered outcomes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional multiplication, without replacement, ordered outcomes.",
-        "The first-stage damaged probability is 3/6."
-      ],
-      "verification": {
-        "kind": "draw-sequence",
-        "N": 6,
-        "K": 3,
-        "pattern": [
-          1,
-          0,
-          0
-        ]
-      },
-      "level": "challenge",
-      "id": "exam:a3-sample-space:0",
-      "topicId": "a3-sample-space",
-      "family": "replacement-pattern"
-    },
-    {
-      "question": "Independent X,Y are each uniform on the integers 1 through 6. Given X+Y≥8, calculate P(X=Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0833$",
-        "$0.1667$",
-        "$0.2000$",
-        "$0.2610$",
-        "$0.4167$"
-      ],
-      "answer": 2,
-      "solution": [
-        "All 36 ordered pairs are equally likely before conditioning.",
-        "The condition allows 15 ordered pairs. Exactly 3 of these lie on the diagonal x=y.",
-        "The conditional ratio is 3/15=0.2."
-      ],
-      "feedback": {
-        "0": "Count equally likely ordered pairs satisfying both the condition and equality; the conditional distribution is not the original uniform pair distribution.",
-        "1": "Count equally likely ordered pairs satisfying both the condition and equality; the conditional distribution is not the original uniform pair distribution.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "Count equally likely ordered pairs satisfying both the condition and equality; the conditional distribution is not the original uniform pair distribution."
-      },
-      "skills": [
-        "discrete uniform pairs",
-        "sample-space counting",
-        "conditioning"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: discrete uniform pairs, sample-space counting, conditioning.",
-        "All 36 ordered pairs are equally likely before conditioning."
-      ],
-      "verification": {
-        "kind": "uniform-pairs",
-        "n": 6,
-        "threshold": 8,
-        "target": "equal-given-tail"
-      },
-      "level": "challenge",
-      "id": "exam:a3-sample-space:1",
-      "topicId": "a3-sample-space",
-      "family": "discrete-uniform-sum"
-    }
+);
+pair(
+  'a2-venn-diagrams',
+  'Overlapping lists',
+  4,
+  'In a registry of 240 people, 56 appear on neither list. List A has twice as many exclusive members as B. Exactly 64 people appear on both.',
+  'Of the 184 listed people, 120 occur once. Split them 2 to 1 into 80 and 40.',
+  [
+    'Among members of A, what fraction also belong to B?',
+    'There are 80 + 64 members of A. Divide the overlap by this total.',
+    64 / 144,
+    [64 / 240, 64 / 184, 64 / 104, 80 / 144],
   ],
-  "a4-events": [
-    {
-      "question": "For two policy features A and B, P(neither)=0.4, P(A∩B)=0.1, and P(B)-P(A)=0.1. Calculate P(not B given A). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2000$",
-        "$0.2500$",
-        "$0.3333$",
-        "$0.6000$",
-        "$0.6667$"
-      ],
-      "answer": 4,
-      "solution": [
-        "The union probability is 1-0.4=0.6. Thus P(A)+P(B)=0.7.",
-        "Combine this sum with the difference 0.1 to get P(A)=0.3 and P(B)=0.4.",
-        "The A-only probability is 0.2. Divide by P(A): 0.2/0.3=0.666667."
-      ],
-      "feedback": {
-        "0": "This is a joint event; normalize by the probability of A.",
-        "1": "This reverses the condition and omits the complement.",
-        "2": "This gives B rather than not B conditional on A.",
-        "3": "This ignores the condition A."
-      },
-      "skills": [
-        "solve marginal probabilities",
-        "conditional complement"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: solve marginal probabilities, conditional complement.",
-        "The union probability is 1-0.4=0.6. Thus P(A)+P(B)=0.7."
-      ],
-      "verification": {
-        "kind": "two-events",
-        "a": 0.30000000000000004,
-        "b": 0.39999999999999997,
-        "joint": 0.1,
-        "target": "notB-given-A"
-      },
-      "level": "challenge",
-      "id": "exam:a4-events:0",
-      "topicId": "a4-events",
-      "family": "two-events-infer"
-    },
-    {
-      "question": "4 policies have mutually independent claim indicators, each with claim probability 0.2. Given that at least one policy has a claim, calculate the probability policy 1 has a claim and at least one other policy has a claim. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0976$",
-        "$0.1653$",
-        "$0.3388$",
-        "$0.4880$",
-        "$0.8000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The condition has probability 1-(1-0.2)^4=0.5904.",
-        "The numerator requires a claim on policy 1 and at least one among the remaining 3: 0.2[1-(1-0.2)^3]=0.0976.",
-        "Divide numerator by condition probability: 0.165312."
-      ],
-      "feedback": {
-        "0": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "2": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "3": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "4": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population."
-      },
-      "skills": [
-        "independence",
-        "complements",
-        "conditional joint event"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: independence, complements, conditional joint event.",
-        "The condition has probability 1-(1-0.2)^4=0.5904."
-      ],
-      "verification": {
-        "kind": "binomial-indicators",
-        "n": 4,
-        "p": 0.2,
-        "target": "first-and-other-given-any"
-      },
-      "level": "challenge",
-      "id": "exam:a4-events:1",
-      "topicId": "a4-events",
-      "family": "conditional-independent"
-    }
+  [
+    'What fraction of people outside A belong to B?',
+    'Outside A are 40 B-only members and 56 unlisted people.',
+    40 / 96,
+    [40 / 240, 40 / 104, 56 / 96, 104 / 240],
   ],
-  "a5-probability-set-function": [
-    {
-      "question": "A probability set function assigns masses c, 2c, kc, and (k+1)c to four exhaustive disjoint outcomes ω1, ω2, ω3, ω4. If P({ω3} given {ω2,ω3})=9/11, calculate P({ω4}). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0455$",
-        "$0.4091$",
-        "$0.4167$",
-        "$0.4545$",
-        "$0.4762$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The conditional ratio is k/(2+k)=9/11; solving gives k=9.",
-        "Normalize the four masses: c(1+2+k+k+1)=1, so c=1/22.",
-        "P({ω4})=(k+1)c=10/22=0.454545."
-      ],
-      "feedback": {
-        "0": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "1": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "2": "First solve the conditional ratio, then normalize all four outcome masses.",
-        "4": "First solve the conditional ratio, then normalize all four outcome masses."
-      },
-      "skills": [
-        "conditional ratio",
-        "normalization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional ratio, normalization.",
-        "The conditional ratio is k/(2+k)=9/11; solving gives k=9."
-      ],
-      "verification": {
-        "kind": "four-atoms",
-        "k": 9,
-        "target": "last"
-      },
-      "level": "challenge",
-      "id": "exam:a5-probability-set-function:0",
-      "topicId": "a5-probability-set-function",
-      "family": "atoms-normalize"
-    },
-    {
-      "question": "Events A, B, C, D form a partition. P(A∪B)=0.39, P(A given A∪B)=0.615385 is specified exactly as 0.24/0.39, and P(C)=0.11. Calculate P(D given not C). Round your answer to four decimal places.",
-      "choices": [
-        "$0.5000$",
-        "$0.5618$",
-        "$0.6154$",
-        "$0.6843$",
-        "$0.8900$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The A and B union already accounts for 0.39 of the total probability.",
-        "The remaining D probability is 1-P(A∪B)-P(C)=0.5.",
-        "D is contained in not C. Divide by 1-P(C): 0.5/0.89=0.561798."
-      ],
-      "feedback": {
-        "0": "This is the unconditional D probability.",
-        "2": "This answers the supplied conditional question about A instead of the requested question about D.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "This is the conditioning probability."
-      },
-      "skills": [
-        "partition",
-        "conditional normalization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: partition, conditional normalization.",
-        "The A and B union already accounts for 0.39 of the total probability."
-      ],
-      "verification": {
-        "kind": "partition",
-        "weights": [
-          0.24000000000000002,
-          0.15,
-          0.11,
-          0.5
-        ],
-        "target": "D-given-notC"
-      },
-      "level": "challenge",
-      "id": "exam:a5-probability-set-function:1",
-      "topicId": "a5-probability-set-function",
-      "family": "disjoint-infer"
-    }
+);
+pair(
+  'a3-sample-space',
+  'Ordered outcomes',
+  4,
+  'Two fair independent six-sided dice show different numbers. A clerk reports only their sum.',
+  'There are 36 ordered pairs before conditioning. Removing six doubles leaves 30 equally likely pairs.',
+  [
+    'What is the chance the reported sum is at least ten?',
+    'Sum ten permits (4,6) and its reversal. Sum eleven permits two more. Twelve requires a double.',
+    4 / 30,
+    [4 / 36, 5 / 30, 3 / 30, 6 / 30],
   ],
-  "a6-axioms-probability": [
-    {
-      "question": "A severity category X takes values 1 through 4. Its probability set function assigns P(X=k)=ck, where c is unknown. A file is known to have X≥2. Calculate P(X>2 given this information). Round your answer to four decimal places.",
-      "choices": [
-        "$0.6667$",
-        "$0.7000$",
-        "$0.7778$",
-        "$0.8000$",
-        "$0.9000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Normalize: c(1+2+…+4)=1, so c=0.1.",
-        "The conditioning category weights total 9; the strictly larger category weights total 7.",
-        "The factor c cancels in the conditional ratio, giving 0.777778."
-      ],
-      "feedback": {
-        "0": "Use probability weights and the correct strict endpoint; the categories are not equally likely.",
-        "1": "Use probability weights and the correct strict endpoint; the categories are not equally likely.",
-        "3": "Use probability weights and the correct strict endpoint; the categories are not equally likely.",
-        "4": "Use probability weights and the correct strict endpoint; the categories are not equally likely."
-      },
-      "skills": [
-        "normalize a PMF",
-        "distinguish event endpoints",
-        "conditional probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: normalize a PMF, distinguish event endpoints, conditional probability.",
-        "Normalize: c(1+2+…+4)=1, so c=0.1."
-      ],
-      "verification": {
-        "kind": "weighted-discrete",
-        "values": [
-          1,
-          2,
-          3,
-          4
-        ],
-        "weights": [
-          1,
-          2,
-          3,
-          4
-        ],
-        "threshold": 2,
-        "target": "conditional-tail"
-      },
-      "level": "challenge",
-      "id": "exam:a6-axioms-probability:0",
-      "topicId": "a6-axioms-probability",
-      "family": "weighted-outcomes"
-    },
-    {
-      "question": "Events A and B are independent. P(A)=2P(B), and P(A∩B)=0.245. Calculate the probability that neither event occurs. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1950$",
-        "$0.2450$",
-        "$0.2551$",
-        "$0.4225$",
-        "$0.7550$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Let p=P(B). Independence gives 2p²=0.245, so p=0.35 and P(A)=0.7.",
-        "The complement events are also independent. Multiply their probabilities: (1-0.7)(1-0.35).",
-        "The probability of neither is 0.195."
-      ],
-      "feedback": {
-        "1": "Recover both marginal probabilities from the independence equation before taking the complement of their union.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Recover both marginal probabilities from the independence equation before taking the complement of their union.",
-        "4": "Recover both marginal probabilities from the independence equation before taking the complement of their union."
-      },
-      "skills": [
-        "recover a probability parameter",
-        "independence",
-        "complements"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover a probability parameter, independence, complements.",
-        "Let p=P(B). Independence gives 2p²=0.245, so p=0.35 and P(A)=0.7."
-      ],
-      "verification": {
-        "kind": "independent",
-        "p": 0.35000000000000003,
-        "ratio": 2,
-        "target": "neither"
-      },
-      "level": "challenge",
-      "id": "exam:a6-axioms-probability:1",
-      "topicId": "a6-axioms-probability",
-      "family": "independent-infer"
-    }
+  [
+    'What is the chance the reported sum is odd?',
+    'Choose one of three odd faces and one of three even faces in either order. No such pair is a double.',
+    18 / 30,
+    [0.5, 0.3, 0.4, 0.75],
   ],
-  "b1-counting-principles": [
-    {
-      "question": "A security code is an ordered sequence of four distinct symbols chosen from 11 symbols. Two specified symbols may not both appear in the code. Calculate the number of permitted codes. Round your answer to four decimal places.",
-      "choices": [
-        "$330.0000$",
-        "$3024.0000$",
-        "$7056.0000$",
-        "$7920.0000$",
-        "$14641.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Without the restriction there are 11!/(11-4)!=7920 codes.",
-        "Codes containing both specified symbols: choose their positions in 4×3 ways and fill the other two from 9 symbols, giving 12(9)(8).",
-        "Subtract forbidden codes: 7920-864=7056."
-      ],
-      "feedback": {
-        "0": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "1": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "3": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "4": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols."
-      },
-      "skills": [
-        "ordered counting",
-        "restrictions",
-        "complement counting"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: ordered counting, restrictions, complement counting.",
-        "Without the restriction there are 11!/(11-4)!=7920 codes."
-      ],
-      "verification": {
-        "kind": "restricted-code",
-        "n": 11,
-        "r": 4
-      },
-      "level": "challenge",
-      "id": "exam:b1-counting-principles:0",
-      "topicId": "b1-counting-principles",
-      "family": "restricted-code"
-    },
-    {
-      "question": "A committee consists of exactly two senior and two junior employees selected from 4 seniors and 6 juniors. One selected senior is chair and one selected junior is secretary. Calculate the number of distinct committee-and-role assignments. Round your answer to four decimal places.",
-      "choices": [
-        "$90.0000$",
-        "$210.0000$",
-        "$360.0000$",
-        "$840.0000$",
-        "$1440.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Choose the committee in choose(4,2)choose(6,2) ways.",
-        "Choose its chair from the two selected seniors and secretary from the two selected juniors.",
-        "The total is choose(4,2)choose(6,2)×2×2=360."
-      ],
-      "feedback": {
-        "0": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "1": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "3": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "4": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition."
-      },
-      "skills": [
-        "combinations",
-        "labeled roles",
-        "group restrictions"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: combinations, labeled roles, group restrictions.",
-        "Choose the committee in choose(4,2)choose(6,2) ways."
-      ],
-      "verification": {
-        "kind": "committee-roles",
-        "S": 4,
-        "J": 6
-      },
-      "level": "challenge",
-      "id": "exam:b1-counting-principles:1",
-      "topicId": "b1-counting-principles",
-      "family": "committee-roles"
-    }
+);
+pair(
+  'a4-events',
+  'Translate event counts',
+  4,
+  'A monitoring log shows that 12% of days had no alert, 38% had exactly one, and 17% had at least three.',
+  'These groups leave 33% of days with exactly two alerts.',
+  [
+    'Among days with alerts, what fraction had an even positive number below four?',
+    'Exactly two qualifies. Divide by the 88% of days with alerts.',
+    0.33 / 0.88,
+    [0.33, 0.5, 0.83, 0.38 / 0.88],
   ],
-  "b2-permutations": [
-    {
-      "question": "6 distinct claim files are arranged in a line. Files A and B must be adjacent, but file C may not be adjacent to either A or B. Calculate the number of permitted arrangements. Round your answer to four decimal places.",
-      "choices": [
-        "$24.0000$",
-        "$48.0000$",
-        "$144.0000$",
-        "$240.0000$",
-        "$624.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Treat A,B as a block, with two internal orders: 2(5)! arrangements.",
-        "Forbidden arrangements have C immediately before or after that block. There are four internal orders for the three-file block and (4)! block arrangements.",
-        "Subtract: 2(5)!-4(4)!=144."
-      ],
-      "feedback": {
-        "0": "Use the adjacent A,B block, then subtract arrangements with C at either exposed end of that block.",
-        "1": "Use the adjacent A,B block, then subtract arrangements with C at either exposed end of that block.",
-        "3": "Use the adjacent A,B block, then subtract arrangements with C at either exposed end of that block.",
-        "4": "Use the adjacent A,B block, then subtract arrangements with C at either exposed end of that block."
-      },
-      "skills": [
-        "permutations with adjacency",
-        "subtract forbidden arrangements"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: permutations with adjacency, subtract forbidden arrangements.",
-        "Treat A,B as a block, with two internal orders: 2(5)! arrangements."
-      ],
-      "verification": {
-        "kind": "adjacency",
-        "n": 6
-      },
-      "level": "challenge",
-      "id": "exam:b2-permutations:0",
-      "topicId": "b2-permutations",
-      "family": "adjacent-permutation"
-    },
-    {
-      "question": "A security code is an ordered sequence of four distinct symbols chosen from 6 symbols. Two specified symbols may not both appear in the code. Calculate the number of permitted codes. Round your answer to four decimal places.",
-      "choices": [
-        "$15.0000$",
-        "$24.0000$",
-        "$216.0000$",
-        "$360.0000$",
-        "$1296.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Without the restriction there are 6!/(6-4)!=360 codes.",
-        "Codes containing both specified symbols: choose their positions in 4×3 ways and fill the other two from 4 symbols, giving 12(4)(3).",
-        "Subtract forbidden codes: 360-144=216."
-      ],
-      "feedback": {
-        "0": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "1": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "3": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols.",
-        "4": "Count ordered codes with distinct symbols, then subtract those containing both forbidden-together symbols."
-      },
-      "skills": [
-        "ordered counting",
-        "restrictions",
-        "complement counting"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: ordered counting, restrictions, complement counting.",
-        "Without the restriction there are 6!/(6-4)!=360 codes."
-      ],
-      "verification": {
-        "kind": "restricted-code",
-        "n": 6,
-        "r": 4
-      },
-      "level": "challenge",
-      "id": "exam:b2-permutations:1",
-      "topicId": "b2-permutations",
-      "family": "restricted-code"
-    }
+  [
+    'On a day with fewer than three alerts, what is the chance the count was positive?',
+    'Counts one and two contribute 71% of days. Restrict to the 83% below three.',
+    0.71 / 0.83,
+    [0.71, 0.88, 0.5, 0.38 / 0.83],
   ],
-  "b3-combinations": [
-    {
-      "question": "A committee consists of exactly two senior and two junior employees selected from 4 seniors and 7 juniors. One selected senior is chair and one selected junior is secretary. Calculate the number of distinct committee-and-role assignments. Round your answer to four decimal places.",
-      "choices": [
-        "$126.0000$",
-        "$330.0000$",
-        "$504.0000$",
-        "$1320.0000$",
-        "$2016.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Choose the committee in choose(4,2)choose(7,2) ways.",
-        "Choose its chair from the two selected seniors and secretary from the two selected juniors.",
-        "The total is choose(4,2)choose(7,2)×2×2=504."
-      ],
-      "feedback": {
-        "0": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "1": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "3": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition.",
-        "4": "Separate unordered membership selection from the labeled roles; impose the senior/junior composition."
-      },
-      "skills": [
-        "combinations",
-        "labeled roles",
-        "group restrictions"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: combinations, labeled roles, group restrictions.",
-        "Choose the committee in choose(4,2)choose(7,2) ways."
-      ],
-      "verification": {
-        "kind": "committee-roles",
-        "S": 4,
-        "J": 7
-      },
-      "level": "challenge",
-      "id": "exam:b3-combinations:0",
-      "topicId": "b3-combinations",
-      "family": "committee-roles"
-    },
-    {
-      "question": "Four files are sampled uniformly without replacement from 11 files, of which 4 are high severity. Given that the sample contains at least one high-severity file, calculate the probability it contains exactly two. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1091$",
-        "$0.3818$",
-        "$0.3830$",
-        "$0.4271$",
-        "$0.8939$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The total number of samples satisfying the condition is choose(11,4)-choose(7,4)=295.",
-        "Exactly-two samples can be chosen in choose(4,2)choose(7,2)=126 ways.",
-        "The conditional probability is 126/295=0.427119."
-      ],
-      "feedback": {
-        "0": "This samples only two files instead of four.",
-        "1": "This is the unconditional probability of exactly two.",
-        "2": "This removes all-success samples rather than no-success samples.",
-        "4": "This is the condition probability, not the ratio requested."
-      },
-      "skills": [
-        "combinatorial probability",
-        "conditioning on a sample event"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: combinatorial probability, conditioning on a sample event.",
-        "The total number of samples satisfying the condition is choose(11,4)-choose(7,4)=295."
-      ],
-      "verification": {
-        "kind": "hypergeom",
-        "N": 11,
-        "K": 4,
-        "n": 4,
-        "target": "two-given-positive"
-      },
-      "level": "challenge",
-      "id": "exam:b3-combinations:1",
-      "topicId": "b3-combinations",
-      "family": "conditional-sample"
-    }
+);
+pair(
+  'a5-probability-set-function',
+  'Recover atomic masses',
+  4,
+  'Three mutually exclusive grades exhaust all policies. The combined probability of gold and silver is 0.72. Gold is half as likely as bronze.',
+  'Bronze has the remaining 0.28. Gold therefore has mass 0.14 and silver has 0.58.',
+  [
+    'Find the ratio of silver probability to bronze probability.',
+    'Divide the two masses in the stated order.',
+    0.58 / 0.28,
+    [0.28 / 0.58, 2, 0.72 / 0.28, 0.58 / 0.14],
   ],
-  "b4-combinatorial-probability": [
-    {
-      "question": "Four files are sampled uniformly without replacement from 12 files, of which 4 are high severity. Given that the sample contains at least one high-severity file, calculate the probability it contains exactly two. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0909$",
-        "$0.3394$",
-        "$0.3401$",
-        "$0.3953$",
-        "$0.8586$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The total number of samples satisfying the condition is choose(12,4)-choose(8,4)=425.",
-        "Exactly-two samples can be chosen in choose(4,2)choose(8,2)=168 ways.",
-        "The conditional probability is 168/425=0.395294."
-      ],
-      "feedback": {
-        "0": "This samples only two files instead of four.",
-        "1": "This is the unconditional probability of exactly two.",
-        "2": "This removes all-success samples rather than no-success samples.",
-        "4": "This is the condition probability, not the ratio requested."
-      },
-      "skills": [
-        "combinatorial probability",
-        "conditioning on a sample event"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: combinatorial probability, conditioning on a sample event.",
-        "The total number of samples satisfying the condition is choose(12,4)-choose(8,4)=425."
-      ],
-      "verification": {
-        "kind": "hypergeom",
-        "N": 12,
-        "K": 4,
-        "n": 4,
-        "target": "two-given-positive"
-      },
-      "level": "challenge",
-      "id": "exam:b4-combinatorial-probability:0",
-      "topicId": "b4-combinatorial-probability",
-      "family": "conditional-sample"
-    },
-    {
-      "question": "A container is type H with probability 0.5, otherwise type L. Both types hold 9 components; type H contains 4 defective components and type L contains 2. Three are sampled without replacement and exactly two defects are observed. Calculate the posterior probability the container is type H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1786$",
-        "$0.3571$",
-        "$0.5000$",
-        "$0.8108$",
-        "$0.9756$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The observation likelihood is choose(4,2)choose(5,1)/choose(9,3)=0.357143 for H and 0.083333 for L.",
-        "The total observation probability is 0.220238.",
-        "Weight the H likelihood by its prior and divide by the total: 0.810811."
-      ],
-      "feedback": {
-        "0": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "1": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "2": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "hypergeometric likelihood",
-        "Bayesian class inference"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: hypergeometric likelihood, Bayesian class inference.",
-        "The observation likelihood is choose(4,2)choose(5,1)/choose(9,3)=0.357143 for H and 0.083333 for L."
-      ],
-      "verification": {
-        "kind": "hypergeom-mixture",
-        "N": 9,
-        "K": [
-          4,
-          2
-        ],
-        "n": 3,
-        "k": 2,
-        "w": 0.5
-      },
-      "level": "challenge",
-      "id": "exam:b4-combinatorial-probability:1",
-      "topicId": "b4-combinatorial-probability",
-      "family": "hypergeom-bayes"
-    }
+  [
+    'If two policies are drawn independently, what is the chance they have different grades?',
+    'Subtract the sum of the three squared masses from one.',
+    1 - 0.28 ** 2 - 0.14 ** 2 - 0.58 ** 2,
+    [0.42, 0.58, 0.72, 0.28 * 0.58 * 2],
   ],
-  "c1-independent-events": [
-    {
-      "question": "Events A and B are independent. P(A)=2P(B), and P(A∩B)=0.125. Calculate the probability that neither event occurs. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1250$",
-        "$0.2500$",
-        "$0.3750$",
-        "$0.5625$",
-        "$0.8750$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Let p=P(B). Independence gives 2p²=0.125, so p=0.25 and P(A)=0.5.",
-        "The complement events are also independent. Multiply their probabilities: (1-0.5)(1-0.25).",
-        "The probability of neither is 0.375."
-      ],
-      "feedback": {
-        "0": "Recover both marginal probabilities from the independence equation before taking the complement of their union.",
-        "1": "Recover both marginal probabilities from the independence equation before taking the complement of their union.",
-        "3": "Recover both marginal probabilities from the independence equation before taking the complement of their union.",
-        "4": "Recover both marginal probabilities from the independence equation before taking the complement of their union."
-      },
-      "skills": [
-        "recover a probability parameter",
-        "independence",
-        "complements"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover a probability parameter, independence, complements.",
-        "Let p=P(B). Independence gives 2p²=0.125, so p=0.25 and P(A)=0.5."
-      ],
-      "verification": {
-        "kind": "independent",
-        "p": 0.25,
-        "ratio": 2,
-        "target": "neither"
-      },
-      "level": "challenge",
-      "id": "exam:c1-independent-events:0",
-      "topicId": "c1-independent-events",
-      "family": "independent-infer"
-    },
-    {
-      "question": "A portfolio has a fraction 0.35 of type H and the remainder type L. Annual claim probabilities are 0.45 for H and 0.125 for L. Years are independent conditional on type, but the type is fixed for each insured. An insured had a claim in year 1 and no claim in year 2. Calculate the probability of a claim in year 3. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1250$",
-        "$0.2388$",
-        "$0.3035$",
-        "$0.4500$",
-        "$0.6597$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The observed history likelihoods are 0.2475 for H and 0.109375 for L.",
-        "Weight these by the prior shares; the total history probability is 0.157719.",
-        "Weight the next-year claim rates by those posterior shares: [0.086625(0.45)+0.071094(0.125)]/0.157719=0.303502."
-      ],
-      "feedback": {
-        "0": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "1": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "3": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "4": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year."
-      },
-      "skills": [
-        "conditional independence",
-        "Bayes over a history",
-        "posterior prediction"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional independence, Bayes over a history, posterior prediction.",
-        "The observed history likelihoods are 0.2475 for H and 0.109375 for L."
-      ],
-      "verification": {
-        "kind": "latent-history",
-        "w": 0.35,
-        "rates": [
-          0.45,
-          0.125
-        ],
-        "history": [
-          1,
-          0
-        ],
-        "target": "next"
-      },
-      "level": "challenge",
-      "id": "exam:c1-independent-events:1",
-      "topicId": "c1-independent-events",
-      "family": "latent-two-years"
-    }
+);
+pair(
+  'a6-axioms-probability',
+  'Feasible overlaps',
+  4,
+  'A pricing model fixes the probabilities of a late report and a disputed report at 0.78 and 0.56. The overlap is unspecified.',
+  'The overlap lies between 0.78 + 0.56 − 1 and the smaller marginal, so it ranges from 0.34 to 0.56.',
+  [
+    'What is the greatest possible probability of exactly one problem?',
+    'Use the smallest overlap in 1.34 minus twice the overlap.',
+    1.34 - 2 * 0.34,
+    [0.22, 0.34, 0.56, 0.78],
   ],
-  "c2-independent-trials": [
-    {
-      "question": "4 policies have mutually independent claim indicators, each with claim probability 0.25. Given that at least one policy has a claim, calculate the probability policy 1 has a claim and at least one other policy has a claim. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1445$",
-        "$0.2114$",
-        "$0.3657$",
-        "$0.5781$",
-        "$1.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The condition has probability 1-(1-0.25)^4=0.683594.",
-        "The numerator requires a claim on policy 1 and at least one among the remaining 3: 0.25[1-(1-0.25)^3]=0.144531.",
-        "Divide numerator by condition probability: 0.211429."
-      ],
-      "feedback": {
-        "0": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "2": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "3": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "4": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population."
-      },
-      "skills": [
-        "independence",
-        "complements",
-        "conditional joint event"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: independence, complements, conditional joint event.",
-        "The condition has probability 1-(1-0.25)^4=0.683594."
-      ],
-      "verification": {
-        "kind": "binomial-indicators",
-        "n": 4,
-        "p": 0.25,
-        "target": "first-and-other-given-any"
-      },
-      "level": "challenge",
-      "id": "exam:c2-independent-trials:0",
-      "topicId": "c2-independent-trials",
-      "family": "conditional-independent"
-    },
-    {
-      "question": "A portfolio has a fraction 0.3 of type H and the remainder type L. Annual claim probabilities are 0.45 for H and 0.15 for L. Years are independent conditional on type, but the type is fixed for each insured. An insured had a claim in year 1 and no claim in year 2. Calculate the probability of a claim in year 3. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1500$",
-        "$0.2400$",
-        "$0.2862$",
-        "$0.4500$",
-        "$0.5625$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The observed history likelihoods are 0.2475 for H and 0.1275 for L.",
-        "Weight these by the prior shares; the total history probability is 0.1635.",
-        "Weight the next-year claim rates by those posterior shares: [0.07425(0.45)+0.08925(0.15)]/0.1635=0.286239."
-      ],
-      "feedback": {
-        "0": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "1": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "3": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "4": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year."
-      },
-      "skills": [
-        "conditional independence",
-        "Bayes over a history",
-        "posterior prediction"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional independence, Bayes over a history, posterior prediction.",
-        "The observed history likelihoods are 0.2475 for H and 0.1275 for L."
-      ],
-      "verification": {
-        "kind": "latent-history",
-        "w": 0.3,
-        "rates": [
-          0.45,
-          0.15000000000000002
-        ],
-        "history": [
-          1,
-          0
-        ],
-        "target": "next"
-      },
-      "level": "challenge",
-      "id": "exam:c2-independent-trials:1",
-      "topicId": "c2-independent-trials",
-      "family": "latent-two-years"
-    }
+  [
+    'What is the greatest possible probability of neither problem?',
+    'Nest the smaller event inside the larger to minimize their union.',
+    1 - 0.78,
+    [0.34, 0.44, 0.56, 0.78],
   ],
-  "d1-mutually-exclusive": [
-    {
-      "question": "Events A, B, C, D form a partition. P(A∪B)=0.44, P(A given A∪B)=0.590909 is specified exactly as 0.26/0.44, and P(C)=0.1. Calculate P(D given not C). Round your answer to four decimal places.",
-      "choices": [
-        "$0.4600$",
-        "$0.5111$",
-        "$0.5909$",
-        "$0.6250$",
-        "$0.9000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The A and B union already accounts for 0.44 of the total probability.",
-        "The remaining D probability is 1-P(A∪B)-P(C)=0.46.",
-        "D is contained in not C. Divide by 1-P(C): 0.46/0.9=0.511111."
-      ],
-      "feedback": {
-        "0": "This is the unconditional D probability.",
-        "2": "This answers the supplied conditional question about A instead of the requested question about D.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "This is the conditioning probability."
-      },
-      "skills": [
-        "partition",
-        "conditional normalization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: partition, conditional normalization.",
-        "The A and B union already accounts for 0.44 of the total probability."
-      ],
-      "verification": {
-        "kind": "partition",
-        "weights": [
-          0.26,
-          0.18,
-          0.1,
-          0.4600000000000001
-        ],
-        "target": "D-given-notC"
-      },
-      "level": "challenge",
-      "id": "exam:d1-mutually-exclusive:0",
-      "topicId": "d1-mutually-exclusive",
-      "family": "disjoint-infer"
-    },
-    {
-      "question": "For two policy features A and B, P(neither)=0.45, P(A∩B)=0.1, and P(B)-P(A)=0.25. Calculate P(not B given A). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1000$",
-        "$0.2222$",
-        "$0.5000$",
-        "$0.5500$",
-        "$0.6120$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The union probability is 1-0.45=0.55. Thus P(A)+P(B)=0.65.",
-        "Combine this sum with the difference 0.25 to get P(A)=0.2 and P(B)=0.45.",
-        "The A-only probability is 0.1. Divide by P(A): 0.1/0.2=0.5."
-      ],
-      "feedback": {
-        "0": "This is a joint event; normalize by the probability of A.",
-        "1": "This reverses the condition and omits the complement.",
-        "3": "This ignores the condition A.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "solve marginal probabilities",
-        "conditional complement"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: solve marginal probabilities, conditional complement.",
-        "The union probability is 1-0.45=0.55. Thus P(A)+P(B)=0.65."
-      ],
-      "verification": {
-        "kind": "two-events",
-        "a": 0.2,
-        "b": 0.44999999999999996,
-        "joint": 0.1,
-        "target": "notB-given-A"
-      },
-      "level": "challenge",
-      "id": "exam:d1-mutually-exclusive:1",
-      "topicId": "d1-mutually-exclusive",
-      "family": "two-events-infer"
-    }
+);
+pair(
+  'b1-counting-principles',
+  'Product rule',
+  4,
+  'A badge has a letter from A through E and a three-digit suffix. Repeated digits are permitted except that neighbors must differ. The first digit may be zero.',
+  'After choosing the letter and first digit, each new digit has nine possible values.',
+  [
+    'How many badges have matching first and last digits?',
+    'Choose a letter, a first digit and its neighbor. The last digit is forced.',
+    5 * 10 * 9,
+    [4050, 500, 400, 4500],
   ],
-  "d2-partitions": [
-    {
-      "question": "An insurer has high-risk and ordinary-risk classes, which partition its portfolio. The high-risk share is 0.3. The overall annual claim probability is 0.183 and the ordinary-risk claim probability is 0.09. Given that a selected insured made a claim, calculate the probability the insured is high risk. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1200$",
-        "$0.1830$",
-        "$0.3000$",
-        "$0.4000$",
-        "$0.6557$"
-      ],
-      "answer": 4,
-      "solution": [
-        "Let h be the high-risk claim rate. Total probability gives 0.183=0.3h+0.7(0.09).",
-        "This gives h=0.4 and joint probability P(high risk and claim)=0.12.",
-        "Bayes gives 0.12/0.183=0.655738."
-      ],
-      "feedback": {
-        "0": "This is the joint probability; divide by the overall claim probability.",
-        "1": "This is the denominator of the Bayes calculation.",
-        "2": "This is the class share before observing a claim.",
-        "3": "This is the conditional claim rate within the class, reversing the requested condition."
-      },
-      "skills": [
-        "infer a missing class rate",
-        "total probability",
-        "Bayes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a missing class rate, total probability, Bayes.",
-        "Let h be the high-risk claim rate. Total probability gives 0.183=0.3h+0.7(0.09)."
-      ],
-      "verification": {
-        "kind": "mixture",
-        "weight": 0.3,
-        "rates": [
-          0.4,
-          0.09
-        ],
-        "target": "posterior"
-      },
-      "level": "challenge",
-      "id": "exam:d2-partitions:0",
-      "topicId": "d2-partitions",
-      "family": "partition-rate"
-    },
-    {
-      "question": "An insured belongs permanently to class H with probability 0.5, otherwise to class L. Conditional on class, annual claim counts are independent Poisson variables with means 2 and 0.4, respectively. No claims occurred in either of two years. Calculate the posterior probability of class H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0092$",
-        "$0.0183$",
-        "$0.0392$",
-        "$0.1680$",
-        "$0.5000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.449329 for L.",
-        "The overall likelihood is 0.233822 after weighting by the prior class shares.",
-        "The H posterior is 0.009158/0.233822=0.039166."
-      ],
-      "feedback": {
-        "0": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "1": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "3": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "4": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate."
-      },
-      "skills": [
-        "Poisson likelihood",
-        "conditional independence",
-        "Bayes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: Poisson likelihood, conditional independence, Bayes.",
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.449329 for L."
-      ],
-      "verification": {
-        "kind": "poisson-mixture",
-        "w": 0.5,
-        "rates": [
-          2,
-          0.4
-        ],
-        "n": 2,
-        "target": "posterior-zero"
-      },
-      "level": "challenge",
-      "id": "exam:d2-partitions:1",
-      "topicId": "d2-partitions",
-      "family": "mixture-no-claim"
-    }
+  [
+    'How many badges use three distinct digits and a letter other than A?',
+    'There are four letters and successively 10, 9 and 8 digit choices.',
+    4 * 10 * 9 * 8,
+    [3600, 3240, 2016, 3200],
   ],
-  "e1-addition-rule": [
-    {
-      "question": "Three coverage events A, B, C satisfy P(A)=14/24, P(B)=13/24, P(C)=9/24, P(A∩B)=7/24, P(A∩C)=5/24, and P(B∩C)=4/24. Also P(C given A∩B)=2/7. Calculate the probability that none occurs, given that A does not occur. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0833$",
-        "$0.1429$",
-        "$0.1667$",
-        "$0.2000$",
-        "$0.4167$"
-      ],
-      "answer": 3,
-      "solution": [
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=2/24.",
-        "Inclusion–exclusion gives the union: add the three marginal probabilities, subtract the three pair intersections, and add the triple intersection.",
-        "The probability of none is 2/24. The probability of not A is 10/24.",
-        "None is contained in not A, so the requested conditional probability is 0.2."
-      ],
-      "feedback": {
-        "0": "This is the probability of none before conditioning; divide by P(not A).",
-        "1": "The condition is not A, so use its probability in the denominator.",
-        "2": "The triple intersection must be included once with the correct sign in inclusion–exclusion.",
-        "4": "This is the condition probability, not the conditional numerator divided by it."
-      },
-      "skills": [
-        "recover an intersection",
-        "inclusion–exclusion",
-        "conditional probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover an intersection, inclusion–exclusion, conditional probability.",
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=2/24."
-      ],
-      "verification": {
-        "kind": "atoms",
-        "weights": [
-          2,
-          4,
-          4,
-          5,
-          2,
-          3,
-          2,
-          2
-        ],
-        "target": "none-given-notA"
-      },
-      "level": "challenge",
-      "id": "exam:e1-addition-rule:0",
-      "topicId": "e1-addition-rule",
-      "family": "region-conditional"
-    },
-    {
-      "question": "For two policy features A and B, P(neither)=0.5, P(A∩B)=0.1, and P(B)-P(A)=0.1. Calculate P(not B given A). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1500$",
-        "$0.2857$",
-        "$0.4000$",
-        "$0.6000$",
-        "$0.6500$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The union probability is 1-0.5=0.5. Thus P(A)+P(B)=0.6.",
-        "Combine this sum with the difference 0.1 to get P(A)=0.25 and P(B)=0.35.",
-        "The A-only probability is 0.15. Divide by P(A): 0.15/0.25=0.6."
-      ],
-      "feedback": {
-        "0": "This is a joint event; normalize by the probability of A.",
-        "1": "This reverses the condition and omits the complement.",
-        "2": "This gives B rather than not B conditional on A.",
-        "4": "This ignores the condition A."
-      },
-      "skills": [
-        "solve marginal probabilities",
-        "conditional complement"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: solve marginal probabilities, conditional complement.",
-        "The union probability is 1-0.5=0.5. Thus P(A)+P(B)=0.6."
-      ],
-      "verification": {
-        "kind": "two-events",
-        "a": 0.25,
-        "b": 0.35,
-        "joint": 0.1,
-        "target": "notB-given-A"
-      },
-      "level": "challenge",
-      "id": "exam:e1-addition-rule:1",
-      "topicId": "e1-addition-rule",
-      "family": "two-events-infer"
-    }
+);
+pair(
+  'b2-permutations',
+  'Circular arrangements',
+  5,
+  'Seven distinct delegates sit at a round table. Rotations are equivalent and reflections are distinct. Two delegates are auditors.',
+  'Fix one auditor as the reference seat. The other has six possible positions and the five remaining people have 120 orders.',
+  [
+    'How many arrangements put exactly one delegate between the auditors on the shorter arc?',
+    'The second auditor can sit two steps clockwise or counterclockwise.',
+    2 * 120,
+    [120, 360, 480, 720],
   ],
-  "e2-multiplication-rule": [
-    {
-      "question": "A box contains 2 damaged and 6 sound components. Three are inspected in order without replacement. Calculate the probability the first is damaged and the other two are sound. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1406$",
-        "$0.1786$",
-        "$0.2359$",
-        "$0.2500$",
-        "$0.5357$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The first-stage damaged probability is 2/8.",
-        "After removing a damaged component there are 6 sound components out of 7; after removing a sound component there are 5 out of 6.",
-        "Multiply conditional stage probabilities: (2/8)(6/7)(5/6)=0.178571."
-      ],
-      "feedback": {
-        "0": "This treats changing without-replacement probabilities as constant.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "This only accounts for the first inspection.",
-        "4": "This allows the damaged component in any position, but the order is specified."
-      },
-      "skills": [
-        "conditional multiplication",
-        "without replacement",
-        "ordered outcomes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional multiplication, without replacement, ordered outcomes.",
-        "The first-stage damaged probability is 2/8."
-      ],
-      "verification": {
-        "kind": "draw-sequence",
-        "N": 8,
-        "K": 2,
-        "pattern": [
-          1,
-          0,
-          0
-        ]
-      },
-      "level": "challenge",
-      "id": "exam:e2-multiplication-rule:0",
-      "topicId": "e2-multiplication-rule",
-      "family": "replacement-pattern"
-    },
-    {
-      "question": "A portfolio has a fraction 0.25 of type H and the remainder type L. Annual claim probabilities are 0.5 for H and 0.1 for L. Years are independent conditional on type, but the type is fixed for each insured. An insured had a claim in year 1 and no claim in year 2. Calculate the probability of a claim in year 3. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1000$",
-        "$0.2000$",
-        "$0.2923$",
-        "$0.5000$",
-        "$0.6250$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The observed history likelihoods are 0.25 for H and 0.09 for L.",
-        "Weight these by the prior shares; the total history probability is 0.13.",
-        "Weight the next-year claim rates by those posterior shares: [0.0625(0.5)+0.0675(0.1)]/0.13=0.292308."
-      ],
-      "feedback": {
-        "0": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "1": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "3": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "4": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year."
-      },
-      "skills": [
-        "conditional independence",
-        "Bayes over a history",
-        "posterior prediction"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional independence, Bayes over a history, posterior prediction.",
-        "The observed history likelihoods are 0.25 for H and 0.09 for L."
-      ],
-      "verification": {
-        "kind": "latent-history",
-        "w": 0.25,
-        "rates": [
-          0.5,
-          0.1
-        ],
-        "history": [
-          1,
-          0
-        ],
-        "target": "next"
-      },
-      "level": "challenge",
-      "id": "exam:e2-multiplication-rule:1",
-      "topicId": "e2-multiplication-rule",
-      "family": "latent-two-years"
-    }
+  [
+    'How many arrangements leave the auditors nonadjacent?',
+    'Remove both neighboring seats from the six possible positions.',
+    4 * 120,
+    [240, 360, 600, 720],
   ],
-  "e3-combined-problems": [
-    {
-      "question": "An insured belongs permanently to class H with probability 0.4, otherwise to class L. Conditional on class, annual claim counts are independent Poisson variables with means 2 and 0.3, respectively. No claims occurred in either of two years. Calculate the posterior probability of class H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0073$",
-        "$0.0183$",
-        "$0.0218$",
-        "$0.1086$",
-        "$0.4000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.548812 for L.",
-        "The overall likelihood is 0.336613 after weighting by the prior class shares.",
-        "The H posterior is 0.007326/0.336613=0.021765."
-      ],
-      "feedback": {
-        "0": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "1": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "3": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "4": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate."
-      },
-      "skills": [
-        "Poisson likelihood",
-        "conditional independence",
-        "Bayes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: Poisson likelihood, conditional independence, Bayes.",
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.548812 for L."
-      ],
-      "verification": {
-        "kind": "poisson-mixture",
-        "w": 0.4,
-        "rates": [
-          2,
-          0.30000000000000004
-        ],
-        "n": 2,
-        "target": "posterior-zero"
-      },
-      "level": "challenge",
-      "id": "exam:e3-combined-problems:0",
-      "topicId": "e3-combined-problems",
-      "family": "mixture-no-claim"
-    },
-    {
-      "question": "A container is type H with probability 0.4, otherwise type L. Both types hold 11 components; type H contains 4 defective components and type L contains 2. Three are sampled without replacement and exactly two defects are observed. Calculate the posterior probability the container is type H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1018$",
-        "$0.2545$",
-        "$0.4000$",
-        "$0.7568$",
-        "$0.8235$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The observation likelihood is choose(4,2)choose(7,1)/choose(11,3)=0.254545 for H and 0.054545 for L.",
-        "The total observation probability is 0.134545.",
-        "Weight the H likelihood by its prior and divide by the total: 0.756757."
-      ],
-      "feedback": {
-        "0": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "1": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "2": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "4": "Use without-replacement likelihoods and both prior class weights before reversing the condition."
-      },
-      "skills": [
-        "hypergeometric likelihood",
-        "Bayesian class inference"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: hypergeometric likelihood, Bayesian class inference.",
-        "The observation likelihood is choose(4,2)choose(7,1)/choose(11,3)=0.254545 for H and 0.054545 for L."
-      ],
-      "verification": {
-        "kind": "hypergeom-mixture",
-        "N": 11,
-        "K": [
-          4,
-          2
-        ],
-        "n": 3,
-        "k": 2,
-        "w": 0.4
-      },
-      "level": "challenge",
-      "id": "exam:e3-combined-problems:1",
-      "topicId": "e3-combined-problems",
-      "family": "hypergeom-bayes"
-    }
+);
+pair(
+  'b3-combinations',
+  'Complement counts',
+  4,
+  'Four files are chosen uniformly from five marine, four fire and three life files.',
+  'The denominator is the number of unordered samples, 12 choose 4 = 495.',
+  [
+    'Find the probability that all three lines are represented.',
+    'The duplicated line can be marine, fire or life. Count 10×4×3 + 5×6×3 + 5×4×3 samples.',
+    270 / 495,
+    [120 / 495, 210 / 495, 225 / 495, 300 / 495],
   ],
-  "f1-conditional-probability": [
-    {
-      "question": "Three coverage events A, B, C satisfy P(A)=12/24, P(B)=14/24, P(C)=8/24, P(A∩B)=6/24, P(A∩C)=4/24, and P(B∩C)=3/24. Also P(C given A∩B)=1/6. Calculate the probability that none occurs, given that A does not occur. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0833$",
-        "$0.1250$",
-        "$0.1667$",
-        "$0.2220$",
-        "$0.5000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/24.",
-        "Inclusion–exclusion gives the union: add the three marginal probabilities, subtract the three pair intersections, and add the triple intersection.",
-        "The probability of none is 2/24. The probability of not A is 12/24.",
-        "None is contained in not A, so the requested conditional probability is 0.166667."
-      ],
-      "feedback": {
-        "0": "This is the probability of none before conditioning; divide by P(not A).",
-        "1": "The triple intersection must be included once with the correct sign in inclusion–exclusion.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "This is the condition probability, not the conditional numerator divided by it."
-      },
-      "skills": [
-        "recover an intersection",
-        "inclusion–exclusion",
-        "conditional probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recover an intersection, inclusion–exclusion, conditional probability.",
-        "First recover P(A∩B∩C)=P(C given A∩B)P(A∩B)=1/24."
-      ],
-      "verification": {
-        "kind": "atoms",
-        "weights": [
-          2,
-          3,
-          6,
-          5,
-          2,
-          3,
-          2,
-          1
-        ],
-        "target": "none-given-notA"
-      },
-      "level": "challenge",
-      "id": "exam:f1-conditional-probability:0",
-      "topicId": "f1-conditional-probability",
-      "family": "region-conditional"
-    },
-    {
-      "question": "6 policies have mutually independent claim indicators, each with claim probability 0.25. Given that at least one policy has a claim, calculate the probability policy 1 has a claim and at least one other policy has a claim. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1907$",
-        "$0.2320$",
-        "$0.2984$",
-        "$0.3041$",
-        "$0.7627$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The condition has probability 1-(1-0.25)^6=0.822021.",
-        "The numerator requires a claim on policy 1 and at least one among the remaining 5: 0.25[1-(1-0.25)^5]=0.190674.",
-        "Divide numerator by condition probability: 0.231957."
-      ],
-      "feedback": {
-        "0": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population.",
-        "4": "The numerator includes both policy 1 and another policy; the denominator restricts to the stated at-least-one population."
-      },
-      "skills": [
-        "independence",
-        "complements",
-        "conditional joint event"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: independence, complements, conditional joint event.",
-        "The condition has probability 1-(1-0.25)^6=0.822021."
-      ],
-      "verification": {
-        "kind": "binomial-indicators",
-        "n": 6,
-        "p": 0.25,
-        "target": "first-and-other-given-any"
-      },
-      "level": "challenge",
-      "id": "exam:f1-conditional-probability:1",
-      "topicId": "f1-conditional-probability",
-      "family": "conditional-independent"
-    }
+  [
+    'Find the probability that exactly two lines are represented.',
+    'Exclude the 270 samples covering all three and the 5 + 1 samples from a single line.',
+    219 / 495,
+    [225 / 495, 270 / 495, 6 / 495, 213 / 495],
   ],
-  "f2-bayes-theorem": [
-    {
-      "question": "A fraud screen flags a fraction 0.85 of fraudulent claims. Fraud prevalence is 0.1. Of flagged claims, the fraud fraction is specified exactly as 0.085/(0.085+0.054). Calculate the flag probability for a legitimate claim. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0540$",
-        "$0.0600$",
-        "$0.0850$",
-        "$0.1390$",
-        "$0.6115$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The joint fraud-and-flag probability is 0.085.",
-        "Use the supplied posterior fraction to recover total flag probability 0.139.",
-        "Subtract the fraud contribution and divide by P(legitimate): 0.054/0.9=0.06."
-      ],
-      "feedback": {
-        "0": "Distinguish joint flag masses, posterior fraud probability, and a flag probability conditional on legitimacy.",
-        "2": "Distinguish joint flag masses, posterior fraud probability, and a flag probability conditional on legitimacy.",
-        "3": "Distinguish joint flag masses, posterior fraud probability, and a flag probability conditional on legitimacy.",
-        "4": "Distinguish joint flag masses, posterior fraud probability, and a flag probability conditional on legitimacy."
-      },
-      "skills": [
-        "reverse a Bayes equation",
-        "total probability",
-        "conditional normalization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: reverse a Bayes equation, total probability, conditional normalization.",
-        "The joint fraud-and-flag probability is 0.085."
-      ],
-      "verification": {
-        "kind": "screen",
-        "prior": 0.1,
-        "sensitivity": 0.85,
-        "falsePositive": 0.060000000000000005,
-        "target": "infer-fp"
-      },
-      "level": "challenge",
-      "id": "exam:f2-bayes-theorem:0",
-      "topicId": "f2-bayes-theorem",
-      "family": "screen-infer"
-    },
-    {
-      "question": "A portfolio has a fraction 0.25 of type H and the remainder type L. Annual claim probabilities are 0.45 for H and 0.125 for L. Years are independent conditional on type, but the type is fixed for each insured. An insured had a claim in year 1 and no claim in year 2. Calculate the probability of a claim in year 3. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1250$",
-        "$0.2062$",
-        "$0.2647$",
-        "$0.4500$",
-        "$0.5455$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The observed history likelihoods are 0.2475 for H and 0.109375 for L.",
-        "Weight these by the prior shares; the total history probability is 0.143906.",
-        "Weight the next-year claim rates by those posterior shares: [0.061875(0.45)+0.082031(0.125)]/0.143906=0.264739."
-      ],
-      "feedback": {
-        "0": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "1": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "3": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year.",
-        "4": "The same latent type persists across years. Update class weights using the entire observed claim history before predicting another year."
-      },
-      "skills": [
-        "conditional independence",
-        "Bayes over a history",
-        "posterior prediction"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional independence, Bayes over a history, posterior prediction.",
-        "The observed history likelihoods are 0.2475 for H and 0.109375 for L."
-      ],
-      "verification": {
-        "kind": "latent-history",
-        "w": 0.25,
-        "rates": [
-          0.45,
-          0.125
-        ],
-        "history": [
-          1,
-          0
-        ],
-        "target": "next"
-      },
-      "level": "challenge",
-      "id": "exam:f2-bayes-theorem:1",
-      "topicId": "f2-bayes-theorem",
-      "family": "latent-two-years"
-    }
+);
+pair(
+  'b4-combinatorial-probability',
+  'Symmetry of ranks',
+  5,
+  'Ten applications are reviewed in a uniformly random order. Exactly three require escalation.',
+  'The escalation positions form a uniform three-element subset of ten slots, giving 120 sets.',
+  [
+    'What is the probability that the first escalation occurs in slot four?',
+    'Fix slot four and choose the other two from slots five through ten.',
+    15 / 120,
+    [0.1, 0.3, 20 / 120, 35 / 120],
   ],
-  "f3-law-total-probability": [
-    {
-      "question": "An insurer has high-risk and ordinary-risk classes, which partition its portfolio. The high-risk share is 0.3. The overall annual claim probability is 0.19 and the ordinary-risk claim probability is 0.1. Given that a selected insured made a claim, calculate the probability the insured is high risk. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1200$",
-        "$0.1900$",
-        "$0.3000$",
-        "$0.4000$",
-        "$0.6316$"
-      ],
-      "answer": 4,
-      "solution": [
-        "Let h be the high-risk claim rate. Total probability gives 0.19=0.3h+0.7(0.1).",
-        "This gives h=0.4 and joint probability P(high risk and claim)=0.12.",
-        "Bayes gives 0.12/0.19=0.631579."
-      ],
-      "feedback": {
-        "0": "This is the joint probability; divide by the overall claim probability.",
-        "1": "This is the denominator of the Bayes calculation.",
-        "2": "This is the class share before observing a claim.",
-        "3": "This is the conditional claim rate within the class, reversing the requested condition."
-      },
-      "skills": [
-        "infer a missing class rate",
-        "total probability",
-        "Bayes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a missing class rate, total probability, Bayes.",
-        "Let h be the high-risk claim rate. Total probability gives 0.19=0.3h+0.7(0.1)."
-      ],
-      "verification": {
-        "kind": "mixture",
-        "weight": 0.3,
-        "rates": [
-          0.4,
-          0.1
-        ],
-        "target": "posterior"
-      },
-      "level": "challenge",
-      "id": "exam:f3-law-total-probability:0",
-      "topicId": "f3-law-total-probability",
-      "family": "partition-rate"
-    },
-    {
-      "question": "An insured belongs permanently to class H with probability 0.5, otherwise to class L. Conditional on class, annual claim counts are independent Poisson variables with means 2 and 0.2, respectively. No claims occurred in either of two years. Calculate the posterior probability of class H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0092$",
-        "$0.0183$",
-        "$0.0266$",
-        "$0.1419$",
-        "$0.5000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.67032 for L.",
-        "The overall likelihood is 0.344318 after weighting by the prior class shares.",
-        "The H posterior is 0.009158/0.344318=0.026597."
-      ],
-      "feedback": {
-        "0": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "1": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "3": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate.",
-        "4": "Condition on the entire two-year history. The unconditional portfolio is a mixture, not a single Poisson law with averaged rate."
-      },
-      "skills": [
-        "Poisson likelihood",
-        "conditional independence",
-        "Bayes"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: Poisson likelihood, conditional independence, Bayes.",
-        "No claims in both years has probability exp(-2λ), giving 0.018316 for H and 0.67032 for L."
-      ],
-      "verification": {
-        "kind": "poisson-mixture",
-        "w": 0.5,
-        "rates": [
-          2,
-          0.2
-        ],
-        "n": 2,
-        "target": "posterior-zero"
-      },
-      "level": "challenge",
-      "id": "exam:f3-law-total-probability:1",
-      "topicId": "f3-law-total-probability",
-      "family": "mixture-no-claim"
-    }
+  [
+    'What is the probability that no two escalations are consecutive?',
+    'Remove one mandatory space after each of the first two escalations. Choose three of eight compressed positions.',
+    56 / 120,
+    [35 / 120, 64 / 120, 70 / 120, 84 / 120],
   ],
-  "urv-a1-random-variables": [
-    {
-      "question": "X is equally likely to be each integer from 1 through 6. A contract pays Y=150 min(max(X-3,0),3). Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$173.2051$",
-        "$22500.0000$",
-        "$30000.0000$",
-        "$52500.0000$",
-        "$65625.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "List the payment at each supported X value: 0, 0, 0, 150, 300, 450.",
-        "The equal-weight moments are E[Y]=150 and E[Y²]=52500.",
-        "Subtract the squared mean: Var(Y)=30000."
-      ],
-      "feedback": {
-        "0": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "1": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "3": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "4": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments."
-      },
-      "skills": [
-        "discrete support",
-        "nonlinear transformation",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: discrete support, nonlinear transformation, variance.",
-        "List the payment at each supported X value: 0, 0, 0, 150, 300, 450."
-      ],
-      "verification": {
-        "kind": "discrete-uniform-payment",
-        "n": 6,
-        "d": 3,
-        "cap": 3,
-        "B": 150,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a1-random-variables:0",
-      "topicId": "urv-a1-random-variables",
-      "family": "discrete-uniform-capped"
-    },
-    {
-      "question": "A device independently survives each year with probability 0.75, conditional on having survived to its start. If the first failure occurs in year t=1,2,3, the contract pays 150(4-t); after year 3 it pays zero. Calculate the variance of the payment. Round your answer to four decimal places.",
-      "choices": [
-        "$186.0737$",
-        "$189.8438$",
-        "$4218.7500$",
-        "$34623.4131$",
-        "$70664.0625$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The first-failure year T is geometric: P(T=t)=0.25(0.75)^(t-1).",
-        "Payment is 450, 300, 150 in the first three years; all later outcomes have payment zero.",
-        "Weighted moments are E[Y]=189.84375 and E[Y²]=70664.0625.",
-        "Var(Y)=E[Y²]-(E[Y])²=34623.413086."
-      ],
-      "feedback": {
-        "0": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "1": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "2": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "4": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance."
-      },
-      "skills": [
-        "geometric first occurrence",
-        "piecewise benefit",
-        "payment variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: geometric first occurrence, piecewise benefit, payment variance.",
-        "The first-failure year T is geometric: P(T=t)=0.25(0.75)^(t-1)."
-      ],
-      "verification": {
-        "kind": "geometric-benefit",
-        "p": 0.25,
-        "B": 150,
-        "horizon": 4,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a1-random-variables:1",
-      "topicId": "urv-a1-random-variables",
-      "family": "geometric-benefit"
-    }
+);
+pair(
+  'c1-independent-events',
+  'Recover independent risks',
+  5,
+  'Two independent alarms sound together on 12% of days. Neither sounds on 42% of days.',
+  'Their probabilities sum to 0.58 + 0.12 = 0.70 and multiply to 0.12. Solving the quadratic gives 0.4 and 0.3.',
+  [
+    'Find the chance that only the more frequent alarm sounds.',
+    'Multiply 0.4 by the other alarm’s silence probability 0.7.',
+    0.4 * 0.7,
+    [0.18, 0.3, 0.4, 0.46],
   ],
-  "urv-a2-pdf": [
-    {
-      "question": "X has density f(x)=a+bx on (0,5) and zero elsewhere. The unknown constants satisfy a:b=0.75:0.4. Given X>2.5, calculate P(X>4). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2000$",
-        "$0.2914$",
-        "$0.3514$",
-        "$0.4533$",
-        "$0.5574$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Write a=0.75c and b=0.4c. Normalizing the density gives c=1/8.75.",
-        "The CDF on the support is F(x)=0.085714x+(0.045714/2)x².",
-        "Divide the tail above 4 by the tail above 2.5: 0.291429/0.642857=0.453333."
-      ],
-      "feedback": {
-        "0": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "1": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "2": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "density normalization",
-        "nonuniform integration",
-        "conditioning"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: density normalization, nonuniform integration, conditioning.",
-        "Write a=0.75c and b=0.4c. Normalizing the density gives c=1/8.75."
-      ],
-      "verification": {
-        "kind": "linear-density",
-        "L": 5,
-        "A": 0.08571428571428572,
-        "B": 0.045714285714285714,
-        "t": 2.5,
-        "u": 4.0,
-        "target": "conditional-tail"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a2-pdf:0",
-      "topicId": "urv-a2-pdf",
-      "family": "density-infer-conditional"
-    },
-    {
-      "question": "X has density proportional to x^1 on (0,5) and zero elsewhere. Calculate the difference between its 80th and 20th percentiles. Round your answer to four decimal places.",
-      "choices": [
-        "$2.2361$",
-        "$2.6432$",
-        "$3.0000$",
-        "$3.8730$",
-        "$4.4721$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Normalize the density: f(x)=2x^1/25, so F(x)=(x/5)^2.",
-        "Solve F(q)=u to get q(u)=5u^(1/2).",
-        "The requested difference is 5[0.8^(1/2)-0.2^(1/2)]=2.236068."
-      ],
-      "feedback": {
-        "1": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "2": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter.",
-        "3": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter.",
-        "4": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter."
-      },
-      "skills": [
-        "normalize a density",
-        "invert CDF",
-        "quantile comparison"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: normalize a density, invert CDF, quantile comparison.",
-        "Normalize the density: f(x)=2x^1/25, so F(x)=(x/5)^2."
-      ],
-      "verification": {
-        "kind": "power-density",
-        "L": 5,
-        "power": 1,
-        "low": 0.2,
-        "high": 0.8,
-        "target": "quantile-difference"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a2-pdf:1",
-      "topicId": "urv-a2-pdf",
-      "family": "power-quantile-difference"
-    }
+  [
+    'Given exactly one alarm, what is the chance it is the less frequent one?',
+    'The less frequent alarm alone has mass 0.18. Exactly one has mass 0.46.',
+    0.18 / 0.46,
+    [0.18, 0.3, 0.28 / 0.46, 0.3 / 0.7],
   ],
-  "urv-a3-cdf": [
-    {
-      "question": "A loss fraction X has probability 0.15 at 0 and 0.3 at 1. The remaining probability is spread uniformly over (0,1). Given X>0.6, calculate the probability X=1. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0000$",
-        "$0.2200$",
-        "$0.3000$",
-        "$0.3529$",
-        "$0.5769$"
-      ],
-      "answer": 4,
-      "solution": [
-        "The continuous component has weight 0.55, so its mass above 0.6 is 0.22.",
-        "The conditioning event also includes the atom at 1; its total probability is 0.52.",
-        "Divide the atom mass by that total: 0.3/0.52=0.576923."
-      ],
-      "feedback": {
-        "0": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "1": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "2": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "3": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous."
-      },
-      "skills": [
-        "CDF jumps",
-        "mixed distribution",
-        "conditional atom"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: CDF jumps, mixed distribution, conditional atom.",
-        "The continuous component has weight 0.55, so its mass above 0.6 is 0.22."
-      ],
-      "verification": {
-        "kind": "mixed-cdf",
-        "p0": 0.15000000000000002,
-        "p1": 0.30000000000000004,
-        "cut": 0.6000000000000001,
-        "target": "atom-conditional"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a3-cdf:0",
-      "topicId": "urv-a3-cdf",
-      "family": "cdf-atom-conditional"
-    },
-    {
-      "question": "Loss X has density f(x)=2x/36 on (0,6) and zero elsewhere. A claim is recorded only when X>1. Calculate the mean loss among recorded claims. Round your answer to four decimal places.",
-      "choices": [
-        "$3.5000$",
-        "$3.8709$",
-        "$3.9815$",
-        "$4.0000$",
-        "$4.0952$"
-      ],
-      "answer": 4,
-      "solution": [
-        "The recording probability is 1-(1/6)²=0.972222.",
-        "The restricted first-moment integral is the integral of x(2x/36) from 1 to 6, equal to 3.981481.",
-        "Normalize to the recorded population: 3.981481/0.972222=4.095238."
-      ],
-      "feedback": {
-        "0": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "1": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "2": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "3": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed."
-      },
-      "skills": [
-        "conditional density",
-        "truncated first moment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional density, truncated first moment.",
-        "The recording probability is 1-(1/6)²=0.972222."
-      ],
-      "verification": {
-        "kind": "power-density",
-        "L": 6,
-        "power": 1,
-        "lower": 1,
-        "target": "conditional-mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-a3-cdf:1",
-      "topicId": "urv-a3-cdf",
-      "family": "continuous-conditional-mean"
-    }
+);
+pair(
+  'c2-independent-trials',
+  'Stopping at a pair',
+  5,
+  'A test passes independently with probability 0.6 on each run. Testing stops after two consecutive passes or after four runs, whichever comes first.',
+  'Stopping on run two needs PP. Stopping on run three needs FPP. These disjoint paths have probabilities 0.36 and 0.144.',
+  [
+    'What is the expected number of runs?',
+    'Weight 2, 3 and 4 by 0.36, 0.144 and the remaining 0.496.',
+    2 * 0.36 + 3 * 0.144 + 4 * 0.496,
+    [2.36, 3, 3.28, 3.64],
   ],
-  "urv-b1-discrete-uniform": [
-    {
-      "question": "X is equally likely to be each integer from 1 through 6. A contract pays Y=100 min(max(X-2,0),3). Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$125.8306$",
-        "$15833.3333$",
-        "$22500.0000$",
-        "$29166.6667$",
-        "$38333.3333$"
-      ],
-      "answer": 1,
-      "solution": [
-        "List the payment at each supported X value: 0, 0, 100, 200, 300, 300.",
-        "The equal-weight moments are E[Y]=150 and E[Y²]=38333.333333.",
-        "Subtract the squared mean: Var(Y)=15833.333333."
-      ],
-      "feedback": {
-        "0": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "2": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "3": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments.",
-        "4": "A deductible and cap change the distribution; first transform each integer outcome and then average the resulting payments."
-      },
-      "skills": [
-        "discrete support",
-        "nonlinear transformation",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: discrete support, nonlinear transformation, variance.",
-        "List the payment at each supported X value: 0, 0, 100, 200, 300, 300."
-      ],
-      "verification": {
-        "kind": "discrete-uniform-payment",
-        "n": 6,
-        "d": 2,
-        "cap": 3,
-        "B": 100,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b1-discrete-uniform:0",
-      "topicId": "urv-b1-discrete-uniform",
-      "family": "discrete-uniform-capped"
-    },
-    {
-      "question": "Independent X,Y are each uniform on the integers 1 through 9. Given X+Y≥11, calculate P(X=Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0494$",
-        "$0.1111$",
-        "$0.1570$",
-        "$0.2029$",
-        "$0.4444$"
-      ],
-      "answer": 1,
-      "solution": [
-        "All 81 ordered pairs are equally likely before conditioning.",
-        "The condition allows 36 ordered pairs. Exactly 4 of these lie on the diagonal x=y.",
-        "The conditional ratio is 4/36=0.111111."
-      ],
-      "feedback": {
-        "0": "Count equally likely ordered pairs satisfying both the condition and equality; the conditional distribution is not the original uniform pair distribution.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "Count equally likely ordered pairs satisfying both the condition and equality; the conditional distribution is not the original uniform pair distribution."
-      },
-      "skills": [
-        "discrete uniform pairs",
-        "sample-space counting",
-        "conditioning"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: discrete uniform pairs, sample-space counting, conditioning.",
-        "All 81 ordered pairs are equally likely before conditioning."
-      ],
-      "verification": {
-        "kind": "uniform-pairs",
-        "n": 9,
-        "threshold": 11,
-        "target": "equal-given-tail"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b1-discrete-uniform:1",
-      "topicId": "urv-b1-discrete-uniform",
-      "family": "discrete-uniform-sum"
-    }
+  [
+    'What is the chance the target pair is first achieved on run four?',
+    'The last three outcomes must be FPP. Either first outcome works.',
+    0.4 * 0.6 ** 2,
+    [0.36, 0.496, 0.0576, 0.0864],
   ],
-  "urv-b2-binomial": [
-    {
-      "question": "A portfolio contains 8 independent policies with a common unknown claim probability p. The probability no policy has a claim is 0.05764801. Given at least one claim, calculate the probability at least two policies have claims. Round your answer to four decimal places.",
-      "choices": [
-        "$0.2097$",
-        "$0.3000$",
-        "$0.7447$",
-        "$0.7903$",
-        "$0.9424$"
-      ],
-      "answer": 3,
-      "solution": [
-        "From (1-p)^8=0.05764801, take the nth root to obtain p=0.3.",
-        "The zero and exactly-one probabilities are 0.057648 and 0.19765. Thus P(N≥2)=0.744702.",
-        "Condition on N≥1 by dividing by 0.942352; the answer is 0.790258."
-      ],
-      "feedback": {
-        "0": "Recover p, remove both the zero and one outcomes, and renormalize by the positive-count probability.",
-        "1": "Recover p, remove both the zero and one outcomes, and renormalize by the positive-count probability.",
-        "2": "Recover p, remove both the zero and one outcomes, and renormalize by the positive-count probability.",
-        "4": "Recover p, remove both the zero and one outcomes, and renormalize by the positive-count probability."
-      },
-      "skills": [
-        "infer a Bernoulli parameter",
-        "binomial complement",
-        "truncation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a Bernoulli parameter, binomial complement, truncation.",
-        "From (1-p)^8=0.05764801, take the nth root to obtain p=0.3."
-      ],
-      "verification": {
-        "kind": "binomial",
-        "n": 8,
-        "p": 0.30000000000000004,
-        "target": "atleast2-given-positive"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b2-binomial:0",
-      "topicId": "urv-b2-binomial",
-      "family": "binomial-infer"
-    },
-    {
-      "question": "5 independent devices each fail with probability 0.25 during a year. A contract pays nothing for the first failed device and 300 for each additional failed device, subject to a total payment cap of 600. Calculate expected annual payment. Round your answer to four decimal places.",
-      "choices": [
-        "$75.0000$",
-        "$141.2109$",
-        "$146.1914$",
-        "$228.8086$",
-        "$600.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The failure count N is binomial with n=5, p=0.25. The payment is 300min((N-1)₊,2).",
-        "Use tail sums: expected payment = 300[P(N≥2)+P(N≥3)]. These two tail probabilities are 0.367188 and 0.103516.",
-        "The expected payment is 141.210938. This includes years with zero payment."
-      ],
-      "feedback": {
-        "0": "Apply the deductible count and cap to each count outcome before averaging, rather than applying them to the mean count.",
-        "2": "Apply the deductible count and cap to each count outcome before averaging, rather than applying them to the mean count.",
-        "3": "Apply the deductible count and cap to each count outcome before averaging, rather than applying them to the mean count.",
-        "4": "Apply the deductible count and cap to each count outcome before averaging, rather than applying them to the mean count."
-      },
-      "skills": [
-        "identify binomial",
-        "transform a count",
-        "tail-sum expectation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: identify binomial, transform a count, tail-sum expectation.",
-        "The failure count N is binomial with n=5, p=0.25. The payment is 300min((N-1)₊,2)."
-      ],
-      "verification": {
-        "kind": "binomial",
-        "n": 5,
-        "p": 0.25,
-        "B": 300,
-        "target": "capped-payment"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b2-binomial:1",
-      "topicId": "urv-b2-binomial",
-      "family": "capped-binomial-payment"
-    }
+);
+pair(
+  'd1-mutually-exclusive',
+  'Disjoint causes',
+  4,
+  'A device can fail by exactly one of three causes or survive. Failure has probability 0.25. The three causes have probabilities in the ratio 2 to 3 to 5.',
+  'Divide the failure probability into ten equal units. The causes have masses 0.05, 0.075 and 0.125.',
+  [
+    'If the third cause is ruled out, how likely is survival?',
+    'Restrict the denominator to one minus 0.125. All survivors remain.',
+    0.75 / 0.875,
+    [0.75, 0.875, 0.125, 0.8],
   ],
-  "urv-b3-geometric": [
-    {
-      "question": "A device independently survives each year with probability 0.7, conditional on having survived to its start. If the first failure occurs in year t=1,2,3, the contract pays 200(4-t); after year 3 it pays zero. Calculate the variance of the payment. Round your answer to four decimal places.",
-      "choices": [
-        "$247.7831$",
-        "$293.4000$",
-        "$8400.0000$",
-        "$61396.4400$",
-        "$147480.0000$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The first-failure year T is geometric: P(T=t)=0.3(0.7)^(t-1).",
-        "Payment is 600, 400, 200 in the first three years; all later outcomes have payment zero.",
-        "Weighted moments are E[Y]=293.4 and E[Y²]=147480.",
-        "Var(Y)=E[Y²]-(E[Y])²=61396.44."
-      ],
-      "feedback": {
-        "0": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "1": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "2": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance.",
-        "4": "Use the complete payment distribution, including zero after the covered years. The second raw moment is not the variance."
-      },
-      "skills": [
-        "geometric first occurrence",
-        "piecewise benefit",
-        "payment variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: geometric first occurrence, piecewise benefit, payment variance.",
-        "The first-failure year T is geometric: P(T=t)=0.3(0.7)^(t-1)."
-      ],
-      "verification": {
-        "kind": "geometric-benefit",
-        "p": 0.30000000000000004,
-        "B": 200,
-        "horizon": 4,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b3-geometric:0",
-      "topicId": "urv-b3-geometric",
-      "family": "geometric-benefit"
-    },
-    {
-      "question": "The trial number T of a first success includes the successful trial. Independent trials have success probability 0.35. Given that a success occurs within 7 trials, calculate P(3<T≤6) under this condition. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1992$",
-        "$0.2095$",
-        "$0.2155$",
-        "$0.2746$",
-        "$0.7254$"
-      ],
-      "answer": 1,
-      "solution": [
-        "For the trial-count convention P(T>k)=(1-p)^k.",
-        "The requested interval has probability (0.65)^3-(0.65)^6=0.199206.",
-        "It is contained in T≤7, whose probability is 0.950978. The conditional result is 0.209475."
-      ],
-      "feedback": {
-        "0": "This conditions on a finite upper bound, not just survival to the lower endpoint. Use the stated conditioning denominator.",
-        "2": "This conditions on a finite upper bound, not just survival to the lower endpoint. Use the stated conditioning denominator.",
-        "3": "This conditions on a finite upper bound, not just survival to the lower endpoint. Use the stated conditioning denominator.",
-        "4": "This conditions on a finite upper bound, not just survival to the lower endpoint. Use the stated conditioning denominator."
-      },
-      "skills": [
-        "waiting-time endpoints",
-        "conditional interval probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: waiting-time endpoints, conditional interval probability.",
-        "For the trial-count convention P(T>k)=(1-p)^k."
-      ],
-      "verification": {
-        "kind": "geometric-interval",
-        "p": 0.35000000000000003,
-        "a": 3,
-        "b": 6,
-        "limit": 7
-      },
-      "level": "challenge",
-      "id": "exam:urv-b3-geometric:1",
-      "topicId": "urv-b3-geometric",
-      "family": "geometric-conditioned"
-    }
+  [
+    'For two independent devices, how likely are failures by different causes?',
+    'Subtract equal-cause pairs from the probability that both fail.',
+    0.25 ** 2 - 0.05 ** 2 - 0.075 ** 2 - 0.125 ** 2,
+    [0.0625, 0.02375, 0.125, 0.046875],
   ],
-  "urv-b4-negative-binomial": [
-    {
-      "question": "Independent inspections each find a defect with probability 0.25. Let T be the inspection number at which the second defect is found. Given that the second defect is found by inspection 5, calculate P(T=5). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1055$",
-        "$0.1702$",
-        "$0.2872$",
-        "$0.3672$",
-        "$0.7181$"
-      ],
-      "answer": 2,
-      "solution": [
-        "To have T=s, the last inspection is defective and exactly one of the first s-1 is defective: P(T=s)=(s-1)p²(1-p)^(s-2).",
-        "The numerator at s=5 is 0.105469. Sum these masses from s=2 through 5 for denominator 0.367188.",
-        "The conditional probability is 0.287234."
-      ],
-      "feedback": {
-        "0": "The final trial must be the second success; a fixed-trial binomial count does not enforce this stopping condition.",
-        "1": "The final trial must be the second success; a fixed-trial binomial count does not enforce this stopping condition.",
-        "3": "The final trial must be the second success; a fixed-trial binomial count does not enforce this stopping condition.",
-        "4": "The final trial must be the second success; a fixed-trial binomial count does not enforce this stopping condition."
-      },
-      "skills": [
-        "stopping-time PMF",
-        "truncated negative binomial"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: stopping-time PMF, truncated negative binomial.",
-        "To have T=s, the last inspection is defective and exactly one of the first s-1 is defective: P(T=s)=(s-1)p²(1-p)^(s-2)."
-      ],
-      "verification": {
-        "kind": "negative-binomial",
-        "p": 0.25,
-        "r": 2,
-        "t": 5,
-        "target": "at-t-given-by-t"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b4-negative-binomial:0",
-      "topicId": "urv-b4-negative-binomial",
-      "family": "negative-binomial-joint"
-    },
-    {
-      "question": "Independent trials have success probability 0.2. T1 and T2 are the trial numbers of the first and second successes. Given T2=7, calculate P(T1≤2). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2000$",
-        "$0.2857$",
-        "$0.3333$",
-        "$0.3600$",
-        "$0.4000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Given T2=7, exactly one success occurred among trials 1 through 6, and trial 7 is a success.",
-        "Every permitted first-success position has the same joint probability p²(1-p)^(T2-2). Thus those positions are conditionally equally likely.",
-        "There are 2 qualifying positions out of 6, giving 0.333333."
-      ],
-      "feedback": {
-        "0": "Conditioning on the second-success stopping time makes the first-success position uniform over the earlier trials.",
-        "1": "Conditioning on the second-success stopping time makes the first-success position uniform over the earlier trials.",
-        "3": "Conditioning on the second-success stopping time makes the first-success position uniform over the earlier trials.",
-        "4": "Conditioning on the second-success stopping time makes the first-success position uniform over the earlier trials."
-      },
-      "skills": [
-        "joint stopping events",
-        "conditional symmetry"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint stopping events, conditional symmetry.",
-        "Given T2=7, exactly one success occurred among trials 1 through 6, and trial 7 is a success."
-      ],
-      "verification": {
-        "kind": "success-positions",
-        "p": 0.2,
-        "t": 7,
-        "k": 2
-      },
-      "level": "challenge",
-      "id": "exam:urv-b4-negative-binomial:1",
-      "topicId": "urv-b4-negative-binomial",
-      "family": "first-success-given-second"
-    }
+);
+pair(
+  'd2-partitions',
+  'Infer portfolio composition',
+  5,
+  'A carrier has urban, rural and suburban contracts. Rural contracts form 30%. Claim rates are 8%, 2% and 4% respectively. The overall rate is 5%.',
+  'Let u be the urban fraction. Solve 0.08u + 0.006 + 0.04(0.7 − u) = 0.05 to get u = 0.4.',
+  [
+    'What fraction of claims come from suburban contracts?',
+    'The suburban share is 0.3. Divide its 0.012 claim contribution by 0.05.',
+    0.012 / 0.05,
+    [0.3, 0.4, 0.12, 0.64],
   ],
-  "urv-b5-hypergeometric": [
-    {
-      "question": "A container is type H with probability 0.4, otherwise type L. Both types hold 10 components; type H contains 4 defective components and type L contains 2. Three are sampled without replacement and exactly two defects are observed. Calculate the posterior probability the container is type H. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1200$",
-        "$0.3000$",
-        "$0.4000$",
-        "$0.7500$",
-        "$0.8182$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The observation likelihood is choose(4,2)choose(6,1)/choose(10,3)=0.3 for H and 0.066667 for L.",
-        "The total observation probability is 0.16.",
-        "Weight the H likelihood by its prior and divide by the total: 0.75."
-      ],
-      "feedback": {
-        "0": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "1": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "2": "Use without-replacement likelihoods and both prior class weights before reversing the condition.",
-        "4": "Use without-replacement likelihoods and both prior class weights before reversing the condition."
-      },
-      "skills": [
-        "hypergeometric likelihood",
-        "Bayesian class inference"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: hypergeometric likelihood, Bayesian class inference.",
-        "The observation likelihood is choose(4,2)choose(6,1)/choose(10,3)=0.3 for H and 0.066667 for L."
-      ],
-      "verification": {
-        "kind": "hypergeom-mixture",
-        "N": 10,
-        "K": [
-          4,
-          2
-        ],
-        "n": 3,
-        "k": 2,
-        "w": 0.4
-      },
-      "level": "challenge",
-      "id": "exam:urv-b5-hypergeometric:0",
-      "topicId": "urv-b5-hypergeometric",
-      "family": "hypergeom-bayes"
-    },
-    {
-      "question": "A sample of four devices is selected uniformly without replacement from 10 devices, 5 of which are damaged. A warranty pays 100 per damaged device in the sample after the first damaged device. Calculate expected payment. Round your answer to four decimal places.",
-      "choices": [
-        "$97.6190$",
-        "$100.0000$",
-        "$102.3810$",
-        "$119.8127$",
-        "$200.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The sampled damaged count X is hypergeometric, so E[X]=4(5/10).",
-        "The payment is B(X-1)₊. Since (X-1)₊=X-1+1{X=0}, expectation can be found from the mean and the zero probability.",
-        "P(X=0)=choose(5,4)/choose(10,4)=0.02381; expected payment is 100[2-1+0.02381]=102.380952."
-      ],
-      "feedback": {
-        "0": "The zero-count outcomes change the positive-part expectation; account for the finite-population sampling rule.",
-        "1": "The zero-count outcomes change the positive-part expectation; account for the finite-population sampling rule.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "The zero-count outcomes change the positive-part expectation; account for the finite-population sampling rule."
-      },
-      "skills": [
-        "hypergeometric mean",
-        "count deductible",
-        "zero mass"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: hypergeometric mean, count deductible, zero mass.",
-        "The sampled damaged count X is hypergeometric, so E[X]=4(5/10)."
-      ],
-      "verification": {
-        "kind": "hypergeom",
-        "N": 10,
-        "K": 5,
-        "n": 4,
-        "B": 100,
-        "target": "excess-payment"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b5-hypergeometric:1",
-      "topicId": "urv-b5-hypergeometric",
-      "family": "hypergeom-payment"
-    }
+  [
+    'Among contracts with no claim, find the urban fraction.',
+    'Urban nonclaims have mass 0.4 × 0.92. Divide by 0.95.',
+    (0.4 * 0.92) / 0.95,
+    [0.368, 0.4, 0.6, 0.64],
   ],
-  "urv-b6-poisson": [
-    {
-      "question": "The annual number of equipment breakdowns is Poisson. Its probability of no breakdowns is exp(-1.4). A policy pays 300 for every breakdown after the first breakdown of the year. Calculate expected annual payment. Round your answer to four decimal places.",
-      "choices": [
-        "$120.0000$",
-        "$193.9791$",
-        "$226.0209$",
-        "$226.9825$",
-        "$420.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "P(N=0)=exp(-λ) identifies λ=1.4.",
-        "Payment is 300(N-1)₊. Use (N-1)₊=N-1+1{N=0}.",
-        "E[Y]=300[λ-1+exp(-λ)]=193.979089."
-      ],
-      "feedback": {
-        "0": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count.",
-        "2": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count."
-      },
-      "skills": [
-        "infer a Poisson mean",
-        "tail/indicator expectation",
-        "aggregate insurance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a Poisson mean, tail/indicator expectation, aggregate insurance.",
-        "P(N=0)=exp(-λ) identifies λ=1.4."
-      ],
-      "verification": {
-        "kind": "poisson",
-        "lam": 1.4000000000000001,
-        "B": 300,
-        "target": "excess-payment"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b6-poisson:0",
-      "topicId": "urv-b6-poisson",
-      "family": "poisson-deductible"
-    },
-    {
-      "question": "Independent claim counts X and Y from two branches are Poisson with means 1.8 and 0.6. Given X+Y=6, calculate P(X≥2). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1780$",
-        "$0.5372$",
-        "$0.7500$",
-        "$0.9954$",
-        "$0.9998$"
-      ],
-      "answer": 3,
-      "solution": [
-        "For independent Poisson counts, the conditional distribution X given X+Y=n is binomial with p=λX/(λX+λY)=0.75.",
-        "The requested tail is 1-P(X=0)-P(X=1) for that conditional binomial with n=6.",
-        "Evaluate 1-(1-p)^6-6p(1-p)^5=0.995361."
-      ],
-      "feedback": {
-        "0": "Conditioning on the total changes the count distribution to binomial; remove both zero and one for the requested tail.",
-        "1": "Conditioning on the total changes the count distribution to binomial; remove both zero and one for the requested tail.",
-        "2": "Conditioning on the total changes the count distribution to binomial; remove both zero and one for the requested tail.",
-        "4": "Conditioning on the total changes the count distribution to binomial; remove both zero and one for the requested tail."
-      },
-      "skills": [
-        "independent Poisson totals",
-        "conditional binomial",
-        "tail probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: independent Poisson totals, conditional binomial, tail probability.",
-        "For independent Poisson counts, the conditional distribution X given X+Y=n is binomial with p=λX/(λX+λY)=0.75."
-      ],
-      "verification": {
-        "kind": "poisson-split",
-        "a": 1.7999999999999998,
-        "b": 0.6,
-        "n": 6,
-        "target": "atleast2"
-      },
-      "level": "challenge",
-      "id": "exam:urv-b6-poisson:1",
-      "topicId": "urv-b6-poisson",
-      "family": "poisson-split-condition"
-    }
+);
+pair(
+  'e1-addition-rule',
+  'Count event multiplicities',
+  5,
+  'For three events the sum of the marginal probabilities is 1.32. Exactly two occur with probability 0.24 and all three occur with probability 0.10.',
+  'The marginal sum counts exactly two twice and all three three times. Exactly one has mass 1.32 − 0.48 − 0.30 = 0.54.',
+  [
+    'What is the probability of no event?',
+    'Subtract the three positive-count masses from one.',
+    1 - 0.54 - 0.24 - 0.1,
+    [0.08, 0.18, 0.22, 0.32],
   ],
-  "urv-c1-continuous-uniform": [
-    {
-      "question": "A loss X is uniform on (0,1200). A policy pays the positive excess above an ordinary deductible d, with no other limits. Expected payment is 0.36 times the mean loss. Calculate d. Round your answer to four decimal places.",
-      "choices": [
-        "$432.0000$",
-        "$480.0000$",
-        "$600.0000$",
-        "$720.0000$",
-        "$768.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "E[X]=1200/2. Integrating the deductible payment gives E[(X-d)₊]=(1200-d)²/(2×1200).",
-        "Set the ratio to 0.36: ((1200-d)/1200)²=0.36.",
-        "The admissible deductible lies between 0 and 1200: d=1200(1-√0.36)=480."
-      ],
-      "feedback": {
-        "0": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "2": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "3": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "4": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction."
-      },
-      "skills": [
-        "uniform integration",
-        "inverse insurance parameter"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: uniform integration, inverse insurance parameter.",
-        "E[X]=1200/2. Integrating the deductible payment gives E[(X-d)₊]=(1200-d)²/(2×1200)."
-      ],
-      "verification": {
-        "kind": "uniform-deductible",
-        "B": 1200,
-        "ratio": 0.36,
-        "target": "deductible"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c1-continuous-uniform:0",
-      "topicId": "urv-c1-continuous-uniform",
-      "family": "uniform-infer-deductible"
-    },
-    {
-      "question": "X is uniform on (0,2100). Insurer payment is Y=min(0.75 max(X-420,0),1050). Calculate Var(Y) per loss. Round your answer to four decimal places.",
-      "choices": [
-        "$389.7435$",
-        "$151900.0000$",
-        "$206718.7500$",
-        "$240100.0000$",
-        "$392000.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Payment is zero through 420, grows at rate 0.75 until loss 1820, and then stays at the cap.",
-        "Integrating the linear region and including the cap mass gives E[Y]=490 and E[Y²]=392000.",
-        "The cap has probability 0.133333; it must contribute to both moments. Var(Y)=151900."
-      ],
-      "feedback": {
-        "0": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "2": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "3": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "4": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss."
-      },
-      "skills": [
-        "piecewise payment",
-        "cap mass",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: piecewise payment, cap mass, variance.",
-        "Payment is zero through 420, grows at rate 0.75 until loss 1820, and then stays at the cap."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 2100,
-        "d": 420.0,
-        "share": 0.75,
-        "cap": 1050.0,
-        "inflation": 1,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c1-continuous-uniform:1",
-      "topicId": "urv-c1-continuous-uniform",
-      "family": "uniform-payment-variance"
-    }
+  [
+    'What is the sum of the three pairwise intersection probabilities?',
+    'Every exactly-two outcome contributes once and a triple contributes three times.',
+    0.24 + 0.3,
+    [0.24, 0.34, 0.44, 0.64],
   ],
-  "urv-c2-exponential": [
-    {
-      "question": "A positive loss X is exponential with an unknown mean. The ratio of E[(X-300)₊] to E[X] is 0.68728928, rounded to eight decimal places. Calculate P(X>600). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1353$",
-        "$0.4724$",
-        "$0.5276$",
-        "$0.5797$",
-        "$0.6873$"
-      ],
-      "answer": 1,
-      "solution": [
-        "For an exponential loss, E[(X-d)₊]=μ exp(-d/μ), so the supplied expectation ratio identifies the mean.",
-        "The positive mean is μ=800; survival beyond 600 is exp(-600/800).",
-        "The probability is 0.472367."
-      ],
-      "feedback": {
-        "0": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold.",
-        "2": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold."
-      },
-      "skills": [
-        "inverse moment parameter",
-        "exponential survival"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: inverse moment parameter, exponential survival.",
-        "For an exponential loss, E[(X-d)₊]=μ exp(-d/μ), so the supplied expectation ratio identifies the mean."
-      ],
-      "verification": {
-        "kind": "exponential",
-        "mu": 800,
-        "d": 300,
-        "threshold": 600,
-        "target": "tail-from-deductible"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c2-exponential:0",
-      "topicId": "urv-c2-exponential",
-      "family": "exponential-infer"
-    },
-    {
-      "question": "A device lifetime is exponential with mean 3 years. A contract pays benefit B for failure by year 1, pays 0.4B for failure after year 1 but by year 3, and otherwise pays zero. Its expected payment is 500. Calculate B. Round your answer to four decimal places.",
-      "choices": [
-        "$211.4647$",
-        "$790.9884$",
-        "$1182.2303$",
-        "$1250.0000$",
-        "$1763.8632$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The two covered interval probabilities are 0.283469 and 0.348652.",
-        "E[benefit]=B[0.283469+0.4(0.348652)]=0.422929B.",
-        "Solve B=500/0.422929=1182.230311."
-      ],
-      "feedback": {
-        "0": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "1": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "3": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "4": "Weight each time interval by its own benefit fraction before solving for the benefit amount."
-      },
-      "skills": [
-        "continuous interval probabilities",
-        "piecewise benefit",
-        "inverse expectation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: continuous interval probabilities, piecewise benefit, inverse expectation.",
-        "The two covered interval probabilities are 0.283469 and 0.348652."
-      ],
-      "verification": {
-        "kind": "exponential-benefit",
-        "mu": 3,
-        "t1": 1,
-        "t2": 3,
-        "fraction": 0.4,
-        "meanPay": 500
-      },
-      "level": "challenge",
-      "id": "exam:urv-c2-exponential:1",
-      "topicId": "urv-c2-exponential",
-      "family": "exponential-benefit"
-    }
+);
+pair(
+  'e2-multiplication-rule',
+  'Survival chain',
+  4,
+  'A case passes three consecutive screens with conditional pass rates 0.8, 0.75 and 0.9 among cases reaching each screen. Only passes proceed.',
+  'Of 1,000 entries, 800 pass the first, 600 the second and 540 all three.',
+  [
+    'Among rejected cases, what fraction failed the second screen?',
+    'There are 200 second-screen failures among 460 total failures.',
+    200 / 460,
+    [0.2, 0.25, 0.6, 60 / 460],
   ],
-  "urv-c3-gamma": [
-    {
-      "question": "A gamma waiting time T has mean 12 and variance 48. Calculate P(T>12). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0000$",
-        "$0.0498$",
-        "$0.2500$",
-        "$0.4232$",
-        "$0.5768$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Using mean αθ and variance αθ², infer scale θ=48/12=4 and shape α=3.",
-        "The inferred shape is an integer, so gamma survival equals a Poisson lower tail: exp(-t/θ) times the sum of (t/θ)^j/j! for j=0,…,α-1.",
-        "At t=12, t/θ=3.0. The probability is 0.42319."
-      ],
-      "feedback": {
-        "0": "Infer shape and scale from both moments before calculating the gamma tail; a one-event exponential tail omits the other terms.",
-        "1": "Infer shape and scale from both moments before calculating the gamma tail; a one-event exponential tail omits the other terms.",
-        "2": "Infer shape and scale from both moments before calculating the gamma tail; a one-event exponential tail omits the other terms.",
-        "4": "Infer shape and scale from both moments before calculating the gamma tail; a one-event exponential tail omits the other terms."
-      },
-      "skills": [
-        "infer gamma parameters",
-        "integer-shape waiting-time probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer gamma parameters, integer-shape waiting-time probability.",
-        "Using mean αθ and variance αθ², infer scale θ=48/12=4 and shape α=3."
-      ],
-      "verification": {
-        "kind": "gamma",
-        "shape": 3,
-        "scale": 4,
-        "t": 12,
-        "target": "tail-from-moments"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c3-gamma:0",
-      "topicId": "urv-c3-gamma",
-      "family": "gamma-parameter-tail"
-    },
-    {
-      "question": "A Poisson process has rate 0.6 per hour. Let T be the time of the 5th arrival. Given no 5th arrival by hour 3, calculate the probability it is still absent at hour 6. Round your answer to four decimal places.",
-      "choices": [
-        "$0.1653$",
-        "$0.2669$",
-        "$0.7064$",
-        "$0.7331$",
-        "$0.8848$"
-      ],
-      "answer": 3,
-      "solution": [
-        "T is gamma with shape 5 and rate 0.6. Its survival is P(N(t)≤4), not a single exponential waiting-time tail.",
-        "The survival probabilities at the two times are 0.963593 and 0.706438.",
-        "The conditional tail ratio is 0.706438/0.963593=0.733129. Gamma with shape greater than one is not memoryless."
-      ],
-      "feedback": {
-        "0": "Condition using gamma survival probabilities. Only the one-arrival exponential waiting time has the memoryless simplification.",
-        "1": "Condition using gamma survival probabilities. Only the one-arrival exponential waiting time has the memoryless simplification.",
-        "2": "Condition using gamma survival probabilities. Only the one-arrival exponential waiting time has the memoryless simplification.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "gamma/Poisson relation",
-        "conditional continuous tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: gamma/Poisson relation, conditional continuous tail.",
-        "T is gamma with shape 5 and rate 0.6. Its survival is P(N(t)≤4), not a single exponential waiting-time tail."
-      ],
-      "verification": {
-        "kind": "gamma",
-        "shape": 5,
-        "scale": 1.6666666666666665,
-        "a": 3,
-        "b": 6,
-        "target": "conditional-tail"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c3-gamma:1",
-      "topicId": "urv-c3-gamma",
-      "family": "gamma-sum-condition"
-    }
+  [
+    'If 30% of third-screen failures are reinstated, what fraction ultimately pass?',
+    'Restore 30% of the 60 last-stage failures to the 540 passes.',
+    558 / 1000,
+    [0.54, 0.57, 0.6, 0.678],
   ],
-  "urv-c4-beta": [
-    {
-      "question": "A proportion X has a beta distribution. Its mean is specified exactly as 3/(3+4) and its variance as (3×4)/[(3+4)²(3+4+1)]. Four risks share the same X; conditional on X=x each risk independently has a claim with probability x. Calculate the unconditional probability that the first two risks both claim, irrespective of the other two. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0306$",
-        "$0.1837$",
-        "$0.2143$",
-        "$0.4286$",
-        "$0.8163$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Given X=x, the first-two joint claim probability is x². The unconditional probability is therefore E[X²].",
-        "Use the moment identity E[X²]=Var(X)+(E[X])². Conditional independence given X does not imply unconditional independence.",
-        "The result is 0.030612+(3/7)²=0.214286."
-      ],
-      "feedback": {
-        "0": "The shared random probability creates dependence after averaging; use the second raw moment, not the square of the mean.",
-        "1": "The shared random probability creates dependence after averaging; use the second raw moment, not the square of the mean.",
-        "3": "The shared random probability creates dependence after averaging; use the second raw moment, not the square of the mean.",
-        "4": "The shared random probability creates dependence after averaging; use the second raw moment, not the square of the mean."
-      },
-      "skills": [
-        "beta moments",
-        "conditional independence",
-        "mixture expectation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: beta moments, conditional independence, mixture expectation.",
-        "Given X=x, the first-two joint claim probability is x². The unconditional probability is therefore E[X²]."
-      ],
-      "verification": {
-        "kind": "beta",
-        "a": 3,
-        "b": 4,
-        "target": "second-moment"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c4-beta:0",
-      "topicId": "urv-c4-beta",
-      "family": "beta-infer"
-    },
-    {
-      "question": "A random damage fraction X has density f(x)=6x^1(1-x) for 0<x<1, and zero elsewhere. Given X>0.3, calculate P(X>0.7). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2160$",
-        "$0.2755$",
-        "$0.3493$",
-        "$0.5680$",
-        "$0.6480$"
-      ],
-      "answer": 1,
-      "solution": [
-        "This is a beta(2,2) density. Integrating gives F(x)=3x^2-2x^3.",
-        "The two required survival probabilities are 0.784 and 0.216.",
-        "The higher-threshold tail is contained in the condition; divide the two tail probabilities to obtain 0.27551."
-      ],
-      "feedback": {
-        "0": "Integrate the density to obtain each tail and normalize by the condition; a beta variable is not memoryless.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Integrate the density to obtain each tail and normalize by the condition; a beta variable is not memoryless.",
-        "4": "Integrate the density to obtain each tail and normalize by the condition; a beta variable is not memoryless."
-      },
-      "skills": [
-        "recognize a beta density",
-        "integrate polynomial density",
-        "conditional tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: recognize a beta density, integrate polynomial density, conditional tail.",
-        "This is a beta(2,2) density. Integrating gives F(x)=3x^2-2x^3."
-      ],
-      "verification": {
-        "kind": "beta",
-        "a": 2,
-        "b": 2,
-        "lo": 0.30000000000000004,
-        "hi": 0.7,
-        "target": "conditional-tail"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c4-beta:1",
-      "topicId": "urv-c4-beta",
-      "family": "beta-conditional"
-    }
+);
+pair(
+  'e3-combined-problems',
+  'Redundant systems',
+  5,
+  'A common outage disables both servers with probability 0.1. Otherwise they fail independently with probabilities 0.2 and 0.3.',
+  'Separate the outage branch from the 0.9 normal-operation branch. Both fail with probability 0.1 + 0.9 × 0.06.',
+  [
+    'Given both failed, how likely was a common outage?',
+    'Divide the common-outage contribution by total joint failure probability.',
+    0.1 / 0.154,
+    [0.1, 0.154, 0.54, 0.625],
   ],
-  "urv-c5-normal": [
-    {
-      "question": "Loss X is normal with mean 80. Its 80th percentile is 88.41621234, rounded to eight decimal places. Calculate P(X>95.0). You may use Φ(0.8416212335729143)=0.80. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0668$",
-        "$0.2000$",
-        "$0.2551$",
-        "$0.4404$",
-        "$0.9332$"
-      ],
-      "answer": 0,
-      "solution": [
-        "For a normal percentile, q0.80=μ+z0.80σ. The supplied percentile therefore implies σ=10.",
-        "The threshold has z=(95.0-80)/10=1.5.",
-        "Use the upper tail 1-Φ(1.5)=0.066807."
-      ],
-      "feedback": {
-        "1": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "2": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "3": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "4": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile."
-      },
-      "skills": [
-        "infer normal scale",
-        "standardize",
-        "select tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer normal scale, standardize, select tail.",
-        "For a normal percentile, q0.80=μ+z0.80σ. The supplied percentile therefore implies σ=10."
-      ],
-      "verification": {
-        "kind": "normal",
-        "mu": 80,
-        "sd": 10,
-        "t": 95.0,
-        "target": "tail-from-quantile"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c5-normal:0",
-      "topicId": "urv-c5-normal",
-      "family": "normal-quantile-infer"
-    },
-    {
-      "question": "X is normal with mean 13 and variance 9. Calculate P((X-12)²<16). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2064$",
-        "$0.3413$",
-        "$0.7936$",
-        "$0.8176$",
-        "$0.8413$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Solve the quadratic event: 8<X<16. Both endpoints contribute to the probability.",
-        "The standard normal endpoints are -1.666667 and 1 because SD is 3.",
-        "Take the CDF difference: Φ(1)-Φ(-1.666667)=0.793554."
-      ],
-      "feedback": {
-        "0": "Solve the event for both bounds and use the actual mean and square-root variance in standardization.",
-        "1": "Solve the event for both bounds and use the actual mean and square-root variance in standardization.",
-        "3": "Solve the event for both bounds and use the actual mean and square-root variance in standardization.",
-        "4": "Solve the event for both bounds and use the actual mean and square-root variance in standardization."
-      },
-      "skills": [
-        "transform a nonlinear event",
-        "normal interval probability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: transform a nonlinear event, normal interval probability.",
-        "Solve the quadratic event: 8<X<16. Both endpoints contribute to the probability."
-      ],
-      "verification": {
-        "kind": "normal",
-        "mu": 13,
-        "sd": 3,
-        "lo": 8,
-        "hi": 16,
-        "target": "quadratic-interval"
-      },
-      "level": "challenge",
-      "id": "exam:urv-c5-normal:1",
-      "topicId": "urv-c5-normal",
-      "family": "normal-quadratic"
-    }
+  [
+    'What is the chance that exactly one server works?',
+    'Only normal operation qualifies. Add the two possible single failures within it.',
+    0.9 * (0.2 * 0.7 + 0.8 * 0.3),
+    [0.38, 0.396, 0.504, 0.846],
   ],
-  "urv-d1-conditional-discrete": [
-    {
-      "question": "5 independent insureds each have claim probability 0.3. Let N count insureds with a claim. Given N>0, calculate E[N]. Round your answer to four decimal places.",
-      "choices": [
-        "$1.2020$",
-        "$1.2479$",
-        "$1.5000$",
-        "$1.8030$",
-        "$2.1429$"
-      ],
-      "answer": 3,
-      "solution": [
-        "N is binomial with mean 1.5 and zero probability 0.16807.",
-        "The N=0 outcome contributes zero to the unconditional first moment, so the positive-count moment numerator remains E[N].",
-        "Renormalize by P(N>0): 1.5/0.83193=1.803036."
-      ],
-      "feedback": {
-        "0": "Positive-count expectation uses the zero-truncated population; divide its unchanged moment numerator by P(N>0).",
-        "1": "Positive-count expectation uses the zero-truncated population; divide its unchanged moment numerator by P(N>0).",
-        "2": "Positive-count expectation uses the zero-truncated population; divide its unchanged moment numerator by P(N>0).",
-        "4": "Positive-count expectation uses the zero-truncated population; divide its unchanged moment numerator by P(N>0)."
-      },
-      "skills": [
-        "binomial mean",
-        "zero truncation",
-        "conditional expectation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: binomial mean, zero truncation, conditional expectation.",
-        "N is binomial with mean 1.5 and zero probability 0.16807."
-      ],
-      "verification": {
-        "kind": "binomial",
-        "n": 5,
-        "p": 0.30000000000000004,
-        "target": "positive-mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-d1-conditional-discrete:0",
-      "topicId": "urv-d1-conditional-discrete",
-      "family": "conditional-binomial-mean"
-    },
-    {
-      "question": "6 independent policies each have claim probability 0.25. N is their claim count. Given that at least one claim occurred, calculate Var(N). Round your answer to four decimal places.",
-      "choices": [
-        "$0.7759$",
-        "$1.1250$",
-        "$1.3686$",
-        "$1.8557$",
-        "$4.1057$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Unconditionally E[N]=1.5 and E[N²]=np(1-p)+(np)²=3.375.",
-        "The condition probability is 0.822021. Because the excluded zero outcome contributes nothing, divide both raw moments by this probability.",
-        "Conditional variance is 3.375/0.822021-(1.5/0.822021)²=0.775947."
-      ],
-      "feedback": {
-        "1": "Renormalize both raw moments and square the conditional mean; conditional variance is not simply unconditional variance divided by the condition probability.",
-        "2": "Renormalize both raw moments and square the conditional mean; conditional variance is not simply unconditional variance divided by the condition probability.",
-        "3": "Renormalize both raw moments and square the conditional mean; conditional variance is not simply unconditional variance divided by the condition probability.",
-        "4": "Renormalize both raw moments and square the conditional mean; conditional variance is not simply unconditional variance divided by the condition probability."
-      },
-      "skills": [
-        "zero-truncated distribution",
-        "first and second moments",
-        "conditional variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: zero-truncated distribution, first and second moments, conditional variance.",
-        "Unconditionally E[N]=1.5 and E[N²]=np(1-p)+(np)²=3.375."
-      ],
-      "verification": {
-        "kind": "binomial",
-        "n": 6,
-        "p": 0.25,
-        "target": "positive-variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-d1-conditional-discrete:1",
-      "topicId": "urv-d1-conditional-discrete",
-      "family": "conditional-binomial-variance"
-    }
+);
+pair(
+  'f1-conditional-probability',
+  'Condition twice',
+  4,
+  'Of 500 loans, 180 are new, 100 are late and 48 are both. A reviewer sees only loans that are new or late.',
+  'The visible pool has 180 + 100 − 48 = 232 loans. Of these, 132 are new only and 52 late only.',
+  [
+    'Two visible loans are sampled without replacement. Find the chance both are late.',
+    'There are 100 late choices first and 99 left among 231 for the second.',
+    (100 * 99) / (232 * 231),
+    [0.04, 0.2, 0.431, 0.25],
   ],
-  "urv-d2-conditional-continuous": [
-    {
-      "question": "Loss X has density f(x)=2x/36 on (0,6) and zero elsewhere. A claim is recorded only when X>2. Calculate the mean loss among recorded claims. Round your answer to four decimal places.",
-      "choices": [
-        "$3.4239$",
-        "$3.8519$",
-        "$4.0000$",
-        "$4.3333$",
-        "$5.0970$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The recording probability is 1-(2/6)²=0.888889.",
-        "The restricted first-moment integral is the integral of x(2x/36) from 2 to 6, equal to 3.851852.",
-        "Normalize to the recorded population: 3.851852/0.888889=4.333333."
-      ],
-      "feedback": {
-        "0": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "1": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "2": "Weight by the increasing density and divide by the recording probability; the retained values are not uniformly distributed.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "conditional density",
-        "truncated first moment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional density, truncated first moment.",
-        "The recording probability is 1-(2/6)²=0.888889."
-      ],
-      "verification": {
-        "kind": "power-density",
-        "L": 6,
-        "power": 1,
-        "lower": 2,
-        "target": "conditional-mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-d2-conditional-continuous:0",
-      "topicId": "urv-d2-conditional-continuous",
-      "family": "continuous-conditional-mean"
-    },
-    {
-      "question": "X has density f(x)=a+bx on (0,3) and zero elsewhere. The unknown constants satisfy a:b=0.5:0.2. Given X>1.5, calculate P(X>2.4). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2000$",
-        "$0.2600$",
-        "$0.3337$",
-        "$0.4379$",
-        "$0.5393$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Write a=0.5c and b=0.2c. Normalizing the density gives c=1/2.4.",
-        "The CDF on the support is F(x)=0.208333x+(0.083333/2)x².",
-        "Divide the tail above 2.4 by the tail above 1.5: 0.26/0.59375=0.437895."
-      ],
-      "feedback": {
-        "0": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "1": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "2": "Normalize the nonuniform density, integrate the relevant tails, then divide by the condition probability.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "density normalization",
-        "nonuniform integration",
-        "conditioning"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: density normalization, nonuniform integration, conditioning.",
-        "Write a=0.5c and b=0.2c. Normalizing the density gives c=1/2.4."
-      ],
-      "verification": {
-        "kind": "linear-density",
-        "L": 3,
-        "A": 0.20833333333333331,
-        "B": 0.08333333333333333,
-        "t": 1.5,
-        "u": 2.4000000000000004,
-        "target": "conditional-tail"
-      },
-      "level": "challenge",
-      "id": "exam:urv-d2-conditional-continuous:1",
-      "topicId": "urv-d2-conditional-continuous",
-      "family": "density-infer-conditional"
-    }
+  [
+    'A visible loan is known to have just one tag. Find the chance it is new.',
+    'Use the 184 singly tagged loans as the denominator.',
+    132 / 184,
+    [132 / 232, 180 / 232, 0.36, 0.48],
   ],
-  "urv-e1-expected-value": [
-    {
-      "question": "The annual number of equipment breakdowns is Poisson. Its probability of no breakdowns is exp(-1.4). A policy pays 400 for every breakdown after the first breakdown of the year. Calculate expected annual payment. Round your answer to four decimal places.",
-      "choices": [
-        "$160.0000$",
-        "$258.6388$",
-        "$301.3612$",
-        "$302.6344$",
-        "$560.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "P(N=0)=exp(-λ) identifies λ=1.4.",
-        "Payment is 400(N-1)₊. Use (N-1)₊=N-1+1{N=0}.",
-        "E[Y]=400[λ-1+exp(-λ)]=258.638786."
-      ],
-      "feedback": {
-        "0": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count.",
-        "2": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "A positive-part payment must be averaged over count outcomes, including zero; it is not the positive part of the expected count."
-      },
-      "skills": [
-        "infer a Poisson mean",
-        "tail/indicator expectation",
-        "aggregate insurance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a Poisson mean, tail/indicator expectation, aggregate insurance.",
-        "P(N=0)=exp(-λ) identifies λ=1.4."
-      ],
-      "verification": {
-        "kind": "poisson",
-        "lam": 1.4000000000000001,
-        "B": 400,
-        "target": "excess-payment"
-      },
-      "level": "challenge",
-      "id": "exam:urv-e1-expected-value:0",
-      "topicId": "urv-e1-expected-value",
-      "family": "poisson-deductible"
-    },
-    {
-      "question": "A device lifetime is exponential with mean 6 years. A contract pays benefit B for failure by year 2, pays 0.4B for failure after year 2 but by year 4, and otherwise pays zero. Its expected payment is 800. Calculate B. Round your answer to four decimal places.",
-      "choices": [
-        "$291.7715$",
-        "$1644.1187$",
-        "$2000.0000$",
-        "$2193.4974$",
-        "$2822.1812$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The two covered interval probabilities are 0.283469 and 0.203114.",
-        "E[benefit]=B[0.283469+0.4(0.203114)]=0.364714B.",
-        "Solve B=800/0.364714=2193.497363."
-      ],
-      "feedback": {
-        "0": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "1": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "2": "Weight each time interval by its own benefit fraction before solving for the benefit amount.",
-        "4": "Weight each time interval by its own benefit fraction before solving for the benefit amount."
-      },
-      "skills": [
-        "continuous interval probabilities",
-        "piecewise benefit",
-        "inverse expectation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: continuous interval probabilities, piecewise benefit, inverse expectation.",
-        "The two covered interval probabilities are 0.283469 and 0.203114."
-      ],
-      "verification": {
-        "kind": "exponential-benefit",
-        "mu": 6,
-        "t1": 2,
-        "t2": 4,
-        "fraction": 0.4,
-        "meanPay": 800
-      },
-      "level": "challenge",
-      "id": "exam:urv-e1-expected-value:1",
-      "topicId": "urv-e1-expected-value",
-      "family": "exponential-benefit"
-    }
+);
+pair(
+  'f2-bayes-theorem',
+  'Sequential evidence',
+  5,
+  'One account in ten is compromised. Two independent checks conditional on status each flag 80% of compromised accounts and 20% of safe accounts.',
+  'Use prior odds 1 to 9. Each flag multiplies the odds by 4, and a clean result divides them by 4.',
+  [
+    'After two flags, what is the probability of compromise?',
+    'Updated odds are 16 to 9. Divide 16 by the sum of the odds.',
+    16 / 25,
+    [0.8, 0.4, 0.16, 0.1],
   ],
-  "urv-e2-moments": [
-    {
-      "question": "X has density 2x/4 on (0,2). A benefit is Y=2X²+3. Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.8889$",
-        "$2.6667$",
-        "$5.3333$",
-        "$14.3333$",
-        "$21.3333$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Variance ignores the additive constant, so Var(Y)=4Var(X²).",
-        "Integrating the density gives E[X²]=2 and E[X⁴]=5.333333.",
-        "Var(Y)=4(E[X⁴]-(E[X²])²)=5.333333."
-      ],
-      "feedback": {
-        "0": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift.",
-        "1": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift.",
-        "3": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift.",
-        "4": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift."
-      },
-      "skills": [
-        "transformed moments",
-        "fourth moment",
-        "variance scaling"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: transformed moments, fourth moment, variance scaling.",
-        "Variance ignores the additive constant, so Var(Y)=4Var(X²)."
-      ],
-      "verification": {
-        "kind": "power-transform",
-        "L": 2,
-        "power": 1,
-        "a": 2,
-        "b": 3,
-        "target": "variance-square"
-      },
-      "level": "challenge",
-      "id": "exam:urv-e2-moments:0",
-      "topicId": "urv-e2-moments",
-      "family": "quadratic-moment"
-    },
-    {
-      "question": "Independent X,Y have means 10,16 and variances 5,9, respectively. For T=2X-3Y+5, calculate E[T²]. Round your answer to four decimal places.",
-      "choices": [
-        "$101.0000$",
-        "$126.0000$",
-        "$512.0000$",
-        "$529.0000$",
-        "$630.0000$"
-      ],
-      "answer": 4,
-      "solution": [
-        "Linearity gives E[T]=2(10)-3(16)+5=-23.",
-        "Independence gives Var(T)=4(5)+9(9)=101; the constant contributes zero variance.",
-        "E[T²]=Var(T)+(E[T])²=101+529=630."
-      ],
-      "feedback": {
-        "0": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "1": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "2": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "3": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance."
-      },
-      "skills": [
-        "linear expectation",
-        "independent variance",
-        "raw second moment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: linear expectation, independent variance, raw second moment.",
-        "Linearity gives E[T]=2(10)-3(16)+5=-23."
-      ],
-      "verification": {
-        "kind": "linear-moments",
-        "mx": 10,
-        "my": 16,
-        "vx": 5,
-        "vy": 9,
-        "a": 2,
-        "b": -3,
-        "shift": 5,
-        "target": "second"
-      },
-      "level": "challenge",
-      "id": "exam:urv-e2-moments:1",
-      "topicId": "urv-e2-moments",
-      "family": "linear-second-moment"
-    }
+  [
+    'After one flag, what is the probability the next check is clean?',
+    'Current odds are 4 to 9. Weight clean rates 0.2 and 0.8 by the current probabilities.',
+    8 / 13,
+    [0.2, 0.8, 0.5, 4 / 13],
   ],
-  "urv-e3-mode-median-percentiles": [
-    {
-      "question": "X has density proportional to x^3 on (0,9) and zero elsewhere. Calculate the difference between its 80th and 20th percentiles. Round your answer to four decimal places.",
-      "choices": [
-        "$2.4930$",
-        "$5.4000$",
-        "$6.0187$",
-        "$7.9210$",
-        "$8.5117$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Normalize the density: f(x)=4x^3/6561, so F(x)=(x/9)^4.",
-        "Solve F(q)=u to get q(u)=9u^(1/4).",
-        "The requested difference is 9[0.8^(1/4)-0.2^(1/4)]=2.493012."
-      ],
-      "feedback": {
-        "1": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter.",
-        "2": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter.",
-        "3": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter.",
-        "4": "Invert the CDF for each percentile separately; density normalization and nonlinear inversion both matter."
-      },
-      "skills": [
-        "normalize a density",
-        "invert CDF",
-        "quantile comparison"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: normalize a density, invert CDF, quantile comparison.",
-        "Normalize the density: f(x)=4x^3/6561, so F(x)=(x/9)^4."
-      ],
-      "verification": {
-        "kind": "power-density",
-        "L": 9,
-        "power": 3,
-        "low": 0.2,
-        "high": 0.8,
-        "target": "quantile-difference"
-      },
-      "level": "challenge",
-      "id": "exam:urv-e3-mode-median-percentiles:0",
-      "topicId": "urv-e3-mode-median-percentiles",
-      "family": "power-quantile-difference"
-    },
-    {
-      "question": "Loss X is normal with mean 100. Its 80th percentile is 116.83242467, rounded to eight decimal places. Calculate P(X>130.0). You may use Φ(0.8416212335729143)=0.80. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0668$",
-        "$0.2000$",
-        "$0.2551$",
-        "$0.4701$",
-        "$0.9332$"
-      ],
-      "answer": 0,
-      "solution": [
-        "For a normal percentile, q0.80=μ+z0.80σ. The supplied percentile therefore implies σ=20.",
-        "The threshold has z=(130.0-100)/20=1.5.",
-        "Use the upper tail 1-Φ(1.5)=0.066807."
-      ],
-      "feedback": {
-        "1": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "2": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "3": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile.",
-        "4": "Infer SD from the percentile first, then standardize around the mean rather than around the percentile."
-      },
-      "skills": [
-        "infer normal scale",
-        "standardize",
-        "select tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer normal scale, standardize, select tail.",
-        "For a normal percentile, q0.80=μ+z0.80σ. The supplied percentile therefore implies σ=20."
-      ],
-      "verification": {
-        "kind": "normal",
-        "mu": 100,
-        "sd": 20,
-        "t": 130.0,
-        "target": "tail-from-quantile"
-      },
-      "level": "challenge",
-      "id": "exam:urv-e3-mode-median-percentiles:1",
-      "topicId": "urv-e3-mode-median-percentiles",
-      "family": "normal-quantile-infer"
-    }
+);
+pair(
+  'f3-law-total-probability',
+  'Changing class weights',
+  5,
+  'Thirty percent of clients start in class H. After a year, 20% of H move to L and 10% of L move to H. Claims then occur at rates 0.15 in H and 0.05 in L, depending only on the new class.',
+  'The new H weight is 0.3 × 0.8 + 0.7 × 0.1 = 0.31. The new L weight is 0.69.',
+  [
+    'Find the overall claim rate after the moves.',
+    'Weight each new class rate by its new membership.',
+    0.31 * 0.15 + 0.69 * 0.05,
+    [0.08, 0.075, 0.1, 0.0465],
   ],
-  "urv-f1-variance": [
-    {
-      "question": "A policy has no claim with probability 0.7 and exactly one claim otherwise. Conditional claim severity is uniform on (0,1600). The insurer pays the positive excess over a deductible of 400. Calculate the annual payment variance per policy. Round your answer to four decimal places.",
-      "choices": [
-        "$299.6248$",
-        "$47250.0000$",
-        "$89775.0000$",
-        "$108000.0000$",
-        "$157500.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Conditional on a claim, the deductible payment has first moment (1600-400)²/(2×1600)=450 and second moment (1600-400)³/(3×1600)=360000.",
-        "Include no-claim policies by multiplying each raw moment by claim probability 0.3: E[Y]=135, E[Y²]=108000.",
-        "The per-policy variance is 108000-(135)²=89775."
-      ],
-      "feedback": {
-        "0": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "1": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "3": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "4": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation."
-      },
-      "skills": [
-        "claim occurrence mixture",
-        "deductible integration",
-        "total variability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: claim occurrence mixture, deductible integration, total variability.",
-        "Conditional on a claim, the deductible payment has first moment (1600-400)²/(2×1600)=450 and second moment (1600-400)³/(3×1600)=360000."
-      ],
-      "verification": {
-        "kind": "policy-mixture",
-        "p": 0.30000000000000004,
-        "B": 1600,
-        "d": 400.0,
-        "target": "payment-variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-f1-variance:0",
-      "topicId": "urv-f1-variance",
-      "family": "mixture-variance"
-    },
-    {
-      "question": "X has density 2x/16 on (0,4). A benefit is Y=1X²+4. Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.8889$",
-        "$21.3333$",
-        "$24.9870$",
-        "$37.3333$",
-        "$85.3333$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Variance ignores the additive constant, so Var(Y)=1Var(X²).",
-        "Integrating the density gives E[X²]=8 and E[X⁴]=85.333333.",
-        "Var(Y)=1(E[X⁴]-(E[X²])²)=21.333333."
-      ],
-      "feedback": {
-        "0": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift.",
-        "4": "The variance of X² requires the fourth raw moment of X, not merely Var(X). Square the multiplier and omit the shift."
-      },
-      "skills": [
-        "transformed moments",
-        "fourth moment",
-        "variance scaling"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: transformed moments, fourth moment, variance scaling.",
-        "Variance ignores the additive constant, so Var(Y)=1Var(X²)."
-      ],
-      "verification": {
-        "kind": "power-transform",
-        "L": 4,
-        "power": 1,
-        "a": 1,
-        "b": 4,
-        "target": "variance-square"
-      },
-      "level": "challenge",
-      "id": "exam:urv-f1-variance:1",
-      "topicId": "urv-f1-variance",
-      "family": "quadratic-moment"
-    }
+  [
+    'Given a claim, what is the probability the client changed classes?',
+    'The two switch paths contribute 0.06 × 0.05 and 0.07 × 0.15. Divide by the total 0.081.',
+    0.0135 / 0.081,
+    [0.13, 0.31, 0.07, 0.0135],
   ],
-  "urv-f2-standard-deviation": [
-    {
-      "question": "X is uniform on (0,1200). Insurer payment is Y=min(0.75 max(X-240,0),600). Calculate the standard deviation of Y per loss. Round your answer to four decimal places.",
-      "choices": [
-        "$222.7106$",
-        "$259.8076$",
-        "$280.0000$",
-        "$357.7709$",
-        "$49600.0000$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Payment is zero through 240, grows at rate 0.75 until loss 1040, and then stays at the cap.",
-        "Integrating the linear region and including the cap mass gives E[Y]=280 and E[Y²]=128000.",
-        "The cap has probability 0.133333; it must contribute to both moments. Var(Y)=49600.",
-        "Take the square root of the variance to get SD(Y)=222.710575."
-      ],
-      "feedback": {
-        "1": "Find the variance of the actual capped payment, then take its square root; raw loss SD and square-root second moment are different quantities.",
-        "2": "Find the variance of the actual capped payment, then take its square root; raw loss SD and square-root second moment are different quantities.",
-        "3": "Find the variance of the actual capped payment, then take its square root; raw loss SD and square-root second moment are different quantities.",
-        "4": "Find the variance of the actual capped payment, then take its square root; raw loss SD and square-root second moment are different quantities."
-      },
-      "skills": [
-        "piecewise moments",
-        "cap mass",
-        "standard deviation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: piecewise moments, cap mass, standard deviation.",
-        "Payment is zero through 240, grows at rate 0.75 until loss 1040, and then stays at the cap."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 1200,
-        "d": 240.0,
-        "share": 0.75,
-        "cap": 600.0,
-        "inflation": 1,
-        "target": "sd"
-      },
-      "level": "challenge",
-      "id": "exam:urv-f2-standard-deviation:0",
-      "topicId": "urv-f2-standard-deviation",
-      "family": "uniform-payment-sd"
-    },
-    {
-      "question": "A policy has no claim with probability 0.7 and exactly one claim otherwise. Conditional claim severity is uniform on (0,1200). The insurer pays the positive excess over a deductible of 300. Calculate the annual payment standard deviation per policy. Round your answer to four decimal places.",
-      "choices": [
-        "$101.2500$",
-        "$163.0280$",
-        "$224.7186$",
-        "$297.6470$",
-        "$50498.4375$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Conditional on a claim, the deductible payment has first moment (1200-300)²/(2×1200)=337.5 and second moment (1200-300)³/(3×1200)=202500.",
-        "Include no-claim policies by multiplying each raw moment by claim probability 0.3: E[Y]=101.25, E[Y²]=60750.",
-        "The per-policy variance is 60750-(101.25)²=50498.4375.",
-        "The square root of the per-policy variance is 224.718574."
-      ],
-      "feedback": {
-        "0": "Include the no-claim mixture before taking the square root. Scaling a conditional SD alone misses between-group variation.",
-        "1": "Include the no-claim mixture before taking the square root. Scaling a conditional SD alone misses between-group variation.",
-        "3": "Include the no-claim mixture before taking the square root. Scaling a conditional SD alone misses between-group variation.",
-        "4": "Include the no-claim mixture before taking the square root. Scaling a conditional SD alone misses between-group variation."
-      },
-      "skills": [
-        "occurrence/severity mixture",
-        "payment variance",
-        "SD"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: occurrence/severity mixture, payment variance, SD.",
-        "Conditional on a claim, the deductible payment has first moment (1200-300)²/(2×1200)=337.5 and second moment (1200-300)³/(3×1200)=202500."
-      ],
-      "verification": {
-        "kind": "policy-mixture",
-        "p": 0.30000000000000004,
-        "B": 1200,
-        "d": 300.0,
-        "target": "payment-sd"
-      },
-      "level": "challenge",
-      "id": "exam:urv-f2-standard-deviation:1",
-      "topicId": "urv-f2-standard-deviation",
-      "family": "mixture-payment-sd"
-    }
+);
+
+pair(
+  'urv-a1-random-variables',
+  'Map outcomes',
+  4,
+  'Net profit X takes values −2, 0, 1 and 3 with probabilities 0.1, 0.2, 0.4 and 0.3. A score is defined by $Y=(X-1)^2$.',
+  'The scores in the same order are 9, 1, 0 and 4. Keep each score paired with its probability.',
+  [
+    'Find the mean score.',
+    'Multiply each score by its mass and sum.',
+    0.9 + 0.2 + 1.2,
+    [1.1, 1.21, 2.1, 3.5],
   ],
-  "urv-f3-coefficient-variation": [
-    {
-      "question": "Positive loss X has mean 60 and standard deviation 15. Adjusted cost is Y=1.2X+b. If Y has coefficient of variation 0.25 and positive mean, calculate b. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0000$",
-        "$0.0270$",
-        "$0.0540$",
-        "$0.0810$",
-        "$72.0000$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Linear scaling gives SD(Y)=1.2(15)=18; a constant adds no variance.",
-        "CV(Y)=SD(Y)/E[Y] implies E[Y]=18/0.25=72.",
-        "Solve 1.2(60)+b=72, giving b=0."
-      ],
-      "feedback": {
-        "1": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "Scale SD linearly, then solve the CV ratio for the shifted mean. A shift changes CV even though it does not change variance."
-      },
-      "skills": [
-        "SD scaling",
-        "CV",
-        "inverse affine parameter"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: SD scaling, CV, inverse affine parameter.",
-        "Linear scaling gives SD(Y)=1.2(15)=18; a constant adds no variance."
-      ],
-      "verification": {
-        "kind": "affine-cv",
-        "mean": 60,
-        "sd": 15,
-        "a": 1.2,
-        "targetCV": 0.25
-      },
-      "level": "challenge",
-      "id": "exam:urv-f3-coefficient-variation:0",
-      "topicId": "urv-f3-coefficient-variation",
-      "family": "affine-cv-infer"
-    },
-    {
-      "question": "X is uniform on (0,1200). Insurer payment is Y=min(0.75 max(X-240,0),600). Calculate the coefficient of variation of Y per loss. Round your answer to four decimal places.",
-      "choices": [
-        "$0.3712$",
-        "$0.5774$",
-        "$0.7954$",
-        "$1.2572$",
-        "$177.1429$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Payment is zero through 240, grows at rate 0.75 until loss 1040, and then stays at the cap.",
-        "Integrating the linear region and including the cap mass gives E[Y]=280 and E[Y²]=128000.",
-        "The cap has probability 0.133333; it must contribute to both moments. Var(Y)=49600.",
-        "CV(Y)=SD(Y)/E[Y]=222.710575/280=0.795395."
-      ],
-      "feedback": {
-        "0": "Use payment SD and payment mean, including the cap and zero-payment mass. The original uniform loss CV does not carry through a nonlinear payment rule.",
-        "1": "Use payment SD and payment mean, including the cap and zero-payment mass. The original uniform loss CV does not carry through a nonlinear payment rule.",
-        "3": "Use payment SD and payment mean, including the cap and zero-payment mass. The original uniform loss CV does not carry through a nonlinear payment rule.",
-        "4": "Use payment SD and payment mean, including the cap and zero-payment mass. The original uniform loss CV does not carry through a nonlinear payment rule."
-      },
-      "skills": [
-        "transformed moments",
-        "SD",
-        "relative variability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: transformed moments, SD, relative variability.",
-        "Payment is zero through 240, grows at rate 0.75 until loss 1040, and then stays at the cap."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 1200,
-        "d": 240.0,
-        "share": 0.75,
-        "cap": 600.0,
-        "inflation": 1,
-        "target": "cv"
-      },
-      "level": "challenge",
-      "id": "exam:urv-f3-coefficient-variation:1",
-      "topicId": "urv-f3-coefficient-variation",
-      "family": "uniform-payment-cv"
-    }
+  [
+    'Given a positive score, find the probability that profit was negative.',
+    'Only the −2 outcome qualifies among the 0.6 positive-score mass.',
+    0.1 / 0.6,
+    [0.1, 0.4, 0.25, 0.5],
   ],
-  "urv-g1-deductibles": [
-    {
-      "question": "A loss X is uniform on (0,1600). A policy pays the positive excess above an ordinary deductible d, with no other limits. Expected payment is 0.36 times the mean loss. Calculate d. Round your answer to four decimal places.",
-      "choices": [
-        "$576.0000$",
-        "$640.0000$",
-        "$800.0000$",
-        "$960.0000$",
-        "$1024.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "E[X]=1600/2. Integrating the deductible payment gives E[(X-d)₊]=(1600-d)²/(2×1600).",
-        "Set the ratio to 0.36: ((1600-d)/1600)²=0.36.",
-        "The admissible deductible lies between 0 and 1600: d=1600(1-√0.36)=640."
-      ],
-      "feedback": {
-        "0": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "2": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "3": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction.",
-        "4": "The payment expectation is quadratic in the remaining support length; solve that equation rather than using a linear fraction."
-      },
-      "skills": [
-        "uniform integration",
-        "inverse insurance parameter"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: uniform integration, inverse insurance parameter.",
-        "E[X]=1600/2. Integrating the deductible payment gives E[(X-d)₊]=(1600-d)²/(2×1600)."
-      ],
-      "verification": {
-        "kind": "uniform-deductible",
-        "B": 1600,
-        "ratio": 0.36,
-        "target": "deductible"
-      },
-      "level": "challenge",
-      "id": "exam:urv-g1-deductibles:0",
-      "topicId": "urv-g1-deductibles",
-      "family": "uniform-infer-deductible"
-    },
-    {
-      "question": "A positive loss X is exponential with an unknown mean. The ratio of E[(X-200)₊] to E[X] is 0.71653131, rounded to eight decimal places. Calculate P(X>400). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1353$",
-        "$0.4866$",
-        "$0.5134$",
-        "$0.6277$",
-        "$0.7165$"
-      ],
-      "answer": 2,
-      "solution": [
-        "For an exponential loss, E[(X-d)₊]=μ exp(-d/μ), so the supplied expectation ratio identifies the mean.",
-        "The positive mean is μ=600; survival beyond 400 is exp(-400/600).",
-        "The probability is 0.513417."
-      ],
-      "feedback": {
-        "0": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold.",
-        "1": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold.",
-        "3": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "4": "Use the deductible expectation ratio to identify the exponential mean, then apply the survival function at the requested threshold."
-      },
-      "skills": [
-        "inverse moment parameter",
-        "exponential survival"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: inverse moment parameter, exponential survival.",
-        "For an exponential loss, E[(X-d)₊]=μ exp(-d/μ), so the supplied expectation ratio identifies the mean."
-      ],
-      "verification": {
-        "kind": "exponential",
-        "mu": 600,
-        "d": 200,
-        "threshold": 400,
-        "target": "tail-from-deductible"
-      },
-      "level": "challenge",
-      "id": "exam:urv-g1-deductibles:1",
-      "topicId": "urv-g1-deductibles",
-      "family": "exponential-infer"
-    }
+);
+pair(
+  'urv-a2-pdf',
+  'Piecewise area',
+  5,
+  'A loss has density proportional to x for 0 < x < 2 and proportional to 2 for 2 ≤ x ≤ 5, with the same multiplier and zero elsewhere.',
+  'The unscaled triangle has area 2 and the rectangle has area 6. The multiplier is 1/8.',
+  [
+    'Find the 75th percentile.',
+    'An unscaled area of 6 is required. Move 4/2 units into the rectangle.',
+    4,
+    [2, 3, 3.75, 4.5],
   ],
-  "urv-g2-coinsurance": [
-    {
-      "question": "Loss X is uniform on (0,1800). Payment is Y=c max(X-360,0), where the insurer share c is unknown. Mean payment per loss is 432. Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$124416.0000$",
-        "$151875.0000$",
-        "$165888.0000$",
-        "$186624.0000$",
-        "$414720.0000$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Before coinsurance, the deductible payment mean is (1800-360)²/(2×1800)=576.",
-        "The given mean identifies c=0.75. The deductible-payment second moment is (1800-360)³/(3×1800).",
-        "Variance is c² times the deductible-payment variance, giving 124416."
-      ],
-      "feedback": {
-        "1": "Recover the insurer share from the mean, then square that share when scaling the deductible-payment variance.",
-        "2": "Recover the insurer share from the mean, then square that share when scaling the deductible-payment variance.",
-        "3": "Recover the insurer share from the mean, then square that share when scaling the deductible-payment variance.",
-        "4": "Recover the insurer share from the mean, then square that share when scaling the deductible-payment variance."
-      },
-      "skills": [
-        "infer coinsurance",
-        "payment moments",
-        "variance scaling"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer coinsurance, payment moments, variance scaling.",
-        "Before coinsurance, the deductible payment mean is (1800-360)²/(2×1800)=576."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 1800,
-        "d": 360.0,
-        "share": 0.75,
-        "cap": 180000,
-        "inflation": 1,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-g2-coinsurance:0",
-      "topicId": "urv-g2-coinsurance",
-      "family": "coinsurance-infer"
-    },
-    {
-      "question": "X is uniform on (0,2000). Payment is Y=min(0.8 max(X-500,0),L). The probability of a payment exactly equal to the positive cap L is 0.375. Calculate L. Round your answer to four decimal places.",
-      "choices": [
-        "$450.0000$",
-        "$600.0000$",
-        "$702.0270$",
-        "$750.0000$",
-        "$1250.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The cap is reached when X≥d+L/0.8. Uniform survival gives P(Y=L)=1-(d+L/0.8)/2000.",
-        "Set this probability to 0.375 and solve the loss threshold as 2000(1-0.375)=1250.",
-        "L=0.8(1250-500)=600."
-      ],
-      "feedback": {
-        "0": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible.",
-        "4": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible."
-      },
-      "skills": [
-        "payment atom",
-        "inverse cap",
-        "coinsurance order"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: payment atom, inverse cap, coinsurance order.",
-        "The cap is reached when X≥d+L/0.8. Uniform survival gives P(Y=L)=1-(d+L/0.8)/2000."
-      ],
-      "verification": {
-        "kind": "uniform-cap-infer",
-        "B": 2000,
-        "d": 500.0,
-        "share": 0.8,
-        "mass": 0.375
-      },
-      "level": "challenge",
-      "id": "exam:urv-g2-coinsurance:1",
-      "topicId": "urv-g2-coinsurance",
-      "family": "cap-infer"
-    }
+  [
+    'Calculate the expected loss.',
+    'The two conditional means are 4/3 and 3.5. Weight them by 1/4 and 3/4.',
+    1 / 3 + 2.625,
+    [2.5, 3, 3.5, 2.75],
   ],
-  "urv-g3-benefit-limits": [
-    {
-      "question": "X is uniform on (0,1600). Payment is Y=min(0.8 max(X-400,0),L). The probability of a payment exactly equal to the positive cap L is 0.375. Calculate L. Round your answer to four decimal places.",
-      "choices": [
-        "$360.0000$",
-        "$480.0000$",
-        "$561.6270$",
-        "$600.0000$",
-        "$1000.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "The cap is reached when X≥d+L/0.8. Uniform survival gives P(Y=L)=1-(d+L/0.8)/1600.",
-        "Set this probability to 0.375 and solve the loss threshold as 1600(1-0.375)=1000.",
-        "L=0.8(1000-400)=480."
-      ],
-      "feedback": {
-        "0": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible.",
-        "2": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "3": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible.",
-        "4": "Use the mass at the final payment cap to identify the loss threshold, then apply coinsurance to its excess above the deductible."
-      },
-      "skills": [
-        "payment atom",
-        "inverse cap",
-        "coinsurance order"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: payment atom, inverse cap, coinsurance order.",
-        "The cap is reached when X≥d+L/0.8. Uniform survival gives P(Y=L)=1-(d+L/0.8)/1600."
-      ],
-      "verification": {
-        "kind": "uniform-cap-infer",
-        "B": 1600,
-        "d": 400.0,
-        "share": 0.8,
-        "mass": 0.375
-      },
-      "level": "challenge",
-      "id": "exam:urv-g3-benefit-limits:0",
-      "topicId": "urv-g3-benefit-limits",
-      "family": "cap-infer"
-    },
-    {
-      "question": "Loss X is exponential with mean 1400. Payment is Y=min(0.75 max(X-300,0),500). Calculate E[Y given Y>0]. Round your answer to four decimal places.",
-      "choices": [
-        "$321.0695$",
-        "$397.7976$",
-        "$500.0000$",
-        "$847.4736$",
-        "$1050.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Positive payment occurs exactly when X>300, with probability exp(-300/1400)=0.807118.",
-        "Using survival integration up to the final payment cap gives E[Y]=0.75(1400)[exp(-300/1400)-exp(-(300+500/0.75)/1400)]=321.06949.",
-        "The per-payment mean is E[Y]/P(Y>0)=397.797585."
-      ],
-      "feedback": {
-        "0": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "2": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "3": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "4": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean."
-      },
-      "skills": [
-        "exponential loss",
-        "capped payment",
-        "per-loss versus per-payment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: exponential loss, capped payment, per-loss versus per-payment.",
-        "Positive payment occurs exactly when X>300, with probability exp(-300/1400)=0.807118."
-      ],
-      "verification": {
-        "kind": "exp-payment",
-        "mu": 1400,
-        "d": 300,
-        "share": 0.75,
-        "cap": 500,
-        "target": "positive-mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-g3-benefit-limits:1",
-      "topicId": "urv-g3-benefit-limits",
-      "family": "payment-per-payment"
-    }
+);
+pair(
+  'urv-a3-cdf',
+  'Left limits',
+  4,
+  'A discrete lifetime has CDF jumps only at 1, 3, 6 and 10. The CDF at those times is 0.15, 0.45, 0.8 and 1.',
+  'Successive differences give masses 0.15, 0.30, 0.35 and 0.20.',
+  [
+    'Given lifetime at least 3, what is the chance it is at most 6?',
+    'Include both endpoint masses and divide by the mass from 3 onward.',
+    0.65 / 0.85,
+    [0.35, 0.65, 0.8, 0.35 / 0.55],
   ],
-  "urv-g4-inflation": [
-    {
-      "question": "Original loss X is uniform on (0,1200). Losses rise by 25%, while an ordinary deductible of 360 and a final payment cap of 600 stay fixed. The insurer pays 80% of the inflated excess above the deductible, subject to that cap. Calculate expected payment per original loss. Round your answer to four decimal places.",
-      "choices": [
-        "$290.6250$",
-        "$306.0000$",
-        "$312.0000$",
-        "$346.5600$",
-        "$600.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Inflated loss is uniform on (0,1500). The zero-payment boundary is 360 and the cap is reached at inflated loss 1110.",
-        "Integrate 0.8(x-d) over the intermediate region with density 1/1500, then add cap times its survival probability 0.26.",
-        "The resulting expected payment is 306. Policy terms were not inflated."
-      ],
-      "feedback": {
-        "0": "Inflate the loss distribution first. Fixed deductible and cap must then be applied inside the expectation, with a cap-mass contribution.",
-        "2": "Inflate the loss distribution first. Fixed deductible and cap must then be applied inside the expectation, with a cap-mass contribution.",
-        "3": "Inflate the loss distribution first. Fixed deductible and cap must then be applied inside the expectation, with a cap-mass contribution.",
-        "4": "Inflate the loss distribution first. Fixed deductible and cap must then be applied inside the expectation, with a cap-mass contribution."
-      },
-      "skills": [
-        "inflation",
-        "fixed policy terms",
-        "piecewise expected payment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: inflation, fixed policy terms, piecewise expected payment.",
-        "Inflated loss is uniform on (0,1500). The zero-payment boundary is 360 and the cap is reached at inflated loss 1110."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 1200,
-        "d": 360.0,
-        "share": 0.8,
-        "cap": 600.0,
-        "inflation": 1.25,
-        "target": "mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-g4-inflation:0",
-      "topicId": "urv-g4-inflation",
-      "family": "inflation-payment-mean"
-    },
-    {
-      "question": "Original loss X is exponential with mean 800. Payment after 20% loss inflation is Y=min(0.8 max(1.2X-250,0),900). Given a positive payment, calculate P(Y>450). Round your answer to four decimal places.",
-      "choices": [
-        "$0.4290$",
-        "$0.4434$",
-        "$0.4950$",
-        "$0.5566$",
-        "$0.5698$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Since 450 is below the final cap, Y>450 is equivalent to X>(250+450/0.8)/1.2=677.083333.",
-        "Positive payment requires X>250/1.2. Use the ratio of the corresponding exponential survival probabilities.",
-        "The ratio simplifies to exp(-450/(0.8×1.2×800))=0.556584. The deductible cancels only because of exponential memorylessness."
-      ],
-      "feedback": {
-        "0": "Transform the threshold using inflation and coinsurance, then condition on positive payment. Do not inflate fixed policy terms.",
-        "1": "Transform the threshold using inflation and coinsurance, then condition on positive payment. Do not inflate fixed policy terms.",
-        "2": "Transform the threshold using inflation and coinsurance, then condition on positive payment. Do not inflate fixed policy terms.",
-        "4": "Transform the threshold using inflation and coinsurance, then condition on positive payment. Do not inflate fixed policy terms."
-      },
-      "skills": [
-        "inflation and policy order",
-        "payment event inversion",
-        "conditional exponential tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: inflation and policy order, payment event inversion, conditional exponential tail.",
-        "Since 450 is below the final cap, Y>450 is equivalent to X>(250+450/0.8)/1.2=677.083333."
-      ],
-      "verification": {
-        "kind": "inflated-exp-tail",
-        "mu": 800,
-        "inflation": 1.2,
-        "d": 250,
-        "share": 0.8,
-        "cap": 900,
-        "threshold": 450
-      },
-      "level": "challenge",
-      "id": "exam:urv-g4-inflation:1",
-      "topicId": "urv-g4-inflation",
-      "family": "inflation-tail"
-    }
+  [
+    'What is the mean time remaining immediately after time 3 among survivors past 3?',
+    'Remaining times are 3 and 7. Divide their weighted sum by 0.55.',
+    (3 * 0.35 + 7 * 0.2) / 0.55,
+    [2.45, 5, 7, 3.5],
   ],
-  "urv-h1-loss-variable": [
-    {
-      "question": "A policy has no claim with probability 0.75 and exactly one claim otherwise. Conditional claim severity is uniform on (0,1400). The insurer pays the positive excess over a deductible of 350. Calculate the annual payment variance per policy. Round your answer to four decimal places.",
-      "choices": [
-        "$243.3440$",
-        "$30146.4844$",
-        "$59216.3086$",
-        "$68906.2500$",
-        "$120585.9375$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Conditional on a claim, the deductible payment has first moment (1400-350)²/(2×1400)=393.75 and second moment (1400-350)³/(3×1400)=275625.",
-        "Include no-claim policies by multiplying each raw moment by claim probability 0.25: E[Y]=98.4375, E[Y²]=68906.25.",
-        "The per-policy variance is 68906.25-(98.4375)²=59216.308594."
-      ],
-      "feedback": {
-        "0": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "1": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "3": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation.",
-        "4": "The zero-claim population changes both moments. Multiplying the conditional variance by claim probability omits the between-group variation."
-      },
-      "skills": [
-        "claim occurrence mixture",
-        "deductible integration",
-        "total variability"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: claim occurrence mixture, deductible integration, total variability.",
-        "Conditional on a claim, the deductible payment has first moment (1400-350)²/(2×1400)=393.75 and second moment (1400-350)³/(3×1400)=275625."
-      ],
-      "verification": {
-        "kind": "policy-mixture",
-        "p": 0.25,
-        "B": 1400,
-        "d": 350.0,
-        "target": "payment-variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h1-loss-variable:0",
-      "topicId": "urv-h1-loss-variable",
-      "family": "mixture-variance"
-    },
-    {
-      "question": "An insured belongs permanently to class A with probability 0.4 and class B otherwise. Conditional on class, annual claim count N is Poisson with mean 3 for A or 6 for B. Calculate Var(N) for a randomly selected insured. Round your answer to four decimal places.",
-      "choices": [
-        "$2.1600$",
-        "$4.8000$",
-        "$6.9600$",
-        "$23.0400$",
-        "$25.2000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Within-class variances equal their Poisson means, so E[Var(N given class)]=4.8.",
-        "The conditional means themselves vary: Var(E[N given class])=2.16.",
-        "Total variance adds these two components, giving 6.96. The unconditional mixture is not Poisson."
-      ],
-      "feedback": {
-        "0": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "1": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "3": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "4": "Average within-class variance alone misses the variation between class means; apply total variance."
-      },
-      "skills": [
-        "conditional moments",
-        "total variance",
-        "Poisson mixture"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional moments, total variance, Poisson mixture.",
-        "Within-class variances equal their Poisson means, so E[Var(N given class)]=4.8."
-      ],
-      "verification": {
-        "kind": "poisson-class",
-        "w": 0.4,
-        "rates": [
-          3,
-          6
-        ],
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h1-loss-variable:1",
-      "topicId": "urv-h1-loss-variable",
-      "family": "total-variance-mixture"
-    }
+);
+pair(
+  'urv-b1-discrete-uniform',
+  'Uniform ranks',
+  4,
+  'A ticket number is drawn uniformly from the integers 1 through 20. The prize is the smaller of its number and 12.',
+  'Prizes 1 to 11 each have mass 1/20. Nine tickets receive 12.',
+  [
+    'Find the expected prize.',
+    'Add 1 through 11, then nine copies of 12 and divide by 20.',
+    174 / 20,
+    [6, 6.5, 8.1, 10.5],
   ],
-  "urv-h2-payment-variable": [
-    {
-      "question": "Loss X is exponential with mean 1400. Payment is Y=min(0.75 max(X-400,0),600). Calculate E[Y given Y>0]. Round your answer to four decimal places.",
-      "choices": [
-        "$343.4597$",
-        "$457.0460$",
-        "$600.0000$",
-        "$789.0512$",
-        "$1050.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Positive payment occurs exactly when X>400, with probability exp(-400/1400)=0.751477.",
-        "Using survival integration up to the final payment cap gives E[Y]=0.75(1400)[exp(-400/1400)-exp(-(400+600/0.75)/1400)]=343.45967.",
-        "The per-payment mean is E[Y]/P(Y>0)=457.045972."
-      ],
-      "feedback": {
-        "0": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "2": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "3": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean.",
-        "4": "Condition on positive payment by dividing the per-loss mean by its probability. The cap still reduces the conditional mean."
-      },
-      "skills": [
-        "exponential loss",
-        "capped payment",
-        "per-loss versus per-payment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: exponential loss, capped payment, per-loss versus per-payment.",
-        "Positive payment occurs exactly when X>400, with probability exp(-400/1400)=0.751477."
-      ],
-      "verification": {
-        "kind": "exp-payment",
-        "mu": 1400,
-        "d": 400,
-        "share": 0.75,
-        "cap": 600,
-        "target": "positive-mean"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h2-payment-variable:0",
-      "topicId": "urv-h2-payment-variable",
-      "family": "payment-per-payment"
-    },
-    {
-      "question": "A loss fraction X has probability 0.1 at 0 and 0.3 at 1. The remaining probability is spread uniformly over (0,1). Given X>0.5, calculate the probability X=1. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0000$",
-        "$0.3000$",
-        "$0.3333$",
-        "$0.5000$",
-        "$0.6120$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The continuous component has weight 0.6, so its mass above 0.5 is 0.3.",
-        "The conditioning event also includes the atom at 1; its total probability is 0.6.",
-        "Divide the atom mass by that total: 0.3/0.6=0.5."
-      ],
-      "feedback": {
-        "0": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "1": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "2": "The jump at 1 is positive probability. Include it in the condition instead of treating the full distribution as continuous.",
-        "4": "Recheck the setup and the requested quantity before evaluating the formula."
-      },
-      "skills": [
-        "CDF jumps",
-        "mixed distribution",
-        "conditional atom"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: CDF jumps, mixed distribution, conditional atom.",
-        "The continuous component has weight 0.6, so its mass above 0.5 is 0.3."
-      ],
-      "verification": {
-        "kind": "mixed-cdf",
-        "p0": 0.1,
-        "p1": 0.30000000000000004,
-        "cut": 0.5,
-        "target": "atom-conditional"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h2-payment-variable:1",
-      "topicId": "urv-h2-payment-variable",
-      "family": "cdf-atom-conditional"
-    }
+  [
+    'Find the chance that two independent plays have equal prizes.',
+    'Square the 11 small masses and the larger mass and add.',
+    92 / 400,
+    [0.05, 0.2025, 0.45, 0.0825],
   ],
-  "urv-h3-moments-loss-payment": [
-    {
-      "question": "A loss has exponential mean 800. The insurer pays Y=min(0.8 max(X-400,0),500). Calculate the variance of payment per loss. Round your answer to four decimal places.",
-      "choices": [
-        "$217.6514$",
-        "$44292.5869$",
-        "$47372.1239$",
-        "$91664.7108$",
-        "$409600.0000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "For 0<y<500, P(Y>y)=exp(-(400+y/0.8)/800). There is zero mass 0.393469 and a cap mass exp(-(400+500/0.8)/800).",
-        "Use E[Y]=the integral of P(Y>y), and E[Y²]=the integral of 2yP(Y>y), each over (0,500). These give 210.458041 and 91664.710821.",
-        "Subtract squared mean: Var(Y)=47372.123881."
-      ],
-      "feedback": {
-        "0": "Include the deductible and payment cap in both payment moments; scaling the original exponential variance omits these transformations.",
-        "1": "Include the deductible and payment cap in both payment moments; scaling the original exponential variance omits these transformations.",
-        "3": "Include the deductible and payment cap in both payment moments; scaling the original exponential variance omits these transformations.",
-        "4": "Include the deductible and payment cap in both payment moments; scaling the original exponential variance omits these transformations."
-      },
-      "skills": [
-        "survival moments",
-        "deductible and cap masses",
-        "payment variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: survival moments, deductible and cap masses, payment variance.",
-        "For 0<y<500, P(Y>y)=exp(-(400+y/0.8)/800). There is zero mass 0.393469 and a cap mass exp(-(400+500/0.8)/800)."
-      ],
-      "verification": {
-        "kind": "exp-payment",
-        "mu": 800,
-        "d": 400,
-        "share": 0.8,
-        "cap": 500,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h3-moments-loss-payment:0",
-      "topicId": "urv-h3-moments-loss-payment",
-      "family": "exponential-payment-variance"
-    },
-    {
-      "question": "X is uniform on (0,1500). Insurer payment is Y=min(0.75 max(X-300,0),750). Calculate Var(Y) per loss. Round your answer to four decimal places.",
-      "choices": [
-        "$278.3882$",
-        "$77500.0000$",
-        "$105468.7500$",
-        "$122500.0000$",
-        "$200000.0000$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Payment is zero through 300, grows at rate 0.75 until loss 1300, and then stays at the cap.",
-        "Integrating the linear region and including the cap mass gives E[Y]=350 and E[Y²]=200000.",
-        "The cap has probability 0.133333; it must contribute to both moments. Var(Y)=77500."
-      ],
-      "feedback": {
-        "0": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "2": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "3": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss.",
-        "4": "Compute the transformed payment moments, including its point masses, instead of scaling the variance of the original uniform loss."
-      },
-      "skills": [
-        "piecewise payment",
-        "cap mass",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: piecewise payment, cap mass, variance.",
-        "Payment is zero through 300, grows at rate 0.75 until loss 1300, and then stays at the cap."
-      ],
-      "verification": {
-        "kind": "uniform-payment",
-        "B": 1500,
-        "d": 300.0,
-        "share": 0.75,
-        "cap": 750.0,
-        "inflation": 1,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:urv-h3-moments-loss-payment:1",
-      "topicId": "urv-h3-moments-loss-payment",
-      "family": "uniform-payment-variance"
-    }
+);
+pair(
+  'urv-b2-binomial',
+  'Independent counts',
+  5,
+  'A car has four independent sensors, each faulty with probability 0.2. An inspection triggers if at least two are faulty.',
+  'Subtract the zero and one fault probabilities from one. The trigger probability is 1 − 0.8⁴ − 4 × 0.2 × 0.8³ = 0.1808.',
+  [
+    'Given a trigger, what is the chance exactly two are faulty?',
+    'There are six possible pairs. Divide their combined probability by the trigger probability.',
+    (6 * 0.04 * 0.64) / 0.1808,
+    [0.1536, 0.1808, 0.0256, 0.8],
   ],
-  "mrv-a1-joint-distributions": [
-    {
-      "question": "For x,y in {0,1,2}, the joint PMF is p(x,y)=k(x+2y+7), and it is zero elsewhere. Given X+Y≥2, calculate P(X>Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2222$",
-        "$0.3030$",
-        "$0.3111$",
-        "$0.7333$",
-        "$0.8333$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Normalizing all nine cells gives k=1/90.",
-        "The conditioning region consists of the cells with x+y≥2; their unnormalized weights total 66. Within that region, cells satisfying x>y have total weight 20.",
-        "The normalization constant cancels, so the conditional probability is 20/66=0.30303."
-      ],
-      "feedback": {
-        "0": "Enumerate the intersection with the conditioning region and normalize by that region, not the full joint table or its complement.",
-        "2": "Enumerate the intersection with the conditioning region and normalize by that region, not the full joint table or its complement.",
-        "3": "Enumerate the intersection with the conditioning region and normalize by that region, not the full joint table or its complement.",
-        "4": "Enumerate the intersection with the conditioning region and normalize by that region, not the full joint table or its complement."
-      },
-      "skills": [
-        "joint normalization",
-        "nonrectangular event",
-        "conditioning"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint normalization, nonrectangular event, conditioning.",
-        "Normalizing all nine cells gives k=1/90."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 7,
-        "target": "event"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-a1-joint-distributions:0",
-      "topicId": "mrv-a1-joint-distributions",
-      "family": "joint-table-event"
-    },
-    {
-      "question": "p(x,y)=k(x+2y+5) for x,y in {0,1,2}. Calculate Var(2X-1Y). Independence is not assumed. Round your answer to four decimal places.",
-      "choices": [
-        "$0.6806$",
-        "$1.0000$",
-        "$3.2778$",
-        "$3.3333$",
-        "$4.3333$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Normalize with k=1/72. Let T=2X-1Y and evaluate T in each joint cell.",
-        "Weighting those values gives E[T]=1 and E[T²]=4.333333.",
-        "Var(T)=E[T²]-(E[T])²=3.333333. Equivalently, include the signed covariance term in the linear-combination formula."
-      ],
-      "feedback": {
-        "0": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "1": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "2": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "4": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients."
-      },
-      "skills": [
-        "joint transformation",
-        "variance with covariance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint transformation, variance with covariance.",
-        "Normalize with k=1/72. Let T=2X-1Y and evaluate T in each joint cell."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 5,
-        "a": 2,
-        "b": -1,
-        "target": "linear-variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-a1-joint-distributions:1",
-      "topicId": "mrv-a1-joint-distributions",
-      "family": "joint-linear-variance"
-    }
+  [
+    'Find the expected number of faults given a trigger.',
+    'Remove the one-fault contribution from the unconditional mean 0.8, then condition.',
+    (0.8 - 0.4096) / 0.1808,
+    [0.8, 2, 2.4, 3.2],
   ],
-  "mrv-a2-conditional-distributions": [
-    {
-      "question": "A collection contains 6 class-A, 6 class-B, and 7 class-C files. Five are selected uniformly without replacement. X counts class-A files and Y counts class-B files in the sample. Given X=2, calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.2868$",
-        "$0.6213$",
-        "$0.7456$",
-        "$0.8284$",
-        "$1.3846$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Conditioning on X=2 leaves three sampled files drawn from the 13 non-A files, of which 6 are B.",
-        "The conditional Y distribution is hypergeometric with population 13, success count 6, and sample size 3.",
-        "Its variance is 3(6/13)(1-6/13)(13-3)/(13-1)=0.621302."
-      ],
-      "feedback": {
-        "0": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "2": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "3": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "4": "Change the sample size and population after conditioning, and retain the finite-population correction."
-      },
-      "skills": [
-        "condition a multivariate sample",
-        "hypergeometric variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: condition a multivariate sample, hypergeometric variance.",
-        "Conditioning on X=2 leaves three sampled files drawn from the 13 non-A files, of which 6 are B."
-      ],
-      "verification": {
-        "kind": "conditional-hypergeom",
-        "groups": [
-          6,
-          6,
-          7
-        ],
-        "n": 5,
-        "x": 2,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-a2-conditional-distributions:0",
-      "topicId": "mrv-a2-conditional-distributions",
-      "family": "conditional-hypergeom-variance"
-    },
-    {
-      "question": "For x,y in {0,1,2}, p(x,y)=k(x+2y+2), with k determined by normalization. Calculate Var(X given Y=2). Round your answer to four decimal places.",
-      "choices": [
-        "$-0.9932$",
-        "$0.6576$",
-        "$0.7619$",
-        "$1.0952$",
-        "$1.8571$"
-      ],
-      "answer": 1,
-      "solution": [
-        "On the Y=2 slice, the X weights are 6, 7, 8. Divide by their sum 21 to get the conditional PMF.",
-        "The conditional first and second moments are 1.095238 and 1.857143.",
-        "Conditional variance is 1.857143-(1.095238)²=0.657596."
-      ],
-      "feedback": {
-        "0": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "2": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "3": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "4": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean."
-      },
-      "skills": [
-        "conditional PMF",
-        "conditional moments",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional PMF, conditional moments, variance.",
-        "On the Y=2 slice, the X weights are 6, 7, 8. Divide by their sum 21 to get the conditional PMF."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 2,
-        "y": 2,
-        "target": "conditional-variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-a2-conditional-distributions:1",
-      "topicId": "mrv-a2-conditional-distributions",
-      "family": "joint-table-conditional-moment"
-    }
+);
+pair(
+  'urv-b3-geometric',
+  'Memorylessness',
+  4,
+  'Independent calls each produce a sale with probability 0.25. A rep has already made six unsuccessful calls.',
+  'The future waiting time starts afresh with failure probability 0.75 on each call.',
+  [
+    'What is the probability the first sale occurs on calls 9 through 11 inclusive?',
+    'Fail twice more, then succeed at least once in the following three calls.',
+    0.75 ** 2 * (1 - 0.75 ** 3),
+    [0.75 ** 2, 0.75 ** 3, 1 - 0.75 ** 3, 0.25],
   ],
-  "mrv-b1-joint-moments": [
-    {
-      "question": "An insured belongs permanently to class A with probability 0.5 and class B otherwise. Conditional on class, annual claim count N is Poisson with mean 2 for A or 7 for B. Calculate Var(N) for a randomly selected insured. Round your answer to four decimal places.",
-      "choices": [
-        "$4.5000$",
-        "$6.2500$",
-        "$10.7500$",
-        "$20.2500$",
-        "$26.5000$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Within-class variances equal their Poisson means, so E[Var(N given class)]=4.5.",
-        "The conditional means themselves vary: Var(E[N given class])=6.25.",
-        "Total variance adds these two components, giving 10.75. The unconditional mixture is not Poisson."
-      ],
-      "feedback": {
-        "0": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "1": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "3": "Average within-class variance alone misses the variation between class means; apply total variance.",
-        "4": "Average within-class variance alone misses the variation between class means; apply total variance."
-      },
-      "skills": [
-        "conditional moments",
-        "total variance",
-        "Poisson mixture"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional moments, total variance, Poisson mixture.",
-        "Within-class variances equal their Poisson means, so E[Var(N given class)]=4.5."
-      ],
-      "verification": {
-        "kind": "poisson-class",
-        "w": 0.5,
-        "rates": [
-          2,
-          7
-        ],
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-b1-joint-moments:0",
-      "topicId": "mrv-b1-joint-moments",
-      "family": "total-variance-mixture"
-    },
-    {
-      "question": "An insured is type A with probability 0.5, otherwise type B. Given type, claim counts X and Y in two years are independent Poisson variables, each with mean 1 for A or 5 for B. Calculate Cov(X,Y) without conditioning on type. Round your answer to four decimal places.",
-      "choices": [
-        "$-4.0000$",
-        "$0.0000$",
-        "$3.0000$",
-        "$4.0000$",
-        "$13.0000$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Conditional independence gives E[XY given type]=the squared class mean, but does not give unconditional independence.",
-        "E[XY]=13 and E[X]=E[Y]=3.",
-        "Cov(X,Y)=E[XY]-E[X]E[Y]=4."
-      ],
-      "feedback": {
-        "0": "The persistent class creates dependence across years after averaging over type. Use the cross moment or covariance of conditional means.",
-        "1": "The persistent class creates dependence across years after averaging over type. Use the cross moment or covariance of conditional means.",
-        "2": "The persistent class creates dependence across years after averaging over type. Use the cross moment or covariance of conditional means.",
-        "4": "The persistent class creates dependence across years after averaging over type. Use the cross moment or covariance of conditional means."
-      },
-      "skills": [
-        "conditional independence",
-        "mixed moment",
-        "latent covariance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional independence, mixed moment, latent covariance.",
-        "Conditional independence gives E[XY given type]=the squared class mean, but does not give unconditional independence."
-      ],
-      "verification": {
-        "kind": "poisson-class",
-        "w": 0.5,
-        "rates": [
-          1,
-          5
-        ],
-        "target": "covariance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-b1-joint-moments:1",
-      "topicId": "mrv-b1-joint-moments",
-      "family": "shared-class-covariance"
-    }
+  [
+    'At most three further calls are allowed, stopping on a sale. Find the expected number of further calls.',
+    'The first is certain. Calls two and three occur after one and two failures.',
+    1 + 0.75 + 0.75 ** 2,
+    [1.75, 2.25, 3, 4],
   ],
-  "mrv-b2-conditional-variance": [
-    {
-      "question": "For x,y in {0,1,2}, p(x,y)=k(x+2y+5), with k determined by normalization. Calculate Var(X given Y=1). Round your answer to four decimal places.",
-      "choices": [
-        "$-0.9699$",
-        "$0.6597$",
-        "$0.7500$",
-        "$1.0833$",
-        "$1.8333$"
-      ],
-      "answer": 1,
-      "solution": [
-        "On the Y=1 slice, the X weights are 7, 8, 9. Divide by their sum 24 to get the conditional PMF.",
-        "The conditional first and second moments are 1.083333 and 1.833333.",
-        "Conditional variance is 1.833333-(1.083333)²=0.659722."
-      ],
-      "feedback": {
-        "0": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "2": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "3": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean.",
-        "4": "Normalize the conditioning slice before computing both moments, then subtract the squared conditional mean."
-      },
-      "skills": [
-        "conditional PMF",
-        "conditional moments",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: conditional PMF, conditional moments, variance.",
-        "On the Y=1 slice, the X weights are 7, 8, 9. Divide by their sum 24 to get the conditional PMF."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 5,
-        "y": 1,
-        "target": "conditional-variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-b2-conditional-variance:0",
-      "topicId": "mrv-b2-conditional-variance",
-      "family": "joint-table-conditional-moment"
-    },
-    {
-      "question": "A collection contains 5 class-A, 8 class-B, and 5 class-C files. Five are selected uniformly without replacement. X counts class-A files and Y counts class-B files in the sample. Given X=2, calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$0.3641$",
-        "$0.5917$",
-        "$0.7101$",
-        "$0.7890$",
-        "$1.8462$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Conditioning on X=2 leaves three sampled files drawn from the 13 non-A files, of which 8 are B.",
-        "The conditional Y distribution is hypergeometric with population 13, success count 8, and sample size 3.",
-        "Its variance is 3(8/13)(1-8/13)(13-3)/(13-1)=0.591716."
-      ],
-      "feedback": {
-        "0": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "2": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "3": "Change the sample size and population after conditioning, and retain the finite-population correction.",
-        "4": "Change the sample size and population after conditioning, and retain the finite-population correction."
-      },
-      "skills": [
-        "condition a multivariate sample",
-        "hypergeometric variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: condition a multivariate sample, hypergeometric variance.",
-        "Conditioning on X=2 leaves three sampled files drawn from the 13 non-A files, of which 8 are B."
-      ],
-      "verification": {
-        "kind": "conditional-hypergeom",
-        "groups": [
-          5,
-          8,
-          5
-        ],
-        "n": 5,
-        "x": 2,
-        "target": "variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-b2-conditional-variance:1",
-      "topicId": "mrv-b2-conditional-variance",
-      "family": "conditional-hypergeom-variance"
-    }
+);
+pair(
+  'urv-b4-negative-binomial',
+  'Failures before a target',
+  5,
+  'Submissions are accepted independently with probability 0.4. A project ends on its fourth acceptance. Two acceptances occurred in the first five submissions.',
+  'The project now needs two more successes. Model only the remaining submissions.',
+  [
+    'Find the probability that submission nine ends the project.',
+    'Choose one success among the next three and require success on the fourth.',
+    3 * 0.4 ** 2 * 0.6 ** 2,
+    [0.0576, 0.3456, 0.2592, 0.4],
   ],
-  "mrv-c1-covariance": [
-    {
-      "question": "X and Y have joint PMF p(x,y)=k(x+2y+2) for x,y in {0,1,2}. Calculate their correlation coefficient. Round your answer to four decimal places.",
-      "choices": [
-        "$-0.0920$",
-        "$-0.0572$",
-        "$-0.0356$",
-        "$0.0000$",
-        "$0.0572$"
-      ],
-      "answer": 1,
-      "solution": [
-        "Normalize the nine weights: k=1/45. Joint summation gives E[X]=1.133333, E[Y]=1.266667, E[XY]=1.4.",
-        "The marginal variances are 0.648889 and 0.595556, and covariance is E[XY]-E[X]E[Y]=-0.035556.",
-        "Correlation is covariance divided by √(Var(X)Var(Y)), giving -0.057195."
-      ],
-      "feedback": {
-        "0": "Use the joint cross moment and both marginal standard deviations. Do not assume independence from the form of the support.",
-        "2": "Use the joint cross moment and both marginal standard deviations. Do not assume independence from the form of the support.",
-        "3": "Use the joint cross moment and both marginal standard deviations. Do not assume independence from the form of the support.",
-        "4": "Use the joint cross moment and both marginal standard deviations. Do not assume independence from the form of the support."
-      },
-      "skills": [
-        "joint mixed moment",
-        "marginal variances",
-        "correlation"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint mixed moment, marginal variances, correlation.",
-        "Normalize the nine weights: k=1/45. Joint summation gives E[X]=1.133333, E[Y]=1.266667, E[XY]=1.4."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 2,
-        "target": "correlation"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-c1-covariance:0",
-      "topicId": "mrv-c1-covariance",
-      "family": "joint-covariance"
-    },
-    {
-      "question": "p(x,y)=k(x+2y+7) for x,y in {0,1,2}. Calculate Var(2X-1Y). Independence is not assumed. Round your answer to four decimal places.",
-      "choices": [
-        "$0.6756$",
-        "$1.0000$",
-        "$3.2978$",
-        "$3.3333$",
-        "$4.3333$"
-      ],
-      "answer": 3,
-      "solution": [
-        "Normalize with k=1/90. Let T=2X-1Y and evaluate T in each joint cell.",
-        "Weighting those values gives E[T]=1 and E[T²]=4.333333.",
-        "Var(T)=E[T²]-(E[T])²=3.333333. Equivalently, include the signed covariance term in the linear-combination formula."
-      ],
-      "feedback": {
-        "0": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "1": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "2": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients.",
-        "4": "The joint law can imply dependence. Use direct cell moments or include covariance, with the sign of the product of coefficients."
-      },
-      "skills": [
-        "joint transformation",
-        "variance with covariance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint transformation, variance with covariance.",
-        "Normalize with k=1/90. Let T=2X-1Y and evaluate T in each joint cell."
-      ],
-      "verification": {
-        "kind": "joint-grid",
-        "c": 7,
-        "a": 2,
-        "b": -1,
-        "target": "linear-variance"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-c1-covariance:1",
-      "topicId": "mrv-c1-covariance",
-      "family": "joint-linear-variance"
-    }
+  [
+    'What is the variance of the total number of submissions given this history?',
+    'The first five are fixed. Add two independent geometric variances.',
+    (2 * 0.6) / 0.16,
+    [3.75, 5, 10, 15],
   ],
-  "mrv-d1-order-statistics": [
-    {
-      "question": "5 independent observations are uniform on (0,12). Let U and V be their minimum and maximum. Calculate P(V-U<3). Round your answer to four decimal places.",
-      "choices": [
-        "$0.0010$",
-        "$0.0039$",
-        "$0.0156$",
-        "$0.0195$",
-        "$0.9844$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The joint min–max density is n(n-1)(v-u)^(n-2)/12^5 on 0<u<v<12.",
-        "Integrate over the band v-u<3. Equivalently, integrate the range density n(n-1)r^(n-2)(12-r)/12^5 from 0 to 3.",
-        "The result is n(3/12)^(n-1)-(n-1)(3/12)^n=0.015625."
-      ],
-      "feedback": {
-        "0": "A short range can lie anywhere inside the support. Integrate the min–max band instead of forcing every value into one fixed interval.",
-        "1": "A short range can lie anywhere inside the support. Integrate the min–max band instead of forcing every value into one fixed interval.",
-        "3": "A short range can lie anywhere inside the support. Integrate the min–max band instead of forcing every value into one fixed interval.",
-        "4": "A short range can lie anywhere inside the support. Integrate the min–max band instead of forcing every value into one fixed interval."
-      },
-      "skills": [
-        "joint order statistics",
-        "integration over a band"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: joint order statistics, integration over a band.",
-        "The joint min–max density is n(n-1)(v-u)^(n-2)/12^5 on 0<u<v<12."
-      ],
-      "verification": {
-        "kind": "order-uniform",
-        "n": 5,
-        "B": 12,
-        "r": 3,
-        "target": "range"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-d1-order-statistics:0",
-      "topicId": "mrv-d1-order-statistics",
-      "family": "order-range"
-    },
-    {
-      "question": "7 independent observations are uniform on (0,1). Their minimum is known to exceed 0.2. Calculate the probability that their third-smallest observation is at most 0.6. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0078$",
-        "$0.5000$",
-        "$0.7734$",
-        "$0.9037$",
-        "$0.9922$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Given all observations exceed 0.2, they remain independent uniform variables on (0.2,1). Each is at most 0.6 with conditional probability (0.6-0.2)/(1-0.2)=0.5.",
-        "The third-smallest is below the threshold exactly when at least three of the observations are below it.",
-        "Sum the binomial probabilities from 3 through 7; the result is 0.773437."
-      ],
-      "feedback": {
-        "0": "First condition the individual support, then translate the rank event into a binomial count rather than a maximum or at-least-one event.",
-        "1": "First condition the individual support, then translate the rank event into a binomial count rather than a maximum or at-least-one event.",
-        "3": "First condition the individual support, then translate the rank event into a binomial count rather than a maximum or at-least-one event.",
-        "4": "First condition the individual support, then translate the rank event into a binomial count rather than a maximum or at-least-one event."
-      },
-      "skills": [
-        "condition order statistics",
-        "rank-to-count conversion",
-        "binomial tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: condition order statistics, rank-to-count conversion, binomial tail.",
-        "Given all observations exceed 0.2, they remain independent uniform variables on (0.2,1). Each is at most 0.6 with conditional probability (0.6-0.2)/(1-0.2)=0.5."
-      ],
-      "verification": {
-        "kind": "order-uniform",
-        "n": 7,
-        "rank": 3,
-        "a": 0.2,
-        "b": 0.6,
-        "target": "conditional-rank"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-d1-order-statistics:1",
-      "topicId": "mrv-d1-order-statistics",
-      "family": "order-rank-conditional"
-    }
+);
+pair(
+  'urv-b5-hypergeometric',
+  'Finite samples',
+  5,
+  'A box contains 4 damaged and 8 sound parts. Five are sampled uniformly without replacement.',
+  'There are 792 equally likely samples. Exactly zero damaged has 56 samples and exactly one has 4 × 70 = 280.',
+  [
+    'Given a damaged part was found, what is the chance at least two were found?',
+    'Remove both low counts from the numerator and only zero from the denominator.',
+    456 / 736,
+    [456 / 792, 280 / 736, 736 / 792, 0.5],
   ],
-  "mrv-e1-linear-combinations": [
-    {
-      "question": "Independent normal X and Y have means 100 and 35. SD(X)=8. The variance of X+Y is 89. Calculate P(X-2Y>42.80624847). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1587$",
-        "$0.2126$",
-        "$0.4689$",
-        "$0.8413$",
-        "$1.0000$"
-      ],
-      "answer": 0,
-      "solution": [
-        "Independence gives Var(Y)=Var(X+Y)-Var(X)=89-64=25.",
-        "X-2Y is exactly normal with mean 30 and SD √(64+4×25)=12.806248.",
-        "The standardized threshold is 1, so the upper-tail probability is 1-Φ(1)=0.158655."
-      ],
-      "feedback": {
-        "1": "Recheck the setup and the requested quantity before evaluating the formula.",
-        "2": "Use signed coefficients in the mean and squared coefficients in the independent variance, then standardize with SD.",
-        "3": "Use signed coefficients in the mean and squared coefficients in the independent variance, then standardize with SD.",
-        "4": "Use signed coefficients in the mean and squared coefficients in the independent variance, then standardize with SD."
-      },
-      "skills": [
-        "infer a component variance",
-        "exact normal linear combination",
-        "tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: infer a component variance, exact normal linear combination, tail.",
-        "Independence gives Var(Y)=Var(X+Y)-Var(X)=89-64=25."
-      ],
-      "verification": {
-        "kind": "normal-combination",
-        "muX": 100,
-        "muY": 35,
-        "sdX": 8,
-        "sdY": 5,
-        "a": 1,
-        "b": -2,
-        "t": 42.8062484748657,
-        "target": "tail"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-e1-linear-combinations:0",
-      "topicId": "mrv-e1-linear-combinations",
-      "family": "normal-combination-infer"
-    },
-    {
-      "question": "Independent claim counts X and Y are Poisson with means 0.8 and 1.25. A branch statistic is T=2X+Y. Calculate P(T≤5). Round your answer to four decimal places.",
-      "choices": [
-        "$0.1131$",
-        "$0.1287$",
-        "$0.8869$",
-        "$0.9304$",
-        "$0.9816$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Independence gives joint masses exp(-(0.8+1.25))0.8^x 1.25^y/(x!y!). The weighted statistic is not generally Poisson.",
-        "Enumerate x=0 through 2; for each x sum y=0 through 5-2x.",
-        "The sum of all qualifying joint masses is 0.886899."
-      ],
-      "feedback": {
-        "0": "The coefficient 2 changes support jumps. Enumerate qualifying joint outcomes instead of assuming a Poisson law with a scaled mean.",
-        "1": "The coefficient 2 changes support jumps. Enumerate qualifying joint outcomes instead of assuming a Poisson law with a scaled mean.",
-        "3": "The coefficient 2 changes support jumps. Enumerate qualifying joint outcomes instead of assuming a Poisson law with a scaled mean.",
-        "4": "The coefficient 2 changes support jumps. Enumerate qualifying joint outcomes instead of assuming a Poisson law with a scaled mean."
-      },
-      "skills": [
-        "discrete convolution",
-        "weighted support",
-        "independence"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: discrete convolution, weighted support, independence.",
-        "Independence gives joint masses exp(-(0.8+1.25))0.8^x 1.25^y/(x!y!). The weighted statistic is not generally Poisson."
-      ],
-      "verification": {
-        "kind": "poisson-weighted",
-        "a": 0.8,
-        "b": 1.25,
-        "limit": 5
-      },
-      "level": "challenge",
-      "id": "exam:mrv-e1-linear-combinations:1",
-      "topicId": "mrv-e1-linear-combinations",
-      "family": "poisson-weighted-sum"
-    }
+  [
+    'If the sample contains fewer than two damaged parts, find the probability the next uniformly drawn part is damaged.',
+    'Weight 4/7 and 3/7 by 56/336 and 280/336.',
+    19 / 42,
+    [1 / 3, 4 / 7, 3 / 7, 1 / 2],
   ],
-  "mrv-e2-linear-moments": [
-    {
-      "question": "Independent X,Y have means 10,16 and variances 6,10, respectively. For T=2X-3Y+5, calculate E[T²]. Round your answer to four decimal places.",
-      "choices": [
-        "$114.0000$",
-        "$139.0000$",
-        "$511.0000$",
-        "$529.0000$",
-        "$643.0000$"
-      ],
-      "answer": 4,
-      "solution": [
-        "Linearity gives E[T]=2(10)-3(16)+5=-23.",
-        "Independence gives Var(T)=4(6)+9(10)=114; the constant contributes zero variance.",
-        "E[T²]=Var(T)+(E[T])²=114+529=643."
-      ],
-      "feedback": {
-        "0": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "1": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "2": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance.",
-        "3": "The second raw moment includes both variance and squared mean; use squared coefficients only for variance."
-      },
-      "skills": [
-        "linear expectation",
-        "independent variance",
-        "raw second moment"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: linear expectation, independent variance, raw second moment.",
-        "Linearity gives E[T]=2(10)-3(16)+5=-23."
-      ],
-      "verification": {
-        "kind": "linear-moments",
-        "mx": 10,
-        "my": 16,
-        "vx": 6,
-        "vy": 10,
-        "a": 2,
-        "b": -3,
-        "shift": 5,
-        "target": "second"
-      },
-      "level": "challenge",
-      "id": "exam:mrv-e2-linear-moments:0",
-      "topicId": "mrv-e2-linear-moments",
-      "family": "linear-second-moment"
-    },
-    {
-      "question": "X1,…,X16 are independent with common mean 40 and SD 12. An independent random surcharge C has variance 4. Define Y as their sample mean plus the same single surcharge C. Calculate Var(Y). Round your answer to four decimal places.",
-      "choices": [
-        "$3.6056$",
-        "$9.0156$",
-        "$9.2500$",
-        "$13.0000$",
-        "$148.0000$"
-      ],
-      "answer": 3,
-      "solution": [
-        "The sample mean variance is 144/16.",
-        "The independent surcharge is added once, so its full variance 4 is added; it is not averaged over 16 observations.",
-        "The total variance is 144/16+4=13."
-      ],
-      "feedback": {
-        "0": "Distinguish averaging independent observations from adding one common random surcharge; the surcharge variance does not shrink with sample size.",
-        "1": "Distinguish averaging independent observations from adding one common random surcharge; the surcharge variance does not shrink with sample size.",
-        "2": "Distinguish averaging independent observations from adding one common random surcharge; the surcharge variance does not shrink with sample size.",
-        "4": "Distinguish averaging independent observations from adding one common random surcharge; the surcharge variance does not shrink with sample size."
-      },
-      "skills": [
-        "sample mean",
-        "independent random shift",
-        "variance"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: sample mean, independent random shift, variance.",
-        "The sample mean variance is 144/16."
-      ],
-      "verification": {
-        "kind": "sample-shift",
-        "n": 16,
-        "sigma": 12,
-        "varC": 4
-      },
-      "level": "challenge",
-      "id": "exam:mrv-e2-linear-moments:1",
-      "topicId": "mrv-e2-linear-moments",
-      "family": "sample-mean-random-shift"
-    }
+);
+pair(
+  'urv-b6-poisson',
+  'Poisson thinning',
+  5,
+  'Each day a Poisson number of calls with mean 5 is logged. Independently, each call is marked urgent with probability 0.2.',
+  'Urgent and ordinary counts are independent Poisson variables with means 1 and 4 by independent classification.',
+  [
+    'What is the probability at least one urgent call arrives and no ordinary call arrives?',
+    'Multiply the complementary urgent probability by the ordinary zero probability.',
+    (1 - E(-1)) * E(-4),
+    [E(-5), E(-4), E(-1), 0.2],
   ],
-  "mrv-f1-central-limit-theorem": [
-    {
-      "question": "Each of 125 independent identical policies has no claim with probability 0.7 and one claim otherwise. Conditional severity is uniform on (0,1000). Payment is the positive excess over 200. Using the CLT, approximate the probability total payment exceeds 15436.27705519. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0000$",
-        "$0.0200$",
-        "$0.0668$",
-        "$0.4466$",
-        "$0.9332$"
-      ],
-      "answer": 2,
-      "solution": [
-        "Compute per-policy moments before approximating: mean μ=96 and variance σ²=41984, including no-claim policies.",
-        "The total has mean 12000 and SD √(125×41984)=2290.85137.",
-        "The standardized threshold is about 1.5, so the approximate upper tail is 0.066807. This is a continuous-payment model, so no unit-lattice continuity correction is used."
-      ],
-      "feedback": {
-        "0": "First derive the per-policy payment moments, then use total SD equal to individual SD times the square root of the number of policies.",
-        "1": "First derive the per-policy payment moments, then use total SD equal to individual SD times the square root of the number of policies.",
-        "3": "First derive the per-policy payment moments, then use total SD equal to individual SD times the square root of the number of policies.",
-        "4": "First derive the per-policy payment moments, then use total SD equal to individual SD times the square root of the number of policies."
-      },
-      "skills": [
-        "insurance mixture moments",
-        "CLT for an aggregate",
-        "standardization"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: insurance mixture moments, CLT for an aggregate, standardization.",
-        "Compute per-policy moments before approximating: mean μ=96 and variance σ²=41984, including no-claim policies."
-      ],
-      "verification": {
-        "kind": "clt-payment",
-        "n": 125,
-        "p": 0.30000000000000004,
-        "B": 1000,
-        "d": 200,
-        "threshold": 15436.277055186327
-      },
-      "level": "challenge",
-      "id": "exam:mrv-f1-central-limit-theorem:0",
-      "topicId": "mrv-f1-central-limit-theorem",
-      "family": "clt-payment-tail"
-    },
-    {
-      "question": "160 independent policies each have probability 0.4 of a claim. Use a normal approximation with continuity correction to calculate the probability at least 72 policies have a claim. Round your answer to four decimal places.",
-      "choices": [
-        "$0.0851$",
-        "$0.0984$",
-        "$0.1131$",
-        "$0.4226$",
-        "$0.8869$"
-      ],
-      "answer": 2,
-      "solution": [
-        "The count mean is 64 and SD is √(160×0.4×0.6)=6.196773.",
-        "At least 72 for an integer count becomes the normal event above 71.5. The standardized boundary is 1.210307.",
-        "The approximate probability is 1-Φ(z)=0.11308."
-      ],
-      "feedback": {
-        "0": "Use the lower half-unit boundary for an at-least tail and standardize using SD rather than variance.",
-        "1": "Use the lower half-unit boundary for an at-least tail and standardize using SD rather than variance.",
-        "3": "Use the lower half-unit boundary for an at-least tail and standardize using SD rather than variance.",
-        "4": "Use the lower half-unit boundary for an at-least tail and standardize using SD rather than variance."
-      },
-      "skills": [
-        "binomial normal approximation",
-        "continuity correction",
-        "tail"
-      ],
-      "designBasis": "Original exercises using May 2026 syllabus outcomes and official sample-question reasoning styles",
-      "hints": [
-        "Break the solution into: binomial normal approximation, continuity correction, tail.",
-        "The count mean is 64 and SD is √(160×0.4×0.6)=6.196773."
-      ],
-      "verification": {
-        "kind": "clt-binomial",
-        "n": 160,
-        "p": 0.4,
-        "k": 72
-      },
-      "level": "challenge",
-      "id": "exam:mrv-f1-central-limit-theorem:1",
-      "topicId": "mrv-f1-central-limit-theorem",
-      "family": "clt-binomial-correction"
-    }
-  ]
-};
+  [
+    'Given there are exactly two urgent calls, what is the expected square of the total count?',
+    'The conditional total has mean 6 and variance 4. Add the variance to the squared mean.',
+    40,
+    [25, 30, 36, 42],
+  ],
+);
+pair(
+  'urv-c1-continuous-uniform',
+  'Distance from a target',
+  4,
+  'A bus comes uniformly between 8:00 and 8:30. A commuter arrives at 8:10. Let D be the absolute difference in arrival times, in minutes.',
+  'Measure minutes from 8:00. The event D ≤ d is the interval from 10 − d to 10 + d clipped to [0,30].',
+  [
+    'Find the 80th percentile of D.',
+    'The interval must be 24 minutes long. Its lower end is clipped at zero, so 10 + d = 24.',
+    14,
+    [8, 10, 12, 16],
+  ],
+  [
+    'Find the expected absolute difference.',
+    'Integrate distance on each side of 10. The two triangles have areas 50 and 200. Divide by 30.',
+    250 / 30,
+    [5, 7.5, 10, 15],
+  ],
+);
+pair(
+  'urv-c2-exponential',
+  'Competing clocks',
+  5,
+  'Two independent pumps have exponential lifetimes with means 6 and 12 years. Both are currently operational.',
+  'The chance both survive t years is the product of the survival functions, exp(−t/4).',
+  [
+    'Find the median time to the first failure.',
+    'Set the joint survival to 0.5 and solve for time.',
+    4 * L(2),
+    [4, 6 * L(2), 9 * L(2), 12 * L(2)],
+  ],
+  [
+    'Find the expected time until both have failed.',
+    'The maximum plus the minimum equals the sum. Subtract the mean minimum of 4 from 18.',
+    14,
+    [4, 9, 12, 18],
+  ],
+);
+pair(
+  'urv-c3-gamma',
+  'Gamma process',
+  5,
+  'Arrivals follow a Poisson process of rate 2 per hour. T is the waiting time to arrival three.',
+  'T is gamma with shape 3 and rate 2. Its survival at t equals the probability of at most two arrivals by t.',
+  [
+    'Calculate the chance T is between one and two hours.',
+    'Subtract survival at 2 from survival at 1 using Poisson means 4 and 2.',
+    5 * E(-2) - 13 * E(-4),
+    [5 * E(-2), 13 * E(-4), E(-2), 0.5],
+  ],
+  [
+    'Find the second moment of T in hours squared.',
+    'Add the variance 3/4 to the squared mean (3/2)².',
+    3,
+    [0.75, 1.5, 2.25, 4.5],
+  ],
+);
+pair(
+  'urv-c4-beta',
+  'Beta moments',
+  5,
+  'A policy’s claim probability P has a beta distribution with mean 0.4 and variance 0.04. Two yearly claim indicators are independent conditional on P.',
+  'The second moment of P is 0.04 + 0.16 = 0.20. This is the probability of claims in both years.',
+  [
+    'Given a claim in year one, find the chance of a claim in year two.',
+    'Divide the joint probability by the first-year marginal.',
+    0.2 / 0.4,
+    [0.16, 0.2, 0.4, 0.6],
+  ],
+  [
+    'Find the probability of a claim in exactly one year.',
+    'Each order contributes E[P] − E[P²]. Add both orders.',
+    2 * (0.4 - 0.2),
+    [0.2, 0.24, 0.48, 0.6],
+  ],
+);
+pair(
+  'urv-c5-normal',
+  'Symmetry and scale',
+  5,
+  'A normal reading has 15.8655% of its mass below 40 and the same fraction above 64. Use Φ(−1) = 0.158655 and treat these as the z = −1 and z = 1 cutoffs.',
+  'The midpoint is 52 and one standard deviation is 12.',
+  [
+    'Using Φ(1.5) = 0.933193, find the chance the reading lies between 34 and 64.',
+    'Subtract Φ(−1.5) from Φ(1).',
+    0.841345 - 0.066807,
+    [0.68269, 0.866386, 0.841345, 0.933193],
+  ],
+  [
+    'For four independent readings, find the chance their average exceeds 58.',
+    'The average has standard deviation 6. The threshold is one standard deviation above 52.',
+    0.158655,
+    [0.30854, 0.5, 0.841345, 0.02275],
+  ],
+);
+pair(
+  'urv-d1-conditional-discrete',
+  'Select by severity',
+  5,
+  'A claim count N takes values 0, 1, 2, 3 with probabilities 0.4, 0.3, 0.2, 0.1. Each claim independently causes an audit with probability 0.5.',
+  'For n claims, no audit has probability 0.5ⁿ. The masses of audited accounts for n = 1, 2, 3 are 0.15, 0.15 and 0.0875.',
+  [
+    'Find the expected count given at least one audit.',
+    'Divide the weighted count sum by 0.3875.',
+    0.7125 / 0.3875,
+    [1, 1.5, 2, 2.25],
+  ],
+  [
+    'Given no audit, find the chance of a positive count.',
+    'Remove the 0.4 zero-count mass from the no-audit mass before dividing.',
+    0.2125 / 0.6125,
+    [0.4, 0.6, 0.2125, 0.3875],
+  ],
+);
+pair(
+  'urv-d2-conditional-continuous',
+  'Truncate a density',
+  5,
+  'The fraction X recovered has density 3x² on (0,1). A report is filed only when X exceeds 0.5.',
+  'Integration gives F(x) = x³. Reports represent 1 − 0.5³ = 0.875 of all cases.',
+  [
+    'Find the median recovery among reports.',
+    'Set the unconditional CDF to 0.125 + 0.875/2 and take its cube root.',
+    Math.cbrt(0.5625),
+    [0.5625, 0.75, 0.7937, 0.875],
+  ],
+  [
+    'Given a report, find the expected reciprocal of recovery.',
+    'Integrate 3x from 0.5 to 1 and divide by 0.875.',
+    1.125 / 0.875,
+    [0.875, 1, 1.125, 1.5],
+  ],
+);
+pair(
+  'urv-e1-expected-value',
+  'Expected net reward',
+  4,
+  'A fair die is rolled once. On 1 or 2 the player may pay 1 to replace the outcome with a fresh roll. The final face value is paid in cash.',
+  'Replacing a roll has expected net value 3.5 − 1 = 2.5. A risk-neutral player replaces both 1 and 2.',
+  [
+    'Under this strategy, find expected net winnings.',
+    'Average 2.5, 2.5, 3, 4, 5 and 6.',
+    23 / 6,
+    [3.5, 4, 25 / 6, 4.5],
+  ],
+  [
+    'What replacement fee would make a risk-neutral player indifferent on a 2?',
+    'Equate 3.5 minus the fee with keeping 2.',
+    1.5,
+    [0.5, 1, 2, 2.5],
+  ],
+);
+pair(
+  'urv-e2-moments',
+  'Recover central moments',
+  4,
+  'A random amount X satisfies E[(X − 2)²] = 13 and E[(X − 4)²] = 5.',
+  'Subtract the expanded equations. The second moments cancel and 4E[X] − 12 = 8 gives E[X] = 5.',
+  ['Find E[X²].', 'Substitute back into the first equation to get 13 + 20 − 4.', 29, [4, 13, 25, 33]],
+  [
+    'Find the minimum of E[(X − c)²] over all constants c.',
+    'Use c = 5. Subtract the squared bias (5 − 4)² from 5.',
+    4,
+    [1, 5, 9, 25],
+  ],
+);
+pair(
+  'urv-e3-mode-median-percentiles',
+  'Quantile transform',
+  4,
+  'A loss has CDF F(x) = x²/100 on [0,10]. A policy pays the excess over 3, capped at 5.',
+  'The loss quantile is 10√p. Apply the increasing payment rule, with a floor at zero and a ceiling at five.',
+  [
+    'Find the interquartile range of payments.',
+    'At p = 0.25 payment is 2. At p = 0.75 the cap binds.',
+    3,
+    [2, 3.6603, 5, 6.6603],
+  ],
+  [
+    'What fraction of payments, including zeros, equal the maximum?',
+    'Losses at least 8 reach the cap. Use 1 − F(8).',
+    0.36,
+    [0.09, 0.25, 0.64, 0.75],
+  ],
+);
+pair(
+  'urv-f1-variance',
+  'Shared random amount',
+  4,
+  'A random quote X has variance 9. Two reports use 2X + 5 and 3X − 1 for the same quote.',
+  'Combine coefficients of the shared quote before squaring. Constants have zero variance.',
+  [
+    'Find the variance of the difference between reports.',
+    'The coefficient difference is −1. Square it and multiply by 9.',
+    9,
+    [1, 36, 45, 117],
+  ],
+  [
+    'Find the variance of their average.',
+    'The average has coefficient 2.5 on X.',
+    56.25,
+    [22.5, 29.25, 45, 225],
+  ],
+);
+pair(
+  'urv-f2-standard-deviation',
+  'Infer spread',
+  4,
+  'Independent X and Y have standard deviations in the ratio 3 to 4. The standard deviation of their sum is 20.',
+  'Write the deviations as 3k and 4k. The sum variance is 25k² = 400, so k = 4.',
+  [
+    'Find the standard deviation of 2X − Y.',
+    'Square the scaled deviations, add and take the square root.',
+    S(24 ** 2 + 16 ** 2),
+    [8, 20, 32, 40],
+  ],
+  [
+    'Find the standard deviation of the average of nine independent copies of Y.',
+    'The deviation of Y is 16. Divide by the square root of 9.',
+    16 / 3,
+    [16 / 9, 4, 16, 48],
+  ],
+);
+pair(
+  'urv-f3-coefficient-variation',
+  'Relative dispersion',
+  5,
+  'Individual independent losses have mean 40 and coefficient of variation 1.5. The sum of nine losses incurs one additional fixed charge of 40.',
+  'Each SD is 60. The sum has SD 180 and the charge changes only its mean, to 400.',
+  ['Find the coefficient of variation after the charge.', 'Divide 180 by 400.', 0.45, [0.15, 0.5, 1.35, 1.5]],
+  [
+    'What total fixed charge instead of 40 would give a coefficient of variation of 0.4?',
+    'The target mean is 180/0.4. Subtract the unadjusted mean 360.',
+    90,
+    [40, 50, 180, 450],
+  ],
+);
+pair(
+  'urv-g1-deductibles',
+  'Ordinary versus franchise',
+  5,
+  'Loss amounts are 50, 150 or 400 with probabilities 0.5, 0.3 and 0.2. Compare an ordinary deductible of 100 with a franchise deductible of 100 that pays the whole loss above 100.',
+  'Ordinary payments are 0, 50 and 300. Franchise payments are 0, 150 and 400.',
+  [
+    'Find the increase in expected payment per loss under the franchise.',
+    'A difference of 100 occurs on half of all losses.',
+    50,
+    [25, 75, 100, 125],
+  ],
+  [
+    'Find the expected ordinary payment given a positive payment.',
+    'Divide 0.3 × 50 + 0.2 × 300 by 0.5.',
+    150,
+    [75, 100, 175, 250],
+  ],
+);
+pair(
+  'urv-g2-coinsurance',
+  'Layered shares',
+  5,
+  'An insurer pays 60% of loss between 100 and 500 and 90% of the layer above 500. It pays nothing below 100.',
+  'The middle layer contributes at most 0.60 × 400 = 240. Only excess over 500 earns the higher share.',
+  [
+    'A payment is 420. Recover the loss.',
+    'The last layer contributes 180, requiring an additional 200 of loss.',
+    700,
+    [560, 600, 650, 800],
+  ],
+  [
+    'For a uniform loss on [0,1000], find the mean payment per loss.',
+    'The middle layer gives area 400 × 240/2 and the upper trapezoid gives 500 × (240 + 690)/2. Divide by 1000.',
+    280.5,
+    [240, 270, 300, 345],
+  ],
+);
+pair(
+  'urv-g3-benefit-limits',
+  'Cap a survival curve',
+  5,
+  'A loss is exponential with mean 500. A policy pays the loss up to a limit L. Exactly one quarter of losses reach that limit.',
+  'The cap probability is exp(−L/500) = 0.25. Thus L = 500 ln 4.',
+  [
+    'Find the expected payment.',
+    'Integrate the survival function to L, giving 500 times one minus the cap probability.',
+    375,
+    [125, 250, 500, 500 * L(4)],
+  ],
+  [
+    'Find the amount by which the limit must increase to halve the cap probability.',
+    'The additional layer must multiply survival by one half.',
+    500 * L(2),
+    [125, 250, 500, 500 * L(4)],
+  ],
+);
+pair(
+  'urv-g4-inflation',
+  'Index the deductible',
+  5,
+  'Loss is uniform on [0,800]. Next year all losses rise 25%. The current ordinary deductible is 200.',
+  'The new loss range is [0,1000]. At deductible d the annual mean per loss is (1000 − d)² / 2000.',
+  [
+    'Find the new deductible preserving the current probability of a positive payment.',
+    'Keep the same deductible percentile, 200/800.',
+    250,
+    [200, 225, 300, 400],
+  ],
+  [
+    'If the deductible stays fixed, find the increase in mean payment per loss.',
+    'Subtract the old triangle area per unit 600²/1600 from 800²/2000.',
+    95,
+    [56.25, 80, 100, 120],
+  ],
+);
+pair(
+  'urv-h1-loss-variable',
+  'Frequency and severity',
+  4,
+  'There is a 70% chance of no annual loss. Otherwise the annual loss is uniform between 200 and 600.',
+  'Keep the atom at zero. The positive part has mean 400 and weight 0.3.',
+  [
+    'Find the 85th percentile of annual loss.',
+    'The 85th percentile is halfway through the upper 30% of the population.',
+    400,
+    [0, 120, 340, 540],
+  ],
+  [
+    'Find the annual expectation of loss limited to 400.',
+    'Within the positive part, half average 300 and half pay 400. Multiply by 0.3.',
+    105,
+    [90, 120, 300, 350],
+  ],
+);
+pair(
+  'urv-h2-payment-variable',
+  'Policy payout atoms',
+  5,
+  'An ordinary deductible of 100 and a payment cap of 200 apply to a uniform loss on [0,500].',
+  'Loss up to 100 gives zero. Loss from 100 to 300 gives a continuous payment. The rest produces a payment of 200.',
+  [
+    'Among positive payments, find the probability that the cap binds.',
+    'Divide the length 200 of the capped region by the positive length 400.',
+    0.5,
+    [0.2, 0.4, 0.6, 0.8],
+  ],
+  [
+    'Find the smallest payment y with cumulative probability at least 0.55.',
+    'The corresponding loss quantile is 275. Subtract 100 before applying the cap.',
+    175,
+    [100, 110, 137.5, 200],
+  ],
+);
+pair(
+  'urv-h3-moments-loss-payment',
+  'Mixture moments',
+  5,
+  'A policy pays zero with probability 0.6. Conditional on a positive payment the mean is 200 and standard deviation is 100.',
+  'The positive second moment is 50,000. The full second moment is 20,000 and the full mean is 80.',
+  [
+    'Find the unconditional payment variance.',
+    'Subtract 80² from 20,000.',
+    13600,
+    [4000, 10000, 20000, 33600],
+  ],
+  [
+    'For 25 independent such policies find the SD of total payment.',
+    'Multiply the individual variance by 25 and take the square root.',
+    S(25 * 13600),
+    [400, 500, 680, 1000],
+  ],
+);
+
+pair(
+  'mrv-a1-joint-distributions',
+  'Joint support',
+  5,
+  'A point (X,Y) is uniformly distributed over the triangle 0 < y < x < 2.',
+  'The support has area 2. Probabilities are areas divided by 2.',
+  [
+    'Find the probability that X − Y exceeds 0.5.',
+    'The qualifying triangle has legs 1.5. Divide its area by 2.',
+    1.5 ** 2 / 4,
+    [0.25, 0.375, 0.4375, 0.75],
+  ],
+  [
+    'Given X exceeds 1, find the chance Y is below 0.5.',
+    'The conditioning area is 1.5. The favorable rectangle has area 0.5.',
+    1 / 3,
+    [0.25, 0.5, 0.6667, 0.75],
+  ],
+);
+pair(
+  'mrv-a2-conditional-distributions',
+  'Conditional slices',
+  5,
+  'A joint density is proportional to x + y on the unit square and zero elsewhere.',
+  'At X = 0.5 normalize the slice 0.5 + y by its integral from 0 to 1, which equals 1.',
+  ['Find P(Y > 0.5 | X = 0.5).', 'Integrate 0.5 + y from 0.5 to 1.', 0.625, [0.25, 0.375, 0.5, 0.75]],
+  [
+    'Find E[Y | X = 0.5].',
+    'Multiply the slice by y before integration. The terms integrate to 1/4 and 1/3.',
+    7 / 12,
+    [0.25, 0.5, 0.625, 2 / 3],
+  ],
+);
+pair(
+  'mrv-b1-joint-moments',
+  'Random multiplier',
+  5,
+  'X and Y are independent with means 2 and 3 and variances 1 and 4 respectively. Let Z = XY.',
+  'Independence gives E[Z] = 6. The second moments of X and Y are 5 and 13.',
+  [
+    'Find Var(Z).',
+    'Factor the second moment of the product, then subtract 36.',
+    5 * 13 - 36,
+    [4, 13, 25, 65],
+  ],
+  ['Find Cov(X,Z).', 'E[X²Y] = 5 × 3. Subtract E[X]E[Z].', 15 - 12, [0, 1, 6, 15]],
+);
+pair(
+  'mrv-b2-conditional-variance',
+  'Random sample size',
+  5,
+  'A group has either 2 or 6 people, each size equally likely. Conditional on size, individual costs are independent with mean 10 and variance 9.',
+  'For total cost the conditional means are 20 and 60, and the conditional variances are 18 and 54.',
+  [
+    'Calculate the total cost variance.',
+    'Add the average within-group variance 36 and the between-group variance 400.',
+    436,
+    [36, 400, 418, 472],
+  ],
+  [
+    'What fraction of total variance is explained by size?',
+    'Divide the variance of the conditional means by total variance.',
+    400 / 436,
+    [36 / 436, 0.5, 0.75, 0.9],
+  ],
+);
+pair(
+  'mrv-c1-covariance',
+  'Sum and difference',
+  5,
+  'Two amounts X and Y have variances 16 and 9. The variance of their sum is 37.',
+  'Expand the sum variance. Twice the covariance equals 37 − 16 − 9 = 12.',
+  [
+    'Find their correlation.',
+    'Divide the covariance by the product of the two standard deviations.',
+    6 / 12,
+    [0.25, 0.375, 0.75, 1],
+  ],
+  [
+    'Find Cov(X + Y, X − Y).',
+    'Expand both arguments. The cross-covariances cancel, leaving the difference in variances.',
+    16 - 9,
+    [6, 12, 13, 25],
+  ],
+);
+pair(
+  'mrv-d1-order-statistics',
+  'Ranks on a unit interval',
+  5,
+  'Four independent bids are each uniform between 0 and 100.',
+  'The count below a fixed bid b is binomial with four trials and probability b/100.',
+  [
+    'Find the probability the second smallest bid exceeds 40.',
+    'At most one bid can be at or below 40. Add the zero and one counts.',
+    0.6 ** 4 + 4 * 0.4 * 0.6 ** 3,
+    [0.1296, 0.3456, 0.5248, 0.8704],
+  ],
+  [
+    'Given all bids exceed 20, find the median of the maximum.',
+    'On the restricted interval solve ((m − 20)/80)⁴ = 0.5.',
+    20 + 80 * 0.5 ** 0.25,
+    [60, 80, 84.0896, 90],
+  ],
+);
+pair(
+  'mrv-e1-linear-combinations',
+  'Independent normal costs',
+  5,
+  'Independent normal variables X and Y have means 50 and 20 and standard deviations 6 and 4. Let D = X − 2Y.',
+  'D is normal with mean 10 and variance 36 + 64 = 100.',
+  [
+    'Using Φ(1) = 0.841345, find the probability X is between 2Y and 2Y + 20.',
+    'Standardize the bounds for D to −1 and 1. Use symmetry.',
+    2 * 0.841345 - 1,
+    [0.158655, 0.5, 0.841345, 0.9545],
+  ],
+  [
+    'Find the value d for which P(D > d) = 0.05. Use a 95th percentile z of 1.645.',
+    'Shift the normal percentile by the mean and scale it by SD.',
+    10 + 16.45,
+    [6.45, 16.45, 19.87, 29.6],
+  ],
+);
+pair(
+  'mrv-e2-linear-moments',
+  'Minimum variance',
+  6,
+  'X and Y have the same mean. Their variances are 4 and 9 and their covariance is 1. A forecast is wX + (1 − w)Y.',
+  'Expand the variance including twice the cross term. The result is 11w² − 16w + 9.',
+  [
+    'Which weight w minimizes forecast variance?',
+    'Set 22w − 16 equal to zero. The quadratic opens upward.',
+    8 / 11,
+    [0.5, 3 / 11, 4 / 13, 9 / 13],
+  ],
+  [
+    'Find the minimum possible forecast variance.',
+    'Complete the square. The constant left over is 9 − 64/11.',
+    35 / 11,
+    [2.25, 36 / 13, 3.75, 4],
+  ],
+);
+pair(
+  'mrv-f1-central-limit-theorem',
+  'Approximate a portfolio',
+  5,
+  'A portfolio contains 144 independent identically distributed losses with mean 30 and standard deviation 24. Use a normal approximation.',
+  'The aggregate mean is 4320 and its SD is 288. The sample mean has SD 2.',
+  [
+    'Using Φ(1.5) = 0.933193, find the chance the sample mean differs from 30 by more than 3.',
+    'The tolerance is 1.5 standard errors. Add both tail probabilities.',
+    2 * (1 - 0.933193),
+    [0.066807, 0.866386, 0.933193, 0.9545],
+  ],
+  [
+    'Estimate the 99th percentile of the aggregate using z = 2.326.',
+    'Add 2.326 aggregate SDs to the aggregate mean.',
+    4320 + 2.326 * 288,
+    [4375.824, 4608, 4793.76, 4992],
+  ],
+);
+export default bank;

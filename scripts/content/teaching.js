@@ -7,9 +7,9 @@ export default {
     "check": {
       "question": "Must every set function take values between 0 and 1?",
       "choices": [
-        "Yes; every set function is a probability.",
+        "Yes, every set function is a probability.",
         "Yes; a set can only contain one outcome.",
-        "No; only a probability measure has that restriction."
+        "No. A function that totals claim amounts can exceed 1."
       ],
       "answer": 2,
       "explanation": "A total-loss set function can return 5000. The probability axioms impose additional restrictions."

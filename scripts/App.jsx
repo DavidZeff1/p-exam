@@ -1,3 +1,4 @@
+import {Methods,Diagnostic} from "./components/Plan.jsx";
 import { useState, useEffect, useLayoutEffect, useRef } from "preact/hooks";
 import { renderFormulas } from "./katex-init.js";
 import { useCompletedTopics } from "./progress.js";
@@ -17,7 +18,7 @@ import { getStudyRoute, questionsPath } from "./study-routes.js";
 import { getOutcomes } from "./syllabus.js";
 import { useTheme } from "./theme.js";
 import { ThemeToggle } from "./components/ThemeToggle.jsx";
-const utilityTitles = { syllabus: "Syllabus checklist", reference: "Formulas & prerequisites", exam: "Practice exam", review: "Review & understanding" };
+const utilityTitles = { methods: "Method drills", syllabus: "Syllabus checklist", reference: "Formulas & prerequisites", exam: "Practice exam", review: "Review & understanding" };
 
 // Topic pages are split into their own chunks and loaded on first visit.
 const pageModules = import.meta.glob([
@@ -142,8 +143,8 @@ export function App() {
   }, [currentPage, pageReady]);
 
   let content;
-  if (currentPage === "review") {
-    content = <Review />;
+  if(currentPage==="methods"){content=<Methods completed={completed}/>;}else if (currentPage === "review") {
+    content = <Review completedTopics={completed} />;
   } else if (currentPage === "syllabus") {
     content = <Syllabus completed={completed} />;
   } else if (currentPage === "reference") {
@@ -221,9 +222,10 @@ export function App() {
           </button>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
-        <div id="page-container">
+        <div id="page-container" class={questionsPage||section?"question-page":""}>
           {topic && pageReady && <nav class="lesson-toolbar" aria-label="Lesson tools"><a href="#/">Study guide</a><span>{topic.sectionTitle}</span><a href={`#/${questionsPage ? topic.id : questionsPath(topic.id)}`}>{questionsPage ? 'Back to lesson' : 'Chapter questions'}</a></nav>}
           {topic && pageReady && <p class="outcome-tags">{topic.enrichment ? "Optional enrichment: lognormal is not named in the May 2026 syllabus." : <>Syllabus {getOutcomes(topic.id).map(outcome => <a key={outcome.code} href="#/syllabus" title={outcome.label}>{outcome.code}</a>)}</>}</p>}
+          {pageReady && !questionsPage && <Diagnostic key={topic.id} id={topic.id}/>}
           {content}
           {pageReady && !questionsPage && <GuidedExamples key={`guided:${topic.id}`} topicId={topic.id} />}
           {pageReady && !questionsPage && <PracticeProblems key={topic.id} topicId={topic.id} mode="foundation" />}

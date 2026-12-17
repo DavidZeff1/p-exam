@@ -510,6 +510,5 @@ def build():
    seen.add(question['question']);question['id']=f'chapter:{id}:{slot}';question['topicId']=id;question['family']=name
    chapter[id].append(question)
  Path('scripts/content/challenges.js').write_text('export default '+json.dumps(chapter,indent=2,ensure_ascii=False)+';\n')
- Path('scripts/content/exam-bank.js').write_text('export default '+json.dumps(exam,indent=2,ensure_ascii=False)+';\n')
- print(f'{sum(map(len,chapter.values()))} chapter challenges across {len(chapter)} chapters; {sum(map(len,exam.values()))} separate exam questions; {len(FAMILIES)} exercise families.')
+ print(f'{sum(map(len,chapter.values()))} chapter challenges across {len(chapter)} chapters; independent timed cases maintained separately; {len(FAMILIES)} exercise families.')
 if __name__=='__main__':build()

@@ -1,0 +1,324 @@
+/* Shared study controls */
+.row,
+.skill {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.spread,
+.skill {
+  justify-content: space-between;
+}
+.plan,
+.experiment,
+.diagnostic,
+.repair {
+  background: var(--wash-neutral, #f1f6f7);
+  border: 1px solid var(--line, #d0dfe5);
+  border-radius: 0.8rem;
+  padding: clamp(0.9rem, 3vw, 1.6rem);
+  margin: 1rem 0;
+}
+.plan {
+  background: linear-gradient(115deg, var(--wash-blue, #eaf4fc), var(--wash-teal, #e0f5ee));
+  margin: 0 0 1.5rem;
+}
+.plan .row:first-child,
+.route-note,
+.deck-tools,
+.deck small,
+.plan small {
+  color: var(--text-muted, #435f71);
+  font-size: 0.87rem;
+}
+.plan .row:first-child span:first-child {
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+.plan .page-title {
+  margin: 0.8rem 0;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+}
+.plan .start {
+  padding: 0.75rem 1.2rem;
+  border-radius: 6px;
+  display: inline-block;
+  background: #12576a;
+  color: white;
+  text-decoration: none;
+  font-weight: 650;
+}
+.plan ol {
+  margin: 1.1rem 0 1.1rem 1.35rem;
+}
+.plan li {
+  padding: 0.4rem 0;
+}
+.plan small {
+  margin-left: 0.45rem;
+}
+.plan p,
+.skill {
+  font-size: 0.9rem;
+}
+.scroll-table {
+  overflow-x: auto;
+}
+.plan table,
+.experiment table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.plan :is(td, th),
+.experiment :is(td, th) {
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--line, #c7d6e0);
+}
+.skill {
+  border-top: 1px solid var(--line, #c2d4db);
+  padding: 0.75rem 0;
+}
+.diagnostic {
+  margin: 0.7rem 0;
+  padding: 0.8rem 1rem;
+}
+.diagnostic .problem-action {
+  margin: 0.5rem;
+}
+summary {
+  cursor: pointer;
+  color: var(--text-blue, #185578);
+  font-weight: 600;
+  padding: 0.45rem 0;
+}
+#page-container.question-page {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.question-page .page-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin: 0.45rem 0 0.8rem;
+}
+.question-page .outcome-tags,
+.question-page .section-set-heading {
+  display: none;
+}
+.question-page .lesson-toolbar,
+.question-page .practice-problems {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.deck {
+  margin: 0.5rem 0 1.25rem;
+  scroll-margin-top: 4rem;
+  outline: none;
+}
+.deck .problem {
+  padding: 1rem;
+  margin: 0.55rem 0;
+  border: 1px solid var(--line, #c6d5e0);
+  border-radius: 0.65rem;
+}
+.deck .problem-heading {
+  margin: 0 0 0.45rem;
+}
+.deck .choice {
+  padding: 0.45rem 0.75rem;
+}
+.deck .choice-list {
+  gap: 0.38rem;
+  margin: 0.65rem 0;
+}
+.deck .problem-question {
+  font-size: 1.045rem;
+  line-height: 1.6;
+  margin: 0.4rem 0;
+}
+.deck .confidence-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+}
+.deck .confidence-label select,
+.mixed-review select {
+  margin: 0;
+  width: auto;
+  min-height: 36px;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 0.35rem;
+  background: var(--surface, white);
+  border-radius: 0.35rem;
+  border: 1px solid var(--line, #a6b9c7);
+}
+.deck .problem-action,
+.experiment .problem-action {
+  min-height: 38px;
+  padding: 0.38rem 0.7rem;
+  font-size: 0.88rem;
+}
+.deck .problem-actions {
+  margin: 0.6rem 0 0;
+}
+.dots,
+.deck-tools {
+  margin: 0.6rem 0;
+}
+.dots button {
+  min-width: 40px;
+}
+.dots [aria-current],
+.experiment [aria-pressed='true'],
+.deck-tools [aria-pressed='true'] {
+  outline: 2px solid var(--text-teal, #11746c);
+  outline-offset: 1px;
+}
+.dots .right,
+.experiment .hot {
+  background: var(--wash-green, #dcf2e8);
+}
+.dots .miss {
+  background: var(--wash-red, #ffe6df);
+}
+.deck-tools {
+  gap: 1rem;
+}
+.deck-tools button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-blue, #155d7a);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.3rem 0;
+}
+.deck-tools label {
+  margin-left: auto;
+}
+.route-note strong {
+  color: var(--text-teal, #096858);
+}
+.route-note a {
+  margin-right: 0.45rem;
+}
+.deck textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--surface, white);
+  width: 100%;
+  min-height: 7rem;
+  border: 1px solid var(--line, #abbac7);
+  padding: 0.75rem;
+  resize: vertical;
+  border-radius: 5px;
+}
+body.studying :is(.sidebar, .mobile-header, .desktop-menu-toolbar, .topic-footer, .skip-link),
+body.studying #page-container > :not(:has(.focused)),
+body.studying .practice-problems > :not(.focused) {
+  display: none;
+}
+body.studying .app .content {
+  margin: 0 auto;
+  width: 100%;
+  padding: 0.5rem;
+  max-width: 1000px;
+}
+body.studying #page-container {
+  padding: 0.75rem;
+}
+.experiment svg {
+  width: 100%;
+  display: block;
+  max-width: 480px;
+  margin: 1rem auto;
+}
+.experiment p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+.tokens,
+.hist {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.tokens span,
+.paths span,
+.paths b {
+  padding: 0.4rem 0.65rem;
+  background: var(--wash-teal, #d4eee7);
+  border-radius: 0.35rem;
+}
+.hist {
+  align-items: end;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 0.4rem;
+}
+.hist button {
+  flex: 1;
+  min-width: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  border: none;
+  cursor: pointer;
+}
+.hist button span {
+  display: block;
+  background: #6199b3;
+  border-radius: 3px 3px 0 0;
+}
+.hist [aria-pressed='true'] span {
+  background: #17816a;
+}
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.paths b {
+  font-size: 0.89rem;
+  background: var(--wash-blue, #deebfa);
+}
+@media (max-width: 650px) {
+  .deck-tools {
+    gap: 0.7rem;
+  }
+  .deck-tools label {
+    margin: 0;
+  }
+  .deck .problem {
+    padding: 0.8rem;
+  }
+  .deck small {
+    display: none;
+  }
+  .dots {
+    gap: 0.48rem;
+  }
+  .paths {
+    font-size: 0.86rem;
+  }
+  .deck .confidence-label select {
+    width: 100%;
+  }
+  .experiment :is(td, th) {
+    padding: 0.25rem;
+  }
+}

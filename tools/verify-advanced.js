@@ -35,7 +35,10 @@ function uniformPayment(s) {
  const variance=second-mean*mean;
  return s.target==='mean'?mean:s.target==='sd'?Math.sqrt(variance):s.target==='cv'?Math.sqrt(variance)/mean:variance;
 }
+import {caseKey} from './verify-cases.js';
+const cases=caseKey({integral,binomial,choose});
 function expected(s) {
+ if(s.kind==='case')return cases[s.code][s.i];
  if(s.kind.startsWith("section-"))return sectionExpected(s,{integral,Phi,binomial,poisson,moments});
  switch(s.kind) {
  case 'atoms': {const total=s.weights.reduce((a,b)=>a+b,0);const den=s.weights.filter((_,i)=>!(i&1)).reduce((a,b)=>a+b,0);return s.weights[0]/den;}
