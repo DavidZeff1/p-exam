@@ -145,7 +145,11 @@ export function Review({ completedTopics }) {
             {weak.map((t) => (
               <li key={t.id}>
                 <a href={`#/${t.id}`}>{t.label}</a>
-                <span>{t.recentMisses} question records currently need another independent attempt.</span>
+                <span>
+                  {t.recentMisses === 1
+                    ? 'Try one question again without help.'
+                    : 'Try ' + t.recentMisses + ' questions again without help.'}
+                </span>
               </li>
             ))}
           </ul>
@@ -295,7 +299,7 @@ export function Review({ completedTopics }) {
                 </p>
               )}
               <p>
-                {q.attempts.filter((a) => !a.correct).length} missed attempts ·{' '}
+                Missed · {q.attempts.filter((a) => !a.correct).length} ·{' '}
                 {recovered ? 'Solved independently on review' : 'Needs an independent answer'} · review{' '}
                 {new Date(q.due).toLocaleDateString()}
               </p>

@@ -20,13 +20,17 @@ export function Dashboard({ completed }) {
   const weak = entries.filter((e) => !e.attempts.at(-1).correct || e.attempts.at(-1).assisted).length;
   const next = core.find((t) => !completed.includes(t.id));
   const placement = next && readPref('diagnostic-' + next.id, null);
-  const jump = placement?.score === 5;
+  const jump = placement?.score === 5 && next && core.indexOf(next) >= 6;
   const exam = readPref('exam-report', null);
   const steps = [
     ...(weak || due
       ? [
           [
-            due ? 'Review ' + due + ' due items' : 'Revisit ' + weak + ' items that needed help',
+            due
+              ? 'Review ' + due + (due === 1 ? ' due question' : ' due questions')
+              : weak === 1
+                ? 'Revisit your last difficult question'
+                : 'Revisit ' + weak + ' difficult questions',
             '#/review',
             Math.min(8, due || weak) * 4,
           ],
@@ -36,7 +40,7 @@ export function Dashboard({ completed }) {
       ? [
           ...(!jump ? [[next.label, '#/' + next.id, 15]] : []),
           [
-            jump ? 'Try ' + next.label + ' challenges' : 'Apply the method independently',
+            jump ? 'Try ' + next.label + ' challenges' : 'Chapter challenges · check prerequisites first',
             '#/' + next.id + '/questions',
             12,
           ],
@@ -62,10 +66,10 @@ export function Dashboard({ completed }) {
               : 'Test your exam pace'}
       </h1>
       <a class="start" href={steps[0][1]}>
-        {steps[0][0]} →
+        {steps[0][0]} · ~{steps[0][2]} min →
       </a>
-      <ol>
-        {steps.map(([title, url, time]) => (
+      <ol start={2}>
+        {steps.slice(1).map(([title, url, time]) => (
           <li>
             <a href={url}>{title}</a> <small>~{time} min</small>
           </li>

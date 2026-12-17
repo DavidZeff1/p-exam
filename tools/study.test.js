@@ -99,3 +99,19 @@ test('Support expires, same-day practice leaves the original due date intact, an
   assert.equal(state.questions[q.id].streak, 0);
   assert.equal(skillRows(state)[0].help, 1);
 });
+
+import { eventNotation, tokenizeMath } from '../scripts/math-text.js';
+import katex from 'katex';
+test('Event notation renders correctly while preserving original authored math', () => {
+  const original = challenges[0].question;
+  assert.match(eventNotation(original), /\\mid/);
+  assert.match(eventNotation(original), /\\omega_3/);
+  for (const q of [...bank, ...timed]) {
+    for (const text of [q.question, ...q.solution, ...q.hints, ...Object.values(q.feedback)]) {
+      const formatted = eventNotation(text);
+      if (formatted === text) continue;
+      for (const part of tokenizeMath(formatted))
+        if (part.type === 'inline') katex.renderToString(part.value, { throwOnError: true, strict: 'error' });
+    }
+  }
+});
